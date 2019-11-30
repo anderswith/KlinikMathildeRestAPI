@@ -8,16 +8,24 @@ using KlinikMathilde.Core.Entities;
 
 namespace KlinikMathilde.Core.ApplicationServices.Impl
 {
-    public class TreatmentApplicationService: ITreatmentApplicationService
+    public class TreatmentApplicationService : ITreatmentApplicationService
     {
         private ITreatmentRepository _treatRepo;
         public TreatmentApplicationService(ITreatmentRepository treatRepo)
         {
             _treatRepo = treatRepo;
         }
-        public List<Treatment> GetTreatments()
+        public List<Treatment> GetTreatments(string categoryName)
         {
-            return _treatRepo.GetTreatments().ToList();
+            if (String.IsNullOrEmpty(categoryName))
+            {
+                return _treatRepo.GetTreatments().ToList();
+            }
+            else
+            {
+                return _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower()).ToList();
+            }
+
         }
         public Treatment CreateTreatment(Treatment toAdd)
         {
@@ -46,7 +54,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public Treatment UpdateTreatment(Treatment toUpdate)
         {
-            
+
             if (String.IsNullOrEmpty(toUpdate.Description))
             {
                 throw new InvalidContentException("A treatment must have a description");
@@ -67,7 +75,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new InvalidContentException("A treatment must be at least have a duration time");
             }
-            if (_treatRepo.GetTreatmentById(toUpdate.TreatmentId)== null)
+            if (_treatRepo.GetTreatmentById(toUpdate.TreatmentId) == null)
             {
                 throw new NoTreatmentException("The treatment does not exist");
             }
