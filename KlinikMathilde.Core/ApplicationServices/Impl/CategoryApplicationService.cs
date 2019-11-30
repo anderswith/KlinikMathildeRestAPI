@@ -1,0 +1,61 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using KlinikMathilde.Core.ApplicationServices.Exceptions;
+using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.Entities;
+
+namespace KlinikMathilde.Core.ApplicationServices.Impl
+{
+    public class CategoryApplicationService: ICategoryApplicationService
+    {
+        private ICategoryRepository _categoryRepo;
+        public CategoryApplicationService(ICategoryRepository categoryRepo)
+        {
+            _categoryRepo = categoryRepo;
+        }
+        public Category CreateCategory(Category toAdd)
+        {
+            if (String.IsNullOrEmpty(toAdd.Name))
+            {
+                throw new InvalidContentException("A category must have a name");
+            }
+
+            if (String.IsNullOrEmpty(toAdd.Description))
+            {
+                throw new InvalidContentException("A category must have a description");
+            }
+            if (String.IsNullOrEmpty(toAdd.ImageUrl))
+            {
+                throw new InvalidContentException("A category must have a ImageUrl");
+            }
+            return _categoryRepo.CreateCategory(toAdd);
+        }
+        public List<Category> GetCategories()
+        {
+            return _categoryRepo.GetCategories().ToList();
+        }
+
+        public Category UpdateCategory(Category toUpdate)
+        {
+            if (String.IsNullOrEmpty(toUpdate.Name))
+            {
+                throw new InvalidContentException("A category must have a name");
+            }
+            if (String.IsNullOrEmpty(toUpdate.Description))
+            {
+                throw new InvalidContentException("A category must have a description");
+            }
+            if (String.IsNullOrEmpty(toUpdate.ImageUrl))
+            {
+                throw new InvalidContentException("A category must have a imageUrl");
+            }
+            if (_categoryRepo.GetCategoryById(toUpdate.Id) == null)
+            {
+                throw new NoCategoryException("The category does not exist");
+            }
+            return _categoryRepo.UpdateCategory(toUpdate);
+        }
+    }
+}

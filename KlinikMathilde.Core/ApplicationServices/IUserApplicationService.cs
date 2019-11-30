@@ -1,0 +1,26 @@
+﻿using KlinikMathilde.Core.DomainServices.Helpers;
+using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Core.Helpers;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace KlinikMathilde.Core.ApplicationServices
+{
+    public interface IUserApplicationService
+    {
+        List<User> GetAllUsers();
+
+        User GetUserById(int id, string token);
+        User GetUserByEmail(string email, string token);
+        User AddUser(UserCreationModel entity);
+        User UpdateUser(User entity, String token);
+        User DeleteUser(int id);
+        void ActivateUser(string token);
+
+        User ResetPassword(ResetPasswordModel input);
+        void RequestPasswordReset(string email);
+
+        User Login(LoginInputModel login, out string token);
+    }
+}

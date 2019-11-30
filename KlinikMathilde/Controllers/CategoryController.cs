@@ -1,0 +1,64 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using KlinikMathilde.Core.ApplicationServices.Impl;
+using KlinikMathilde.Core.Entities;
+using Microsoft.AspNetCore.Mvc;
+
+namespace KlinikMathilde.UI.RestAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class CategoryController: ControllerBase
+    {
+        private ICategoryApplicationService _serv;
+        public CategoryController(ICategoryApplicationService serv)
+        {
+            this._serv = serv;
+        }
+        [HttpGet]
+        public ActionResult<List<Category>> GetAllCategories()
+        {
+            try
+            {
+                return Ok(_serv.GetCategories());
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        public ActionResult<Category> Post([FromBody] Category addedCategory)
+        {
+            try
+            {
+                return Ok(_serv.CreateCategory(addedCategory));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut("{id}")]
+        public ActionResult<Category> Put(int id, [FromBody] Category category)
+        {
+            if (id != category.Id)
+            {
+                return BadRequest("Parameter ID and Category ID do not match");
+            }
+            try
+            {
+                return Ok(_serv.UpdateCategory(category));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+    }
+}

@@ -1,0 +1,64 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using KlinikMathilde.Core.ApplicationServices;
+using KlinikMathilde.Core.Entities;
+using Microsoft.AspNetCore.Mvc;
+
+namespace KlinikMathilde.UI.RestAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class TreatmentController: ControllerBase
+    {
+        private ITreatmentApplicationService _serv;
+        public TreatmentController(ITreatmentApplicationService serv)
+        {
+            this._serv = serv;
+        }
+
+        [HttpGet]
+        public ActionResult<List<Treatment>> GetAllTreatments()
+        {
+            try
+            {
+                return Ok(_serv.GetTreatments());
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut("{id}")]
+        public ActionResult<Treatment> Put(int id, [FromBody] Treatment treatment)
+        {
+            if (id != treatment.TreatmentId)
+            {
+                return BadRequest("Parameter ID and Treatment ID do not match");
+            }
+            try
+            {
+                return Ok(_serv.UpdateTreatment(treatment));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        public ActionResult<Treatment> Post([FromBody] Treatment addedTreatment)
+        {
+            try
+            {
+                return Ok(_serv.CreateTreatment(addedTreatment));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+    }
+}

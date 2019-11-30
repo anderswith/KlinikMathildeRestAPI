@@ -1,0 +1,54 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using KlinikMathilde.Core.ApplicationServices;
+using KlinikMathilde.Core.Entities;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace KlinikMathilde.UI_RestAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class WebpageController : ControllerBase
+    {
+        private IWebpageSectionApplicationService _service;
+
+        public WebpageController(IWebpageSectionApplicationService service)
+        {
+            _service = service;
+        }
+        [HttpGet("{id}")]
+        public ActionResult<WebpageSection> Get(string id)
+        {
+            
+            try
+            {
+                return Ok(_service.GetWebpageSection(id));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut("{id}")]
+        public ActionResult<WebpageSection> Put(string id, [FromBody] WebpageSection updatedSection)
+        {
+            if (id != updatedSection.Section)
+
+            {
+                return BadRequest("Parameter ID must be the same as Section ID");
+            }
+            try
+            {
+                return Ok(_service.UpdateWebsection(updatedSection));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+    }
+}

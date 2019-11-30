@@ -1,0 +1,179 @@
+using KlinikMathilde.Core.ApplicationServices;
+using KlinikMathilde.Core.ApplicationServices.Impl;
+using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.DomainServices.Helpers;
+using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Core.Helpers;
+using KlinikMathilde.Infrastructure.Data;
+using KlinikMathilde.Infrastructure.Data.Repositories;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using System;
+
+namespace UserIntegrationTest
+{
+    [TestClass]
+    public class UserIntegrationTest
+    {
+        [TestMethod]
+        public void CreateUserTest()
+        {
+            Byte[] secretBytesForLogin = new byte[40];
+            Byte[] secretBytesForConfirmation = new byte[40];
+            Byte[] secretBytesForReset = new byte[40];
+            Random rand = new Random();
+            rand.NextBytes(secretBytesForLogin);
+            rand.NextBytes(secretBytesForConfirmation);
+            rand.NextBytes(secretBytesForReset);
+            //
+            var connection = new SqliteConnection("DataSource=:memory:");
+            connection.Open();
+            try
+            {
+                var options = new DbContextOptionsBuilder<ClinicContext>()
+                    .UseSqlite(connection)
+                    .Options;
+
+                using (var context = new ClinicContext(options))
+                {
+                    context.Database.EnsureCreated();
+                    IUserRepository rep = new UserRepository(context);
+                    var email = new Mock<IEmailApplicationService>();
+                    IPasswordValidator validator = new PasswordValidator();
+                    IAuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin, secretBytesForConfirmation, secretBytesForReset);
+                    IUserApplicationService service = new UserApplicationService(helper, rep, validator, email.Object);
+
+                    string password = "chosenPassword32";
+                    var createdUser = service.AddUser(new UserCreationModel
+                    { Email = "test@test.com", Name = "User", Password = password, Phonenumber=12122121 });
+                    // Tests that the user gets the right id
+                    Assert.AreEqual(1, createdUser.Id);
+                    // Verifies that the send confirmation method is called once
+                    email.Verify(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<String>()), Times.Once);
+                    // Checks that a new user isn't activated
+                    Assert.AreEqual(false, createdUser.IsActivated);
+                    // Checks that the new user gets the right password hash 
+                    Assert.AreEqual(true, helper.VerifyPasswordHash(password, createdUser.PasswordHash, createdUser.PasswordSalt));
+                }
+            }
+            finally
+            {
+                connection.Close();
+            }
+        }
+        [TestMethod]
+        public void ActivateUserTest()
+        {
+            Byte[] secretBytesForLogin = new byte[40];
+            Byte[] secretBytesForConfirmation = new byte[40];
+            Byte[] secretBytesForReset = new byte[40];
+            Random rand = new Random();
+            rand.NextBytes(secretBytesForLogin);
+            rand.NextBytes(secretBytesForConfirmation);
+            rand.NextBytes(secretBytesForReset);
+            //
+            var connection = new SqliteConnection("DataSource=:memory:");
+            connection.Open();
+            try
+            {
+                var options = new DbContextOptionsBuilder<ClinicContext>()
+                    .UseSqlite(connection)
+                    .Options;
+
+                using (var context = new ClinicContext(options))
+                {
+                    string generatedToken = null;
+                    context.Database.EnsureCreated();
+                    IUserRepository rep = new UserRepository(context);
+                    IPasswordValidator validator = new PasswordValidator();
+
+                    var email = new Mock<IEmailApplicationService>();
+                    email.Setup(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<string>()))
+                        .Callback((User user, string token) => generatedToken = token);
+                    IAuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin, secretBytesForConfirmation, secretBytesForReset);
+                    IUserApplicationService service = new UserApplicationService(helper, rep, validator, email.Object);
+
+                    string password = "chosenPassword32";
+                    var createdUser = service.AddUser(new UserCreationModel
+                    { Email = "test@test.com", Name = "User", Password = password, Phonenumber = 12122121 });
+                    // Makes sure the createdUser isn't activated
+                    Assert.AreEqual(false, createdUser.IsActivated);
+                    // Uses the generated token to activate user
+                    service.ActivateUser(generatedToken);
+                    // Retrieves user again from SQL Lite DB 
+                    string token;
+                    service.Login(new LoginInputModel { Email = "test@test.com", Password = "chosenPassword32" }, out token);
+                    var dbUser = service.GetUserByEmail(createdUser.Email, token);
+                    //Makes sure it is now activated
+                    Assert.AreEqual(true, dbUser.IsActivated);
+                }
+            }
+            finally
+            {
+                connection.Close();
+            }
+        }
+        [TestMethod]
+        public void ChangePasswordTest()
+        {
+            Byte[] secretBytesForLogin = new byte[40];
+            Byte[] secretBytesForConfirmation = new byte[40];
+            Byte[] secretBytesForReset = new byte[40];
+            Random rand = new Random();
+            rand.NextBytes(secretBytesForLogin);
+            rand.NextBytes(secretBytesForConfirmation);
+            rand.NextBytes(secretBytesForReset);
+            //
+            var connection = new SqliteConnection("DataSource=:memory:");
+            connection.Open();
+            try
+            {
+                var options = new DbContextOptionsBuilder<ClinicContext>()
+                    .UseSqlite(connection)
+                    .Options;
+
+                using (var context = new ClinicContext(options))
+                {
+                    string generatedToken = null;
+                    string activationToken = null;
+                    context.Database.EnsureCreated();
+                    IPasswordValidator validator = new PasswordValidator();
+                    UserRepository rep = new UserRepository(context);
+                    var email = new Mock<IEmailApplicationService>();
+                    email.Setup(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<string>()))
+                   .Callback((User user, string token) => activationToken = token);
+                    email.Setup(x => x.SendPasswordReset(It.IsAny<string>(), It.IsAny<string>()))
+                   .Callback((string email, string token) => generatedToken = token);
+                    AuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin, secretBytesForConfirmation, secretBytesForReset);
+                    UserApplicationService service = new UserApplicationService(helper, rep, validator, email.Object);
+
+                    string password = "chosenPassword32";
+                    var createdUser = service.AddUser(new UserCreationModel
+                    { Email = "test@test.com", Name = "User", Password = password, Phonenumber = 12122121 });
+                    // Makes sure the old password is stored correctly
+                    Assert.AreEqual(true, helper.VerifyPasswordHash(password, createdUser.PasswordHash, createdUser.PasswordSalt));
+                    // Activate user
+                    service.ActivateUser(activationToken);
+                    //Request a password change
+                    service.RequestPasswordReset(createdUser.Email);
+                    email.Verify(x => x.SendPasswordReset(It.IsAny<string>(), It.IsAny<string>()), Times.Once);
+                    // Uses the generated token to activate user
+                    string newPassword = "1234qQqQq";
+                    ResetPasswordModel resetter = new ResetPasswordModel { Password = newPassword, Token = generatedToken, Email = createdUser.Email };
+                    service.ResetPassword(resetter);
+                    // Retrieves user again from SQL Lite DB 
+                    string token;
+                    var result = service.Login(new LoginInputModel { Password = "1234qQqQq", Email = "test@test.com" }, out token);
+                    Assert.AreEqual(createdUser.Id,result.Id);
+                }
+            }
+            finally
+            {
+                connection.Close();
+            }
+        }
+    }
+}
+
