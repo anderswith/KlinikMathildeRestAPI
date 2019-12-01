@@ -10,5 +10,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         List<Category> GetCategories();
         Category CreateCategory(Category toAdd);
         Category UpdateCategory(Category toUpdate);
+        Category DeleteCategory(int id);
     }
 }

@@ -29,7 +29,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public Treatment GetTreatmentById(int id)
         {
-            return _dbContext.Treatments.AsNoTracking().FirstOrDefault(x => x.TreatmentId == id);
+            return _dbContext.Treatments.AsNoTracking().FirstOrDefault(x => x.Id == id);
         }
 
         public IEnumerable<Treatment> GetTreatments()

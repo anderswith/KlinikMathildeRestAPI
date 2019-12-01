@@ -28,36 +28,25 @@ namespace KlinikMathilde.Infrastructure.Data
                         Name = "Fodpleje",
                         Description = "Lækre behandlinger for dine fødder",
                         ImageUrl = "assets/img/treatments/feetcircle.png",
-                        IsActive = true
                     },
                     new Category
                     {
                         Name = "Bryn og vipper",
                         Description = "Stort udvalg af behandlinger til dine øjne",
                         ImageUrl = "assets/img/treatments/eyecircle.png",
-                        IsActive = true
                     },
                     new Category
                     {
                         Name = "Ansigtsbehandlinger", 
                         Description = "Udsøgt omsorg til dit ansigt",
                         ImageUrl = "assets/img/treatments/facecircle.png",
-                        IsActive = true
                     },
                     new Category
                     {
-                        Name = "RandomInaktivBehandling",
-                        Description = "test",
+                        Name = "Super massage",
+                        Description = "Godt for sjælden",
                         ImageUrl = "assets/img/treatments/facecircle.png",
-                        IsActive = false
-                    },
-                    new Category
-                    {
-                        Name = "RandomInaktivBehandling2",
-                        Description = "test",
-                        ImageUrl = "assets/img/treatments/facecircle.png",
-                        IsActive = false
-                    },
+                    }
                 };
                 context.Categories.AddRange(categories);
                 List<Treatment> treatments = new List<Treatment>
@@ -80,7 +69,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     IsActive = true
                     },
                     new Treatment {
-                    TreatmentId = 3,
+                    Id = 3,
                     Name = "test",
                     Description = " asdasdasdasdasd Afrensning, hudanalyse, peeling, dybderens, ansigtsmassage inkl. skulder & nakke, maske, serum øjencreme og afsluttende creme.",
                     Duration = 2022,
@@ -89,7 +78,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     IsActive = true
                     },
                     new Treatment {
-                        TreatmentId = 4,
+                        Id = 4,
                         Name = "InaktivTest1",
                         Description = " asdasdasdasdasd Afrensning, hudanalyse, peeling, dybderens, ansigtsmassage inkl. skulder & nakke, maske, serum øjencreme og afsluttende creme.",
                         Duration = 2022,
@@ -98,7 +87,7 @@ namespace KlinikMathilde.Infrastructure.Data
                         IsActive = false
                     },
                     new Treatment {
-                        TreatmentId = 5,
+                        Id = 5,
                         Name = "InaktivTest2",
                         Description = " asdasdasdasdasd Afrensning, hudanalyse, peeling, dybderens, ansigtsmassage inkl. skulder & nakke, maske, serum øjencreme og afsluttende creme.",
                         Duration = 2022,

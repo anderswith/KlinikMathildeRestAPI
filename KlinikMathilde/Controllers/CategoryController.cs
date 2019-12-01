@@ -59,6 +59,19 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 return BadRequest(ex.Message);
             }
         }
+        [HttpDelete("{id}")]
+        public ActionResult<Category> Delete(int id)
+        {
+            try
+            {
+                return Ok(_serv.DeleteCategory(id));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
 
     }
 }

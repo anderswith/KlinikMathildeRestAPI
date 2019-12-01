@@ -23,6 +23,13 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
             return addedCategory;
         }
 
+        public Category DeleteCategory(int id)
+        {
+            var entity = _dbContext.Categories.Remove(new Category { Id = id }).Entity;
+            _dbContext.SaveChanges();
+            return entity;
+        }
+
         public IEnumerable<Category> GetCategories()
         {
             return _dbContext.Categories;

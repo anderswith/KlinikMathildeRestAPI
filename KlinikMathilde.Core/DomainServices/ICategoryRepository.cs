@@ -11,5 +11,6 @@ namespace KlinikMathilde.Core.DomainServices
         IEnumerable<Category> GetCategories();
         Category UpdateCategory(Category toUpdate);
         Category GetCategoryById(int id);
+        Category DeleteCategory(int id);
     }
 }

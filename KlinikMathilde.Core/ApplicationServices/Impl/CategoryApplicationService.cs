@@ -32,6 +32,16 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             }
             return _categoryRepo.CreateCategory(toAdd);
         }
+
+        public Category DeleteCategory(int id)
+        {
+           if(_categoryRepo.GetCategoryById(id) == null)
+            {
+                throw new NoCategoryException("No category with given ID");
+            }
+            return _categoryRepo.DeleteCategory(id);
+        }
+
         public List<Category> GetCategories()
         {
             return _categoryRepo.GetCategories().ToList();

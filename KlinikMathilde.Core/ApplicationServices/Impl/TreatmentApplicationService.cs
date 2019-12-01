@@ -75,7 +75,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new InvalidContentException("A treatment must be at least have a duration time");
             }
-            if (_treatRepo.GetTreatmentById(toUpdate.TreatmentId) == null)
+            if (_treatRepo.GetTreatmentById(toUpdate.Id) == null)
             {
                 throw new NoTreatmentException("The treatment does not exist");
             }

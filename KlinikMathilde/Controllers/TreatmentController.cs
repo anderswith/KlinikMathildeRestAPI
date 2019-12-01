@@ -34,7 +34,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         [HttpPut("{id}")]
         public ActionResult<Treatment> Put(int id, [FromBody] Treatment treatment)
         {
-            if (id != treatment.TreatmentId)
+            if (id != treatment.Id)
             {
                 return BadRequest("Parameter ID and Treatment ID do not match");
             }
