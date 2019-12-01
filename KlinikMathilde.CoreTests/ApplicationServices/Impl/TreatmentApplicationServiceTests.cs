@@ -18,7 +18,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
             ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
-            service.GetTreatments();
+            service.GetTreatments("Name");
             treatmentRepo.Verify(x => x.GetTreatments(), Times.Once());
         }
         [TestMethod()]
@@ -26,10 +26,10 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
             ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
-            Treatment newTreatment = new Treatment{TreatmentId = 1};
+            Treatment newTreatment = new Treatment{Id = 1};
             treatmentRepo.Setup(x => x.GetTreatmentById(It.IsAny<int>()))
                 .Returns(newTreatment);
-            Treatment test = new Treatment {TreatmentId = 1, Name = "has content", Description = "has content", Duration = 20, Price = 10, Category = new Category(), IsActive = true};
+            Treatment test = new Treatment { Id = 1, Name = "has content", Description = "has content", Duration = 20, Price = 10, Category = new Category(), IsActive = true};
             service.UpdateTreatment(test);
             treatmentRepo.Verify(x => x.UpdateTreatment(It.IsAny<Treatment>()), Times.Once);
         }
@@ -196,7 +196,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             Treatment test = null;
             treatmentRepo.Setup(x => x.GetTreatmentById(It.IsAny<int>()))
                 .Returns(test);
-            Treatment toUpdate = new Treatment { TreatmentId = 1, Name = "has content", Description = "has content", Duration = 20, Price = 10, Category = new Category(), IsActive = true };
+            Treatment toUpdate = new Treatment { Id = 1, Name = "has content", Description = "has content", Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<NoTreatmentException>(() => service.UpdateTreatment(toUpdate));
         }
 

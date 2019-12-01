@@ -26,7 +26,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category{ Name = "has content", Description = "has content", ImageUrl = "has content", IsActive = true };
+            Category test = new Category{ Name = "has content", Description = "has content", ImageUrl = "has content"};
             service.CreateCategory(test);
             categoryRepo.Verify(x => x.CreateCategory(It.IsAny<Category>()), Times.Once());
         }
@@ -35,7 +35,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = "", Description = "has content", ImageUrl = "has content", IsActive = true };
+            Category test = new Category { Name = "", Description = "has content", ImageUrl = "has content"};
             Assert.ThrowsException<InvalidContentException>(() => service.CreateCategory(test));
         }
         [TestMethod()]
@@ -43,7 +43,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = null, Description = "has content", ImageUrl = "has content", IsActive = true };
+            Category test = new Category { Name = null, Description = "has content", ImageUrl = "has content"};
             Assert.ThrowsException<InvalidContentException>(() => service.CreateCategory(test)); ;
         }
         [TestMethod()]
@@ -51,7 +51,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = null, Description = "", ImageUrl = "has content", IsActive = true };
+            Category test = new Category { Name = null, Description = "", ImageUrl = "has content" };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateCategory(test)); ;
         }
         [TestMethod()]
@@ -59,7 +59,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = "has content", Description = null, ImageUrl = "has content", IsActive = true };
+            Category test = new Category { Name = "has content", Description = null, ImageUrl = "has content"};
             Assert.ThrowsException<InvalidContentException>(() => service.CreateCategory(test)); ;
         }
         [TestMethod()]
@@ -67,7 +67,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = "has content", Description = null, ImageUrl = null, IsActive = true };
+            Category test = new Category { Name = "has content", Description = null, ImageUrl = null };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateCategory(test)); ;
         }
         [TestMethod()]
@@ -75,7 +75,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = "has content", Description = null, ImageUrl = "", IsActive = true };
+            Category test = new Category { Name = "has content", Description = null, ImageUrl = "" };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateCategory(test)); ;
         }
         //test evt på .jpeg/.jpg /.png
@@ -87,7 +87,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             Category newCategory = new Category{Id = 1};
             categoryRepo.Setup(x => x.GetCategoryById(It.IsAny<int>()))
                 .Returns(newCategory);
-            Category test = new Category {Id = 1, Name = "has content", Description = "has content", ImageUrl = "has content", IsActive = true };
+            Category test = new Category {Id = 1, Name = "has content", Description = "has content", ImageUrl = "has content" };
             service.UpdateCategory(test);
             categoryRepo.Verify(x => x.UpdateCategory(It.IsAny<Category>()), Times.Once());
         }
@@ -96,7 +96,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = null, Description = "has content", ImageUrl = "has content", IsActive = true };
+            Category test = new Category { Name = null, Description = "has content", ImageUrl = "has content" };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateCategory(test));
         }
         [TestMethod()]
@@ -104,7 +104,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = "", Description = "has content", ImageUrl = "has content", IsActive = true };
+            Category test = new Category { Name = "", Description = "has content", ImageUrl = "has content"};
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateCategory(test));
         }
         [TestMethod()]
@@ -112,7 +112,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = "has content", Description = null, ImageUrl = "has content", IsActive = true };
+            Category test = new Category { Name = "has content", Description = null, ImageUrl = "has content" };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateCategory(test));
         }
         [TestMethod()]
@@ -120,7 +120,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = "has content", Description = "", ImageUrl = "has content", IsActive = true };
+            Category test = new Category { Name = "has content", Description = "", ImageUrl = "has content" };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateCategory(test));
         }
         [TestMethod()]
@@ -128,7 +128,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = "has content", Description = "has content", ImageUrl = "", IsActive = true };
+            Category test = new Category { Name = "has content", Description = "has content", ImageUrl = "" };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateCategory(test));
         }
         [TestMethod()]
@@ -136,7 +136,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         {
             var categoryRepo = new Mock<ICategoryRepository>();
             ICategoryApplicationService service = new CategoryApplicationService(categoryRepo.Object);
-            Category test = new Category { Name = "has content", Description = "has content", ImageUrl = null, IsActive = true };
+            Category test = new Category { Name = "has content", Description = "has content", ImageUrl = null };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateCategory(test));
         }
 
