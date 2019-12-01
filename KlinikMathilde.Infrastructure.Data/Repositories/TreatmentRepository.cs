@@ -19,9 +19,10 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public Treatment CreateTreatment(Treatment toAdd)
         {
-            var addedTreatment = _dbContext.Treatments.Add(toAdd).Entity;
+            _dbContext.Treatments.Attach(toAdd);
+            _dbContext.Entry(toAdd).State = EntityState.Added;
             _dbContext.SaveChanges();
-            return addedTreatment;
+            return toAdd;
         }
 
 
