@@ -37,7 +37,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     },
                     new Category
                     {
-                        Name = "Ansigtsbehandlinger", 
+                        Name = "Ansigtsbehandlinger",
                         Description = "Udsøgt omsorg til dit ansigt",
                         ImageUrl = "assets/img/treatments/facecircle.png",
                     },
@@ -94,7 +94,7 @@ namespace KlinikMathilde.Infrastructure.Data
                         Price = 2203,
                         Category = categories[2],
                         IsActive = false
-                        
+
                     }
                 };
 
@@ -131,12 +131,12 @@ namespace KlinikMathilde.Infrastructure.Data
                 },
                     new User {
                         Name = "Brian",
-                        Email = "test2@test.dk",
+                        Email = "test3@test.dk",
                         PasswordHash = passwordHashBrian,
                          Phonenumber=43434343,
                 PasswordSalt = passwordSaltBrian,
-                        IsAdmin = false,
-                    IsActivated = false
+                        IsAdmin = true,
+                    IsActivated = true
                 }
         };
 
@@ -150,7 +150,7 @@ namespace KlinikMathilde.Infrastructure.Data
                 {
                     Duration = 30,
                     BookingDate = DateTime.Now,
-                    BookingLines = new List<BookingLine> { bLine,bLine3 },
+                    BookingLines = new List<BookingLine> { bLine, bLine3 },
                     StartTime = new DateTime(2017, 12, 2, 14, 0, 0),
                     TotalPrice = 360,
                     User = users[0]

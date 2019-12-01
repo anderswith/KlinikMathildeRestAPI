@@ -95,7 +95,9 @@ namespace KlinikMathilde.Core.Helpers
             };
 
             if (user.IsAdmin)
+            {
                 claims.Add(new Claim(ClaimTypes.Role, "Administrator"));
+            }
 
             var token = new JwtSecurityToken(
                 new JwtHeader(new SigningCredentials(
