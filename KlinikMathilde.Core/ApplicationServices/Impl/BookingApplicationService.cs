@@ -11,10 +11,12 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
     public class BookingApplicationService: IBookingApplicationService
     {
         private IBookingRepository _rep;
+        private ITreatmentRepository _treatmentRep;
 
-        public BookingApplicationService(IBookingRepository rep)
+        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep)
         {
             _rep = rep;
+            _treatmentRep = treatmentRep; 
         }
 
         public Booking AddBooking(Booking booking)
@@ -24,8 +26,19 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new InvalidOperationException("A booking must have at least one service");
             }
+
+            // Get correct information on each treatment
+            foreach (var bookLine in booking.BookingLines)
+            {
+                var treatment = _treatmentRep.GetTreatmentById(bookLine.TreatmentId);
+                bookLine.Treatment = treatment;
+                bookLine.Price = treatment.Price;
+                
+            }
             // Set total duration
             booking.Duration = CalculateTotalDuration(booking.BookingLines);
+            // Set total price
+            booking.TotalPrice = CalculateTotalPrice(booking.BookingLines);
 
             if (booking.User == null)
             {
@@ -99,6 +112,17 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             }
             return total;
         }
+
+        private double CalculateTotalPrice(List<BookingLine> allBookingLines)
+        {
+            double total = 0;
+            foreach (var booking in allBookingLines)
+            {
+                total += booking.Treatment.Price;
+            }
+            return total;
+        }
+
 
         public Booking DeleteBooking(Booking booking)
         {

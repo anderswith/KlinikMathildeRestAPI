@@ -18,7 +18,16 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
         }
         public Booking AddBooking(Booking booking)
         {
-            throw new NotImplementedException();
+            // Detach tracked entries
+            var entries = _context.ChangeTracker.Entries().ToList();
+            foreach (var entry in entries)
+            {
+                entry.State = EntityState.Detached;
+            }
+            _context.Bookings.Attach(booking);
+            _context.Entry(booking).State = EntityState.Added;
+            _context.SaveChanges();
+            return booking;
         }
 
         public Booking DeleteBooking(Booking booking)
