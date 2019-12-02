@@ -79,8 +79,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new NoTreatmentException("The treatment does not exist");
             }
-
-
             return _treatRepo.UpdateTreatment(toUpdate);
         }
     }

@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.DomainServices.Helpers;
 using KlinikMathilde.Core.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -22,7 +23,9 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         // GET api/values
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
+
         public ActionResult<List<User>> Get()
         {
             try
