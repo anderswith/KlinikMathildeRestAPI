@@ -82,11 +82,12 @@ namespace KlinikMathilde.Infrastructure.Data
                         Price = 480,
                         Category = categories[2],
                         IsActive = true
-                    },new Treatment {
-                        Name = "JEG ER INAKTIV",
-                        Description = "JEG SKAL IKKE VÆRE HER",
-                        Duration = 60,
-                        Price = 480,
+                    },
+                    new Treatment {
+                        Name = "Hudscanning med produktvejledning",
+                        Description = "Få en scanning af din hud samt hudanalyse og produktvejledning.",
+                        Duration = 30,
+                        Price = 200,
                         Category = categories[2],
                         IsActive = false
                     },
@@ -123,14 +124,6 @@ namespace KlinikMathilde.Infrastructure.Data
                         IsActive = true
                     },
                     new Treatment {
-                        Name = "JEG ER INAKTIV",
-                        Description = "JEG SKAL IKKE VÆRE HER",
-                        Duration = 60,
-                        Price = 480,
-                        Category = categories[1],
-                        IsActive = false
-                    },
-                    new Treatment {
                         Name = "Fodbehandling",
                         Description = "Fodbehandlingen begynder med et lunt og blødgørende fodbad. Derefter beskæres og slibes den hårde hud og eventuelle ligtorne fjernes. Neglene klippes og slibes. Behandlingen afsluttes med cremepleje.",
                         Duration = 30,
@@ -153,14 +146,6 @@ namespace KlinikMathilde.Infrastructure.Data
                         Price = 450,
                         Category = categories[0],
                         IsActive = true
-                    },
-                    new Treatment {
-                        Name = "JEG ER INAKTIV",
-                        Description = "JEG SKAL IKKE VÆRE HER",
-                        Duration = 60,
-                        Price = 480,
-                        Category = categories[0],
-                        IsActive = false
                     },
                     new Treatment {
                         Name = "Wellness massage, ansigts-, nakke og skuldre",
@@ -195,10 +180,10 @@ namespace KlinikMathilde.Infrastructure.Data
                         IsActive = true
                     },
                     new Treatment {
-                        Name = "JEG ER INAKTIV",
-                        Description = "JEG SKAL IKKE VÆRE HER",
-                        Duration = 60,
-                        Price = 480,
+                        Name = "Fysiurgisk massage",
+                        Description = "Fysiurgisk massage, er en dybdegående massageform som afspænder muskler og led og øger blodcirkulationen i musklerne. Det er muligt at ønske fokus på et specifikt muskelområde eks. nakke/skulder.",
+                        Duration = 20,
+                        Price = 200,
                         Category = categories[3],
                         IsActive = false
                     },
@@ -235,10 +220,10 @@ namespace KlinikMathilde.Infrastructure.Data
                         IsActive = true
                     },
                     new Treatment {
-                        Name = "JEG ER INAKTIV",
-                        Description = "JEG SKAL IKKE VÆRE HER",
-                        Duration = 60,
-                        Price = 480,
+                        Name = "Hollywood",
+                        Description = "Berig din hverdag og få fjernet uønsket hårvækst med en varm voksbehandling af høj kvalitet.",
+                        Duration = 30,
+                        Price = 180,
                         Category = categories[4],
                         IsActive = false
                     }
