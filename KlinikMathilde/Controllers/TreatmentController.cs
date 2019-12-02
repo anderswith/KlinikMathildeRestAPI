@@ -19,11 +19,11 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         [HttpGet]
-        public ActionResult<List<Treatment>> GetAllTreatments([FromQuery] string categoryName)
+        public ActionResult<List<Treatment>> GetAllTreatments([FromQuery] string categoryName, string adminToken)
         {
             try
             {
-                return Ok(_serv.GetTreatments(categoryName));
+                return Ok(_serv.GetTreatments(categoryName, adminToken));
             }
             catch (Exception ex)
             {

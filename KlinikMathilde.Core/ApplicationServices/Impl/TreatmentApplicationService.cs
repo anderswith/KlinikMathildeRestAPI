@@ -5,27 +5,62 @@ using System.Text;
 using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using KlinikMathilde.Core.DomainServices;
 using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Core.Helpers;
 
 namespace KlinikMathilde.Core.ApplicationServices.Impl
 {
     public class TreatmentApplicationService : ITreatmentApplicationService
     {
+        private IAuthenticationHelper _authHelper;
         private ITreatmentRepository _treatRepo;
-        public TreatmentApplicationService(ITreatmentRepository treatRepo)
+        public TreatmentApplicationService(ITreatmentRepository treatRepo, IAuthenticationHelper helper)
         {
+            _authHelper = helper;
             _treatRepo = treatRepo;
         }
-        public List<Treatment> GetTreatments(string categoryName)
+        /**
+         * If an admin token is given the method returns all deleted treatments as well
+         */
+        public List<Treatment> GetTreatments(string categoryName, string adminToken)
         {
-            if (String.IsNullOrEmpty(categoryName))
+            if (!String.IsNullOrEmpty(adminToken))
             {
-                return _treatRepo.GetTreatments().ToList();
+                if (!_authHelper.ValidateToken(TokenOption.Login, adminToken, out ValidateTokenResult result))
+                {
+                    throw new InvalidTokenException("Not a valid admin token");
+                }
+                if (result.Role != "Administrator")
+                {
+                    throw new InvalidTokenException("Not a valid admin token");
+                }
+                if (String.IsNullOrEmpty(categoryName))
+                {
+                    return _treatRepo.GetTreatments().ToList();
+                }
+                else
+                {
+                    return _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower()).ToList();
+                }
             }
             else
             {
-                return _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower()).ToList();
+                List<Treatment> list; 
+                if (String.IsNullOrEmpty(categoryName))
+                {
+                    list = _treatRepo.GetTreatments().Where(x=>x.IsActive == true).ToList();
+                }
+                else
+                {
+                    list = _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower() && 
+                    x.IsActive == true).ToList();
+                }
+                //Remove sensitive information
+                foreach (var treatment in list)
+                {
+                    treatment.Category.Treatments = null;
+                }
+                return list;
             }
-
         }
         public Treatment CreateTreatment(Treatment toAdd)
         {

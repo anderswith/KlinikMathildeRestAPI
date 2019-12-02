@@ -8,5 +8,6 @@ namespace KlinikMathilde.Core.Helpers
     {
         public string Email { get; set; }
         public int Id { get; set; }
+        public string Role { get; set; }
     }
 }

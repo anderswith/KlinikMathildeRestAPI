@@ -153,7 +153,8 @@ namespace KlinikMathilde.Core.Helpers
                 var allClaims = claims.ToList();
                 var email = allClaims[1].Value;
                 var id = allClaims[2].Value;
-                result = new ValidateTokenResult { Email = email, Id = System.Convert.ToInt32(id) };
+                var role = allClaims[3].Value;
+                result = new ValidateTokenResult { Role= role, Email = email, Id = System.Convert.ToInt32(id) };
                return true; 
             }
             catch

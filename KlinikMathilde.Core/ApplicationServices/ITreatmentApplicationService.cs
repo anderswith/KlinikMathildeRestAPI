@@ -7,7 +7,7 @@ namespace KlinikMathilde.Core.ApplicationServices
 {
     public interface ITreatmentApplicationService
     {
-        List<Treatment> GetTreatments(string categoryName);
+        List<Treatment> GetTreatments(string categoryName, string adminToken = null);
         Treatment CreateTreatment(Treatment toAdd);
         Treatment UpdateTreatment(Treatment toUpdate);
     }
