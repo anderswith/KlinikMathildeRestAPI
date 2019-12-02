@@ -143,11 +143,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 foreach (var preBook in allBookings)
                 {
                     DateTime preBookEndTime = preBook.StartTime.AddMinutes(preBook.Duration);
-                    if (preBook.StartTime <= tempStart && tempStart < preBookEndTime)
+                    if (preBook.StartTime <= tempStart && preBookEndTime > tempStart  )
                     {
                         validBookingTime = false; ;
                     }
-                    if (preBook.StartTime < tempEnd && tempEnd <= preBookEndTime)
+                    if (preBookEndTime >=tempEnd && preBook.StartTime < tempEnd)
                     {
                         validBookingTime = false; ;
                     }
@@ -162,7 +162,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                         {
                             validBookingTime = false; ;
                         }
-                        if (currentBreak.BreakEnd > tempEnd && currentBreak.BreakStart < tempEnd)
+                        if (currentBreak.BreakEnd >= tempEnd && currentBreak.BreakStart < tempEnd)
                         {
                             validBookingTime = false; ;
                         }
