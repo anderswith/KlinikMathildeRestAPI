@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Core.Helpers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -15,9 +16,12 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     public class BookingController : ControllerBase
     {
         private IBookingApplicationService _service;
-        public BookingController(IBookingApplicationService service)
+        private IAuthenticationHelper _authHelper;
+
+        public BookingController(IBookingApplicationService service, IAuthenticationHelper helper)
         {
             _service = service;
+            _authHelper = helper;
         }
 
         [HttpGet]
@@ -54,6 +58,14 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
+                var accessToken = Request.Headers["Authorization"];
+                string token = accessToken[0].Substring(7);
+                _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
+                if(result.Id != booking.User.Id)
+                {
+                    return BadRequest("ID mismatch");
+                }
+                    
                 return Ok(_service.AddBooking(booking));
             }
             catch (Exception ex)
