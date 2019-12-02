@@ -43,13 +43,13 @@ namespace KlinikMathilde.Infrastructure.Data
                     },
                     new Category
                     {
-                        Name = "Super massage",
+                        Name = "Massage og kropsbehandlinger",
                         Description = "Godt for sjælden",
                         ImageUrl = "assets/img/treatments/massagecircle.png"
                     },
                     new Category
                     {
-                        Name = "Voksbehandling",
+                        Name = "Voksbehandlinger",
                         Description = "Få den udsøgte glatte hud med en voksbehandling",
                         ImageUrl = "assets/img/treatments/waxcircle.png"
                     }
@@ -139,7 +139,7 @@ namespace KlinikMathilde.Infrastructure.Data
                         IsActive = true
                     },
                     new Treatment {
-                        Name = "luksus fodbehandling",
+                        Name = "Luksus fodbehandling",
                         Description = "Fodbehandlingen begynder med et lunt og blødgørende fodbad. Derefter beskæres og slibes den hårde hud og eventuelle ligtorne fjernes. Neglene klippes og slibes. Afsluttes med en lækker creme samt afslappende massage af fødder og underben.",
                         Duration = 45,
                         Price = 415,
@@ -204,7 +204,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     },
                     new Treatment {
                         Name = "Overlæbe eller hage",
-                        Description = "hårfjernelse",
+                        Description = "Berig din hverdag og få fjernet uønsket hårvækst med en varm voksbehandling af høj kvalitet. ",
                         Duration = 15,
                         Price = 100,
                         Category = categories[4],
@@ -212,7 +212,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     },
                     new Treatment {
                         Name = "Overlæbe, hage og kind",
-                        Description = "hårfjernelse",
+                        Description = "Få fjernet uønsket hårvækst",
                         Duration = 30,
                         Price = 200,
                         Category = categories[4],
@@ -220,7 +220,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     },
                     new Treatment {
                         Name = "Underben",
-                        Description = "hårfjernelse",
+                        Description = "Berig din hverdag og få fjernet uønsket hårvækst med en varm voksbehandling af høj kvalitet.",
                         Duration = 25,
                         Price = 275,
                         Category = categories[4],
@@ -228,7 +228,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     },
                     new Treatment {
                         Name = "Bikini-linie",
-                        Description = "hårfjernelse",
+                        Description = "Berig din hverdag og få fjernet uønsket hårvækst med en varm voksbehandling af høj kvalitet.",
                         Duration = 30,
                         Price = 180,
                         Category = categories[4],
