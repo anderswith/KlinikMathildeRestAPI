@@ -231,8 +231,8 @@ namespace KlinikMathilde.Infrastructure.Data
 
                 context.Treatments.AddRange(treatments);
 
-                WebpageSection section = new WebpageSection { Section = "banner", Content = "Great offers on treatments this week" };
-                WebpageSection s1 = new WebpageSection { Section = "carousel", Content = "Overskrift1¤Gode tilbud hele julen¤Overskrift2¤10% på alt fodpleje¤Overskrift3¤Åbent helt indtil nytår" };
+                WebpageSection section = new WebpageSection { Section = "banner", Content = "20% på alle voksbehandlinger denne uge" };
+                WebpageSection s1 = new WebpageSection { Section = "carousel", Content = "December er kommet¤Gode tilbud hele julen¤Gode tilbud¤10% på alt fodpleje¤Nye åbningstider¤Åbent helt indtil nytår" };
 
                 string password = "1234";
                 byte[] passwordHashJoe, passwordSaltJoe, passwordHashAnn, passwordSaltAnn, passwordHashBrian, passwordSaltBrian;
