@@ -1,0 +1,44 @@
+﻿using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.Entities;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace KlinikMathilde.Infrastructure.Data.Repositories
+{
+    public class BookingRepository: IBookingRepository
+    {
+        private ClinicContext _context;
+
+        public BookingRepository(ClinicContext con)
+        {
+            _context = con;
+        }
+        public Booking AddBooking(Booking booking)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Booking DeleteBooking(Booking booking)
+        {
+            throw new NotImplementedException();
+        }
+
+        public IEnumerable<Workday> GetWorkDays()
+        {
+            return _context.Workdays.Include(x=>x.Breaks).ToList();
+        }
+
+        public Booking GetBookingById(int id)
+        {
+            return _context.Bookings.FirstOrDefault(x => x.Id == id);
+        }
+
+        public IEnumerable<Booking> GetBookings()
+        {
+            return _context.Bookings;
+        }
+    }
+}

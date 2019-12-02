@@ -1,0 +1,197 @@
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using KlinikMathilde.Core.ApplicationServices.Impl;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Core.ApplicationServices.Exceptions;
+using Moq;
+
+namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
+{
+    [TestClass()]
+    public class BookingApplicationServiceTests
+    {
+
+        [TestMethod()]
+        public void BookingStartTimeCantBeInThePastTest()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Treatment chosenService = new Treatment { Id = 1, Name = "Massage", Price = 200, Duration = 15 };
+            List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
+            Booking booking = new Booking { BookingLines = list, StartTime = DateTime.Now.AddDays(-3), User = new User { Id = 1 } };
+
+            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking));
+        }
+
+        [TestMethod()]
+        public void BookingMustHaveBookinglinesTest()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Booking booking = new Booking { BookingLines = null, StartTime = DateTime.Now.AddDays(-3), User = new User { Id = 1 } };
+            Assert.ThrowsException<InvalidOperationException>(() => bookService.AddBooking(booking));
+        }
+        [TestMethod()]
+        public void BookingMustHaveStartTimeTest()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Treatment chosenService = new Treatment { Id = 1, Name = "Massage", Price = 200, Duration = 15 };
+
+            List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
+            Booking booking = new Booking { BookingLines = list, User = new User { Id = 1 } };
+            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking));
+        }
+        [TestMethod()]
+        public void BookingMustHaveUserTest()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 15, Id = 1 };
+            List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
+            Booking booking = new Booking { BookingLines = list, StartTime = DateTime.Now.AddDays(3) };
+            Assert.ThrowsException<NoUserException>(() => bookService.AddBooking(booking));
+        }
+        [TestMethod()]
+        public void BookingMustBeOnAWorkingDayTest()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            //Make available work days
+            Workday day = new Workday { StartingHours = new DateTime(2055, 10, 2, 8, 0, 0), EndingHours = new DateTime(2055, 10, 2, 16, 0, 0) };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 15, Id = 1 };
+            List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
+            Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 1, 8, 0, 0) };
+            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking));
+        }
+        [TestMethod()]
+        public void BookingMustNotEndAfterWorkingDay()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            //Make available work days
+            Workday day = new Workday { StartingHours = new DateTime(2055, 10, 2, 8, 0, 0), EndingHours = new DateTime(2055, 10, 2, 16, 0, 0) };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 45, Id = 1 };
+            List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
+            Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 15, 30, 0) };
+            Assert.ThrowsException<ExtendingWorkdayException>(() => bookService.AddBooking(booking));
+        }
+        [TestMethod()]
+        public void BookingMustNotStartBeforeWorkingDay()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            //Make available work days
+            Workday day = new Workday { StartingHours = new DateTime(2055, 10, 2, 8, 0, 0), EndingHours = new DateTime(2055, 10, 2, 16, 0, 0) };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 45, Id = 1 };
+            List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
+            Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 7, 30, 0) };
+            Assert.ThrowsException<ExtendingWorkdayException>(() => bookService.AddBooking(booking));
+        }
+        [TestMethod()]
+        public void BookingMustNotOverlapTest()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            //Make available work days
+            Workday day = new Workday { StartingHours = new DateTime(2055, 10, 2, 8, 0, 0), EndingHours = new DateTime(2055, 10, 2, 16, 0, 0) };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
+            //Make premade bookings
+            Booking book1 = new Booking { Duration = 30, User = new User { Id = 1 }, StartTime = new DateTime(2055, 10, 2, 8, 0, 0) };
+            Booking book2 = new Booking { Duration = 30, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 10, 0, 0) };
+            bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 15, Id = 1 };
+            List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
+            Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 10, 15, 0) };
+            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking));
+        }
+        [TestMethod()]
+        public void BookingMustNotEndInBreak()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            //Make available work days
+            WorkBreak b1 = new WorkBreak { BreakStart = new DateTime(2055, 10, 2, 11, 30, 0), BreakEnd = new DateTime(2055, 10, 2, 12, 0, 0) };
+            Workday day = new Workday { Breaks = new List<WorkBreak> { b1 }, StartingHours = new DateTime(2055, 10, 2, 8, 0, 0), EndingHours = new DateTime(2055, 10, 2, 16, 0, 0) };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
+            //Make premade bookings
+            Booking book1 = new Booking { Duration = 30, User = new User { Id = 1 }, StartTime = new DateTime(2055, 10, 2, 8, 0, 0) };
+            Booking book2 = new Booking { Duration = 30, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 10, 0, 0) };
+            bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 30, Id = 1 };
+            List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
+            Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 11, 15, 0) };
+            Assert.ThrowsException<BookingIsInBreakException>(() => bookService.AddBooking(booking));
+        }
+        [TestMethod()]
+        public void BookingMustNotStartInBreak()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            //Make available work days
+            WorkBreak b1 = new WorkBreak { BreakStart = new DateTime(2055, 10, 2, 11, 30, 0), BreakEnd = new DateTime(2055, 10, 2, 12, 0, 0) };
+            Workday day = new Workday { Breaks = new List<WorkBreak> { b1 }, StartingHours = new DateTime(2055, 10, 2, 8, 0, 0), EndingHours = new DateTime(2055, 10, 2, 16, 0, 0) };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
+            //Make premade bookings
+            Booking book1 = new Booking { Duration = 30, User = new User { Id = 1 }, StartTime = new DateTime(2055, 10, 2, 8, 0, 0) };
+            Booking book2 = new Booking { Duration = 30, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 10, 0, 0) };
+            bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 30, Id = 1 };
+            List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
+            Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 11, 35, 0) };
+            Assert.ThrowsException<BookingIsInBreakException>(() => bookService.AddBooking(booking));
+        }
+
+        [TestMethod()]
+        public void GetAvailableBookingsTest()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            //Make available work days
+            Workday day = new Workday { StartingHours = new DateTime(2055, 10, 2, 8, 0, 0), EndingHours = new DateTime(2055, 10, 2, 12, 0, 0) };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
+            //Make premade bookings
+            Booking book1 = new Booking { Duration = 30, User = new User { Id = 1 }, StartTime = new DateTime(2055, 10, 2, 8, 0, 0) };
+            Booking book2 = new Booking { Duration = 30, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 10, 0, 0) };
+            bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            var list = bookService.GetAvailableBookingTimes(30, new DateTime(2055, 10, 2));
+            Assert.AreEqual(10, list.Count);
+        }
+        [TestMethod()]
+        public void GetAvailableBookingsTest2()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            //Make available work days
+            Workday day = new Workday { StartingHours = new DateTime(2055, 10, 2, 12, 0, 0), EndingHours = new DateTime(2055, 10, 2, 15, 0, 0) };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
+            //Make premade bookings
+            Booking book1 = new Booking { Duration = 15, User = new User { Id = 1 }, StartTime = new DateTime(2055, 10, 2, 12, 15, 0) };
+            Booking book2 = new Booking { Duration = 20, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 14, 0, 0) };
+            bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            var list = bookService.GetAvailableBookingTimes(30, new DateTime(2055, 10, 2));
+            Assert.AreEqual(6, list.Count);
+        }
+        [TestMethod]
+        public void GetAvailableBookingsTest3()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            //Make available work days
+            Workday day = new Workday { StartingHours = new DateTime(2055, 10, 2, 12, 0, 0), EndingHours = new DateTime(2055, 10, 2, 15, 0, 0) };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
+            //Make premade bookings
+            Booking book1 = new Booking { Duration = 30, User = new User { Id = 1 }, StartTime = new DateTime(2055, 10, 2, 12, 0, 0) };
+            Booking book2 = new Booking { Duration = 120, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 13, 0, 0) };
+            bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object);
+            var list = bookService.GetAvailableBookingTimes(30, new DateTime(2055, 10, 2));
+            Assert.AreEqual(1, list.Count);
+        }
+    }
+}

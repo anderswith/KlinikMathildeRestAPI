@@ -1,10 +1,17 @@
-﻿using System;
+﻿using KlinikMathilde.Core.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace KlinikMathilde.Core.ApplicationServices.Impl
 {
-    interface IBookingApplicationService
+    public interface IBookingApplicationService
     {
+        Booking AddBooking(Booking booking);
+        Booking DeleteBooking(Booking booking);
+        List<Booking> GetBookings();
+        Booking GetBookingById(int id);
+        List<DateTime> GetAvailableBookingTimes(int duration, DateTime chosenDay);
+        List<Workday> GetAvailableDays(DateTime now);
     }
 }

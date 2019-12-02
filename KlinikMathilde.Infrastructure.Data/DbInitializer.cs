@@ -285,7 +285,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     StartTime = new DateTime(2017, 12, 2, 14, 0, 0),
                     TotalPrice = 360,
                     User = users[0]
-                }); ;
+                });
                 context.Bookings.Add(new Booking
                 {
                     Duration = 60,
@@ -294,7 +294,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     StartTime = new DateTime(2017, 12, 2, 15, 0, 0),
                     TotalPrice = 180,
                     User = users[1]
-                }); ;
+                });
                 context.Bookings.Add(new Booking
                 {
                     Duration = 100,
@@ -303,9 +303,66 @@ namespace KlinikMathilde.Infrastructure.Data
                     StartTime = DateTime.Now.AddHours(24).AddMinutes(15),
                     TotalPrice = 250,
                     User = users[0]
-                }); ; ; ;
+                }); 
                 context.WebpageSections.Add(section);
                 context.WebpageSections.Add(s1);
+
+                //Make available work days
+                Workday day0 = new Workday { 
+                    StartingHours = new DateTime(2019, 12, 15, 8, 0, 0), 
+                    EndingHours = new DateTime(2019, 12, 15, 16, 0, 0) };
+
+
+                WorkBreak b1 = new WorkBreak { 
+                    BreakStart = new DateTime(2019, 12, 16, 11, 30, 0),
+                    BreakEnd = new DateTime(2019, 12, 16, 12, 0, 0) };
+                Workday day = new Workday { 
+                    Breaks = new List<WorkBreak> { b1 }, 
+                    StartingHours = new DateTime(2019, 12, 16, 8, 0, 0), 
+                    EndingHours = new DateTime(2019, 12, 16, 16, 0, 0) };
+
+                WorkBreak b2 = new WorkBreak { 
+                    BreakStart = new DateTime(2019, 12, 17, 11, 30, 0), 
+                    BreakEnd = new DateTime(2019, 12, 17, 12, 0, 0) };
+                WorkBreak b3 = new WorkBreak {
+                    BreakStart = new DateTime(2019, 12, 17, 13, 30, 0),
+                    BreakEnd = new DateTime(2019, 12, 17, 14, 0, 0)
+                };
+                Workday day2 = new Workday {
+                    Breaks = new List<WorkBreak> { b2, b3 }, 
+                    StartingHours = new DateTime(2019, 12, 17, 8, 0, 0), 
+                    EndingHours = new DateTime(2019, 12, 17, 16, 0, 0) };
+
+                Workday day3 = new Workday { 
+                    StartingHours = new DateTime(2019, 12, 18, 8, 0, 0), 
+                    EndingHours = new DateTime(2019, 12, 18, 16, 0, 0) };
+
+                WorkBreak b4 = new WorkBreak
+                {
+                    BreakStart = new DateTime(2019, 12, 19, 8, 30, 0),
+                    BreakEnd = new DateTime(2019, 12, 19, 9, 0, 0)
+                };
+                Workday day4 = new Workday
+                {
+                    Breaks = new List<WorkBreak> { b4 },
+                    StartingHours = new DateTime(2019, 12, 19, 8, 0, 0),
+                    EndingHours = new DateTime(2019, 12, 19, 10, 0, 0)
+                };
+
+                context.Workdays.AddRange(day0, day, day2, day3, day4);
+
+                BookingLine bLine5 = new BookingLine { Price = 250, TreatmentId = 1 };
+                context.Bookings.Add(new Booking
+                {
+                    Duration = 60,
+                    BookingDate = DateTime.Now,
+                    BookingLines = new List<BookingLine> { bLine5 },
+                    StartTime = new DateTime(2019, 12, 17, 14, 0, 0),
+                    TotalPrice = 360,
+                    User = users[0]
+                });
+
+
                 context.SaveChanges();
             }
         }

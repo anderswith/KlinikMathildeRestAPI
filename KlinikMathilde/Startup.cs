@@ -110,6 +110,8 @@ namespace KlinikMathilde
             services.AddScoped<IEmailApplicationService, EmailApplicationService>();
             services.AddScoped<IPasswordValidator, PasswordValidator>();
 
+            services.AddScoped<IBookingApplicationService, BookingApplicationService>();
+            services.AddScoped<IBookingRepository, BookingRepository>();
 
             services.AddScoped<IVisitorApplicationService, VisitorApplicationService>();
 

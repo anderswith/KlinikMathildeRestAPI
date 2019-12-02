@@ -1,0 +1,198 @@
+﻿using KlinikMathilde.Core.ApplicationServices.Exceptions;
+using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace KlinikMathilde.Core.ApplicationServices.Impl
+{
+    public class BookingApplicationService: IBookingApplicationService
+    {
+        private IBookingRepository _rep;
+
+        public BookingApplicationService(IBookingRepository rep)
+        {
+            _rep = rep;
+        }
+
+        public Booking AddBooking(Booking booking)
+        {
+
+            if (booking.BookingLines == null)
+            {
+                throw new InvalidOperationException("A booking must have at least one service");
+            }
+            // Set total duration
+            booking.Duration = CalculateTotalDuration(booking.BookingLines);
+
+            if (booking.User == null)
+            {
+                throw new NoUserException("A booking must have a user");
+            }
+            if (booking.StartTime < DateTime.Now)
+            {
+                throw new InvalidDateException("A booking can't be in the past");
+            }
+            // Check if the booking time is on a work day
+            var workDay = _rep.GetWorkDays().FirstOrDefault(x => x.StartingHours.Date == booking.StartTime.Date);
+            if (workDay == null)
+            {
+                throw new InvalidDateException("The requested booking date isn't on an available work day");
+            }
+            // Check if the booking extends the working day
+
+            if (booking.StartTime < workDay.StartingHours)
+            {
+                throw new ExtendingWorkdayException("The booking starts before the working day begins");
+            }
+            if (workDay.EndingHours < booking.StartTime.AddMinutes(booking.Duration))
+            {
+                throw new ExtendingWorkdayException("The booking ends after the working day ends");
+            }
+            // Check if the booking interferes with the break(s)
+            if (workDay.Breaks != null)
+            {
+                foreach (var currentBreak in workDay.Breaks)
+                {
+                    if (currentBreak.BreakStart < booking.StartTime && currentBreak.BreakEnd > booking.StartTime)
+                    {
+                        throw new BookingIsInBreakException("The booking can't start during the break");
+                    }
+                    DateTime bookingEnd = booking.StartTime.AddMinutes(booking.Duration);
+                    if (currentBreak.BreakEnd > bookingEnd && currentBreak.BreakStart < bookingEnd)
+                    {
+                        throw new BookingIsInBreakException("The booking can't end during the break");
+                    }
+                }
+            }
+
+
+            // Check if it is possible to make the booking
+            // Get all bookings on the same day as the requested booking
+            var allBookings = _rep.GetBookings().Where(x => x.StartTime.Date == booking.StartTime.Date).ToList();
+            // Check if the added bookings interferes with another booking 
+            foreach (var preBook in allBookings)
+            {
+                DateTime preBookEndTime = preBook.StartTime.AddMinutes(preBook.Duration);
+                DateTime bookEndTime = booking.StartTime.AddMinutes(booking.Duration);
+
+                if (preBook.StartTime <= booking.StartTime && booking.StartTime < preBookEndTime)
+                {
+                    throw new InvalidDateException("The requested booking is overlapping with another");
+                }
+                if (preBook.StartTime < bookEndTime && bookEndTime <= preBookEndTime)
+                {
+                    throw new InvalidDateException("The requested booking is overlapping with another");
+                }
+            }
+            return _rep.AddBooking(booking);
+        }
+
+        private int CalculateTotalDuration(List<BookingLine> allBookingLines)
+        {
+            int total = 0;
+            foreach (var booking in allBookingLines)
+            {
+                total += booking.Treatment.Duration;
+            }
+            return total;
+        }
+
+        public Booking DeleteBooking(Booking booking)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Booking GetBookingById(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<Booking> GetBookings()
+        {
+            throw new NotImplementedException();
+        }
+        /**
+         * Gets all available booking times with a spacing of 15 minutes
+         */
+        public List<DateTime> GetAvailableBookingTimes(int duration, DateTime chosenDate)
+        {
+            List<DateTime> availableBookingTimes = new List<DateTime>();
+
+            var workingDay = _rep.GetWorkDays().FirstOrDefault(x => x.StartingHours.Date == chosenDate.Date);
+            if (workingDay == null)
+            {
+                // Not even a working day
+                return availableBookingTimes;
+            }
+            // Check each 15 minutes of the day if there is space for the booking
+
+            // Get all bookings on the same day as the chosen date
+            var allBookings = _rep.GetBookings().Where(x => x.StartTime.Date == chosenDate.Date).ToList();
+
+            // Check if the current time interferes with another booking 
+            bool reachedEnd = false;
+            DateTime tempStart = workingDay.StartingHours;
+            DateTime tempEnd = tempStart.AddMinutes(duration);
+            while (!reachedEnd)
+            {
+                bool validBookingTime = true;
+                // Check if the current time overlaps any bookings
+                foreach (var preBook in allBookings)
+                {
+                    DateTime preBookEndTime = preBook.StartTime.AddMinutes(preBook.Duration);
+                    if (preBook.StartTime <= tempStart && tempStart < preBookEndTime)
+                    {
+                        validBookingTime = false; ;
+                    }
+                    if (preBook.StartTime < tempEnd && tempEnd <= preBookEndTime)
+                    {
+                        validBookingTime = false; ;
+                    }
+                }
+                // Check if the booking is in a break
+                // Check if the booking interferes with the break(s)
+                if (workingDay.Breaks != null)
+                {
+                    foreach (var currentBreak in workingDay.Breaks)
+                    {
+                        if (currentBreak.BreakStart <= tempStart && currentBreak.BreakEnd > tempStart)
+                        {
+                            validBookingTime = false; ;
+                        }
+                        if (currentBreak.BreakEnd > tempEnd && currentBreak.BreakStart < tempEnd)
+                        {
+                            validBookingTime = false; ;
+                        }
+                    }
+                }
+
+                // Checks if the current time extends the end of the working day
+                if (tempEnd > workingDay.EndingHours)
+                {
+                    reachedEnd = true;
+                    break;
+                }
+                if (validBookingTime)
+                {
+                    availableBookingTimes.Add(tempStart);
+                }
+                tempStart = tempStart.AddMinutes(15);
+                tempEnd = tempEnd.AddMinutes(15);
+            }
+            foreach (var item in availableBookingTimes)
+            {
+                System.Diagnostics.Debug.WriteLine(item);
+            }
+            return availableBookingTimes;
+        }
+
+        public List<Workday> GetAvailableDays(DateTime now)
+        {
+            return _rep.GetWorkDays().OrderBy(x => x.StartingHours).Where(x => x.StartingHours.Date >= now.Date).ToList();
+        }
+    }
+}
+
