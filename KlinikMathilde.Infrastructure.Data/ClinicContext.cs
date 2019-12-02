@@ -25,7 +25,7 @@ namespace KlinikMathilde.Infrastructure.Data
              .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Treatment>().HasOne(o => o.Category)
- .WithMany(c => c.Treatments).OnDelete(DeleteBehavior.SetNull);
+            .WithMany(c => c.Treatments).OnDelete(DeleteBehavior.SetNull);
 
 
             // Setting up many-to-many
