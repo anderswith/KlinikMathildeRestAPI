@@ -303,7 +303,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     StartTime = DateTime.Now.AddHours(2).AddMinutes(15),
                     TotalPrice = 250,
                     User = users[0]
-                }); 
+                });
                 context.WebpageSections.Add(section);
                 context.WebpageSections.Add(s1);
 
@@ -350,19 +350,6 @@ namespace KlinikMathilde.Infrastructure.Data
                 };
 
                 context.Workdays.AddRange(day0, day, day2, day3, day4);
-
-                BookingLine bLine5 = new BookingLine { Price = 250, TreatmentId = 1 };
-                context.Bookings.Add(new Booking
-                {
-                    Duration = 60,
-                    BookingDate = DateTime.Now,
-                    BookingLines = new List<BookingLine> { bLine5 },
-                    StartTime = new DateTime(2019, 12, 17, 14, 0, 0),
-                    TotalPrice = 360,
-                    User = users[0]
-                });
-
-
                 context.SaveChanges();
             }
         }
