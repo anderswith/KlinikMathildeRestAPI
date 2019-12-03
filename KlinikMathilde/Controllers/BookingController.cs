@@ -65,5 +65,21 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [Authorize]
+        [HttpDelete("{id}")]
+        public ActionResult<Booking> Delete(int id)
+        {
+            try
+            {
+                var accessToken = Request.Headers["Authorization"];
+                string token = accessToken[0].Substring(7);    
+                return Ok(_service.DeleteBooking(id, token));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

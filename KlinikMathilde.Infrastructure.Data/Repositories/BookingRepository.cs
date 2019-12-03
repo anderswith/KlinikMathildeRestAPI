@@ -32,7 +32,10 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public Booking DeleteBooking(Booking booking)
         {
-            throw new NotImplementedException();
+            _context.Bookings.Attach(booking);
+            _context.Entry(booking).State = EntityState.Deleted;
+            _context.SaveChanges();
+            return booking;
         }
 
         public IEnumerable<Workday> GetWorkDays()
@@ -42,7 +45,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public Booking GetBookingById(int id)
         {
-            return _context.Bookings.FirstOrDefault(x => x.Id == id);
+            return _context.Bookings.Include(x => x.User).FirstOrDefault(x => x.Id == id);
         }
 
         public IEnumerable<Booking> GetBookings()

@@ -133,9 +133,23 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         }
 
 
-        public Booking DeleteBooking(Booking booking)
+        public Booking DeleteBooking(int bookingId, string token)
         {
-            throw new NotImplementedException();
+            var booking =_rep.GetBookingById(bookingId);
+            if(booking == null)
+            {
+                throw new InvalidIdException("No booking with given id");
+            }
+
+            // Uses the validateToken method to get the ID 
+            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
+
+            if (result.Id != booking.User.Id)
+            {
+                throw new InvalidIdException("Mismatch between ID's");
+            }
+
+            return _rep.DeleteBooking(booking);
         }
 
         public Booking GetBookingById(int id)

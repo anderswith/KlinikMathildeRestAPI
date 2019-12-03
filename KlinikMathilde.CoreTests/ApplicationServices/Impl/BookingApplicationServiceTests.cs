@@ -259,5 +259,19 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var list = bookService.GetAvailableBookingTimes(30, new DateTime(2055, 10, 2));
             Assert.AreEqual(1, list.Count);
         }
+        [TestMethod]
+        public void DeleteBookingWithIdMismatchThrowsError()
+        {
+            var bookingRep = new Mock<IBookingRepository>();
+            bookingRep.Setup(x => x.GetBookingById(It.IsAny<int>())).Returns(new Booking { User = new User { Id = 2 } });
+            var treatmentRep = new Mock<ITreatmentRepository>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+            var result = new ValidateTokenResult { Id = 1 };
+            authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
+
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+    
+            Assert.ThrowsException<InvalidIdException>(() => bookService.DeleteBooking(2, "token"));
+        }
     }
 }

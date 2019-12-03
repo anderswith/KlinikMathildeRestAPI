@@ -282,7 +282,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     Duration = 30,
                     BookingDate = DateTime.Now,
                     BookingLines = new List<BookingLine> { bLine, bLine3 },
-                    StartTime = new DateTime(2017, 12, 2, 14, 0, 0),
+                    StartTime = DateTime.Now.AddHours(25).AddMinutes(15),
                     TotalPrice = 360,
                     User = users[0]
                 });
@@ -300,7 +300,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     Duration = 100,
                     BookingDate = DateTime.Now,
                     BookingLines = new List<BookingLine> { bLine4 },
-                    StartTime = DateTime.Now.AddHours(2).AddMinutes(15),
+                    StartTime = DateTime.Now.AddHours(25).AddMinutes(15),
                     TotalPrice = 250,
                     User = users[0]
                 });
