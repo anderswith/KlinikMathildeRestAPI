@@ -16,12 +16,10 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     public class BookingController : ControllerBase
     {
         private IBookingApplicationService _service;
-        private IAuthenticationHelper _authHelper;
 
-        public BookingController(IBookingApplicationService service, IAuthenticationHelper helper)
+        public BookingController(IBookingApplicationService service)
         {
             _service = service;
-            _authHelper = helper;
         }
 
         [HttpGet]

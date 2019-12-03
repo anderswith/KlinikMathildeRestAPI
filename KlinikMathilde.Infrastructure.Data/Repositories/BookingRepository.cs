@@ -47,7 +47,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public IEnumerable<Booking> GetBookings()
         {
-            return _context.Bookings;
+            return _context.Bookings.Include(u=>u.User).Include(p => p.BookingLines).ThenInclude(t => t.Treatment);
         }
     }
 }

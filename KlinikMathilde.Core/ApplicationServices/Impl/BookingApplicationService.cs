@@ -145,7 +145,26 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public List<Booking> GetBookings()
         {
-            throw new NotImplementedException();
+            var list = _rep.GetBookings().ToList();
+            RemoveSensitiveData(list);
+            return list;
+            
+        }
+
+        public void RemoveSensitiveData(List<Booking> bookings)
+        {
+            foreach (var booking in bookings)
+            {
+                booking.User.PasswordHash = null;
+                booking.User.PasswordSalt = null;
+                // Remove all sensitive information
+                foreach (var bookingLine in booking.BookingLines)
+                {
+                    // Remove the nested user object
+                    bookingLine.Treatment.BookingLines = null;
+                }
+            }
+           
         }
         /**
          * Gets all available booking times with a spacing of 15 minutes
