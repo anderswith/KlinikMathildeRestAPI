@@ -38,8 +38,8 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         // GET api/values/5
-        [HttpGet("{id}")]
         [Authorize]
+        [HttpGet("{id}")]
         public ActionResult<User> Get(int id)
         {
             try
@@ -71,8 +71,8 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         // PUT api/values/5
-        [HttpPut("{id}")]
         [Authorize]
+        [HttpPut("{id}")]
         public ActionResult<User> Put(int id, [FromBody] User updatedUser)
         {
             if (id < 1 || id != updatedUser.Id)
@@ -102,6 +102,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         // DELETE api/values/5
+        [Authorize(Roles = "Administrator")]
         [HttpDelete("{id}")]
         public ActionResult<User> Delete(int id)
         {

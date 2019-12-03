@@ -18,9 +18,8 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             this._serv = serv;
         }
-
-        [HttpGet]
         [Authorize(Roles = "Administrator")]
+        [HttpGet]
         public ActionResult<List<Treatment>> GetAllTreatments([FromQuery] string categoryName)
         {
             try
@@ -32,9 +31,8 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 return BadRequest(ex.Message);
             }
         }
-
-        [HttpPut("{id}")]
         [Authorize(Roles = "Administrator")]
+        [HttpPut("{id}")]
         public ActionResult<Treatment> Put(int id, [FromBody] Treatment treatment)
         {
             if (id != treatment.Id)
@@ -51,8 +49,8 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             }
         }
 
-        [HttpPost]
         [Authorize(Roles = "Administrator")]
+        [HttpPost]
         public ActionResult<Treatment> Post([FromBody] Treatment addedTreatment)
         {
             try

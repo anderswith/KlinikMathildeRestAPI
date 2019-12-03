@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,7 +33,7 @@ namespace KlinikMathilde.UI_RestAPI.Controllers
                 return BadRequest(ex.Message);
             }
         }
-
+        [Authorize(Roles = "Administrator")]
         [HttpPut("{id}")]
         public ActionResult<WebpageSection> Put(string id, [FromBody] WebpageSection updatedSection)
         {
