@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using KlinikMathilde.Core.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KlinikMathilde.UI.RestAPI.Controllers
@@ -29,7 +30,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 return BadRequest(ex.Message);
             }
         }
-
+        [Authorize(Roles = "Administrator")]
         [HttpPost]
         public ActionResult<Category> Post([FromBody] Category addedCategory)
         {
@@ -42,7 +43,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 return BadRequest(ex.Message);
             }
         }
-
+        [Authorize(Roles = "Administrator")]
         [HttpPut("{id}")]
         public ActionResult<Category> Put(int id, [FromBody] Category category)
         {
@@ -59,6 +60,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 return BadRequest(ex.Message);
             }
         }
+        [Authorize(Roles = "Administrator")]
         [HttpDelete("{id}")]
         public ActionResult<Category> Delete(int id)
         {

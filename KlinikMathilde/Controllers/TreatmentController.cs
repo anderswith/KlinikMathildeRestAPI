@@ -34,6 +34,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Administrator")]
         public ActionResult<Treatment> Put(int id, [FromBody] Treatment treatment)
         {
             if (id != treatment.Id)
@@ -51,6 +52,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrator")]
         public ActionResult<Treatment> Post([FromBody] Treatment addedTreatment)
         {
             try

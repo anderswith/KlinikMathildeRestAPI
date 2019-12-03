@@ -28,8 +28,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             }
             else
             {
-                list = _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower() &&
+                var test = _treatRepo.GetTreatments().Where(x => x.Category != null && x.Category.Name.ToLower() == categoryName.ToLower() &&
                 x.IsActive == true).ToList();
+                list = test;
             }
             //Remove sensitive information
             foreach (var treatment in list)
