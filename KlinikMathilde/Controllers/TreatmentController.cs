@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KlinikMathilde.UI.RestAPI.Controllers
@@ -19,11 +20,12 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         [HttpGet]
-        public ActionResult<List<Treatment>> GetAllTreatments([FromQuery] string categoryName, string adminToken)
+        [Authorize(Roles = "Administrator")]
+        public ActionResult<List<Treatment>> GetAllTreatments([FromQuery] string categoryName)
         {
             try
             {
-                return Ok(_serv.GetTreatments(categoryName, adminToken));
+                return Ok(_serv.GetTreatmentsAsAdmin(categoryName));
             }
             catch (Exception ex)
             {

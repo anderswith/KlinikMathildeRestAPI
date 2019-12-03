@@ -18,50 +18,39 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             _authHelper = helper;
             _treatRepo = treatRepo;
         }
-        /**
-         * If an admin token is given the method returns all deleted treatments as well
-         */
-        public List<Treatment> GetTreatments(string categoryName, string adminToken)
+
+        public List<Treatment> GetTreatments(string categoryName)
         {
-            if (!String.IsNullOrEmpty(adminToken))
+            List<Treatment> list;
+            if (String.IsNullOrEmpty(categoryName))
             {
-                if (!_authHelper.ValidateToken(TokenOption.Login, adminToken, out ValidateTokenResult result))
-                {
-                    throw new InvalidTokenException("Not a valid admin token");
-                }
-                if (result.Role != "Administrator")
-                {
-                    throw new InvalidTokenException("Not a valid admin token");
-                }
-                if (String.IsNullOrEmpty(categoryName))
-                {
-                    return _treatRepo.GetTreatments().ToList();
-                }
-                else
-                {
-                    return _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower()).ToList();
-                }
+                list = _treatRepo.GetTreatments().Where(x => x.IsActive == true).ToList();
             }
             else
             {
-                List<Treatment> list; 
-                if (String.IsNullOrEmpty(categoryName))
-                {
-                    list = _treatRepo.GetTreatments().Where(x=>x.IsActive == true).ToList();
-                }
-                else
-                {
-                    list = _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower() && 
-                    x.IsActive == true).ToList();
-                }
-                //Remove sensitive information
-                foreach (var treatment in list)
-                {
-                    treatment.Category.Treatments = null;
-                }
-                return list;
+                list = _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower() &&
+                x.IsActive == true).ToList();
+            }
+            //Remove sensitive information
+            foreach (var treatment in list)
+            {
+                treatment.Category.Treatments = null;
+            }
+            return list;
+        }
+
+        public List<Treatment> GetTreatmentsAsAdmin(string categoryName)
+        {
+            if (String.IsNullOrEmpty(categoryName))
+            {
+                return _treatRepo.GetTreatments().ToList();
+            }
+            else
+            {
+                return _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower()).ToList();
             }
         }
+          
         public Treatment CreateTreatment(Treatment toAdd)
         {
             if (String.IsNullOrEmpty(toAdd.Description))
@@ -116,5 +105,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             }
             return _treatRepo.UpdateTreatment(toUpdate);
         }
+
+
     }
 }
