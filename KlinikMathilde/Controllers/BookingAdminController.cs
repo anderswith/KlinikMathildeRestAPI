@@ -33,5 +33,19 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [Authorize(Roles = "Administrator")]
+        [HttpDelete("{id}")]
+        public ActionResult<Booking> Delete(int id)
+        {
+            try
+            {
+                return Ok(_service.DeleteBookingAsAdmin(id));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

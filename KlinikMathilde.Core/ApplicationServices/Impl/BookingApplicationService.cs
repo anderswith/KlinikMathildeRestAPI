@@ -259,6 +259,16 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             return _rep.GetWorkDays().OrderBy(x => x.StartingHours).Where(x => x.StartingHours.Date >= now.Date).ToList();
         }
+
+        public Booking DeleteBookingAsAdmin(int bookingId)
+        {
+            var booking = _rep.GetBookingById(bookingId);
+            if (booking == null)
+            {
+                throw new InvalidIdException("No booking with given id");
+            }
+            return _rep.DeleteBooking(booking);
+        }
     }
 }
 

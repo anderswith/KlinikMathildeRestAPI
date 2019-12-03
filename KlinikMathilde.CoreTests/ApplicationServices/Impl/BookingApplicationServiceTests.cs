@@ -270,7 +270,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
             BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
-    
             Assert.ThrowsException<InvalidIdException>(() => bookService.DeleteBooking(2, "token"));
         }
     }

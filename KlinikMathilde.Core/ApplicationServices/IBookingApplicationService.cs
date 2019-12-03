@@ -9,9 +9,12 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
     {
         Booking AddBooking(Booking booking, string token);
         Booking DeleteBooking(int bookingId, string token);
+        Booking DeleteBookingAsAdmin(int bookingId);
         List<Booking> GetBookings();
         Booking GetBookingById(int id);
         List<DateTime> GetAvailableBookingTimes(int duration, DateTime chosenDay);
         List<Workday> GetAvailableDays(DateTime now);
+
+
     }
 }
