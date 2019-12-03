@@ -1,6 +1,7 @@
 ﻿using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using KlinikMathilde.Core.DomainServices;
 using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Core.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,15 +13,27 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
     {
         private IBookingRepository _rep;
         private ITreatmentRepository _treatmentRep;
+        private IAuthenticationHelper _authHelper;
 
-        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep)
+        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep, IAuthenticationHelper auth)
         {
             _rep = rep;
-            _treatmentRep = treatmentRep; 
+            _treatmentRep = treatmentRep;
+            _authHelper = auth;
         }
 
-        public Booking AddBooking(Booking booking)
+        public Booking AddBooking(Booking booking, string token)
         {
+            if (booking.User == null)
+            {
+                throw new NoUserException("A booking must have a user");
+            }
+            // Makes sure the user Id in the booking and the Id in the token is the same - for security
+            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
+            if (result.Id != booking.User.Id)
+            {
+                throw new InvalidIdException("ID mismatch");
+            }
 
             if (booking.BookingLines == null)
             {
@@ -40,10 +53,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             // Set total price
             booking.TotalPrice = CalculateTotalPrice(booking.BookingLines);
 
-            if (booking.User == null)
-            {
-                throw new NoUserException("A booking must have a user");
-            }
             if (booking.StartTime < DateTime.Now)
             {
                 throw new InvalidDateException("A booking can't be in the past");

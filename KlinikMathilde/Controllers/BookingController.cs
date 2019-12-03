@@ -59,14 +59,8 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             try
             {
                 var accessToken = Request.Headers["Authorization"];
-                string token = accessToken[0].Substring(7);
-                _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
-                if(result.Id != booking.User.Id)
-                {
-                    return BadRequest("ID mismatch");
-                }
-                    
-                return Ok(_service.AddBooking(booking));
+                string token = accessToken[0].Substring(7);                   
+                return Ok(_service.AddBooking(booking, token));
             }
             catch (Exception ex)
             {
