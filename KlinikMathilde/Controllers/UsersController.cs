@@ -25,7 +25,6 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         // GET api/values
         [Authorize(Roles = "Administrator")]
         [HttpGet]
-
         public ActionResult<List<User>> Get()
         {
             try
@@ -40,10 +39,13 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 
         // GET api/values/5
         [HttpGet("{id}")]
-        public ActionResult<User> Get(int id, [FromQuery] string token)
+        [Authorize]
+        public ActionResult<User> Get(int id)
         {
             try
             {
+                var accessToken = Request.Headers["Authorization"];
+                string token = accessToken[0].Substring(7);
                 return Ok(_service.GetUserById(id, token));
             }
             catch (Exception ex)
@@ -70,7 +72,8 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 
         // PUT api/values/5
         [HttpPut("{id}")]
-        public ActionResult<User> Put(int id, [FromBody] User updatedUser, [FromQuery]string token)
+        [Authorize]
+        public ActionResult<User> Put(int id, [FromBody] User updatedUser)
         {
             if (id < 1 || id != updatedUser.Id)
 
@@ -79,6 +82,8 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             }
             try
             {
+                var accessToken = Request.Headers["Authorization"];
+                string token = accessToken[0].Substring(7);
                 var user = _service.UpdateUser(updatedUser, token);
 
                  return Ok(new

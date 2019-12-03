@@ -16,7 +16,6 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 
     {
         private readonly IUserApplicationService _userService;
-        private readonly IAuthenticationHelper authenticationHelper;
 
         public LoginController(IUserApplicationService service, IAuthenticationHelper authService)
         {

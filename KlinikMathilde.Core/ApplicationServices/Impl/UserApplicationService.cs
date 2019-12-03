@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Text;
 using KlinikMathilde.Core.ApplicationServices.Exceptions;
@@ -102,18 +103,21 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public User GetUserById(int id, string token)
         {
-            if (!_authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result))
-            {
-                throw new InvalidTokenException("Could not validate token");
-            }
+            // Uses the validateToken method to get the ID 
+            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
             if (result.Id != id)
             {
                 throw new InvalidIdException("Mismatch between ID's");
             }
+
             var foundUser = _rep.GetUserById(id);
             if (foundUser != null)
             {
                 RemoveSensitiveData(foundUser);
+            }
+            if(foundUser == null)
+            {
+                throw new NoUserException("No user with the given ID");
             }
             return foundUser;
         }
@@ -183,10 +187,8 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new InvalidPhoneNumberException("Invalid phonenumber");
             }
-            if (!_authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result))
-            {
-                throw new InvalidTokenException("Token could not be validated");
-            }
+            // Gets the token claims - used for later check
+            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
             if (result.Email != entity.Email)
             {
                 throw new InvalidEmailException("The token and user doesn't share the same e-mail address");
