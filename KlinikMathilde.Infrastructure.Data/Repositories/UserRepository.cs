@@ -76,8 +76,9 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public User DeleteUser(int id)
         {
-            var entity = _dbContext.Users.Remove(new User { Id = id }).Entity;
-            _dbContext.SaveChanges();
+            var entity = _dbContext.Users.Remove(new User {Id = id}).Entity;
+
+            
             return entity;
         }
 
