@@ -21,7 +21,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             _service = service;
         }
 
-   //     [Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator")]
         [HttpPost]
         public ActionResult<Workday> Post([FromBody] List<Workday> toAdd)
         {

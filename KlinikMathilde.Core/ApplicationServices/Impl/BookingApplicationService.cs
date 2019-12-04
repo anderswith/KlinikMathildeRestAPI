@@ -24,6 +24,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public Booking AddBooking(Booking booking, string token)
         {
+            // Set the booking date to danish time
+            var denmarkTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+            var danishTime = TimeZoneInfo.ConvertTimeFromUtc(booking.BookingDate, denmarkTimeZone);
+            booking.BookingDate = danishTime;
+
             if (booking.User == null)
             {
                 throw new NoUserException("A booking must have a user");

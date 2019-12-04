@@ -21,6 +21,25 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         }
         public Workday AddWorkday(Workday toAdd)
         {
+            var denmarkTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+            // Set the booking date to danish time
+            var danishTimeStarting = TimeZoneInfo.ConvertTimeFromUtc(toAdd.StartingHours, denmarkTimeZone);
+            var danishTimeEnding = TimeZoneInfo.ConvertTimeFromUtc(toAdd.EndingHours, denmarkTimeZone);
+            toAdd.StartingHours = danishTimeStarting;
+            toAdd.EndingHours = danishTimeEnding;
+            // Set the break dates to danish time
+            if(toAdd.Breaks != null)
+            {
+                foreach (var workBreak in toAdd.Breaks)
+                {
+                    var breakStart = TimeZoneInfo.ConvertTimeFromUtc(workBreak.BreakStart, denmarkTimeZone);
+                    var breakEnd = TimeZoneInfo.ConvertTimeFromUtc(workBreak.BreakEnd, denmarkTimeZone);
+                    workBreak.BreakStart = breakStart;
+                    workBreak.BreakEnd = breakEnd;
+                }
+
+            }
+
             if (toAdd.Breaks != null && toAdd.Breaks.Count > 2)
             {
                 throw new InvalidDataException("Only 2 breaks allowed");
