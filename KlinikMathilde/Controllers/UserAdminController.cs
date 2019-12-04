@@ -50,5 +50,20 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 
         }
 
+        [Authorize(Roles = "Administrator")]
+        [HttpDelete("{id}")]
+        public ActionResult<User> Delete(int id)
+        {
+            try
+            {
+                return Ok(_service.DeleteUser(id));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
+        }
+
     }
 }

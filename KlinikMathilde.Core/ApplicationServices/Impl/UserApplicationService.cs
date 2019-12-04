@@ -75,7 +75,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public User DeleteUser(int id)
         {
-            throw new NotImplementedException();
+            return _rep.DeleteUser(id);
         }
 
         public List<User> GetAllUsers()

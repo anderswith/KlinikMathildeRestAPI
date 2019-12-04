@@ -294,6 +294,22 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             User user = new User { Id = 1, Name = null, Phonenumber = 12345678 };
             Assert.ThrowsException<NoNameException>(() => service.UpdateUserAdmin(user));
         }
+        [TestMethod()]
+        public void DeleteUserAsAdminMustCallRepositoryOnce()
+        {
+            var userRepo = new Mock<IUserRepository>();
+            var validator = new Mock<IPasswordValidator>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+            var mailService = new Mock<IEmailApplicationService>();
+            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            User toDelete = new User { Id = 1 };
+            userRepo.Setup(x => x.GetUserById(It.IsAny<int>()))
+                .Returns(toDelete);
+            User test = new User { Id = 1, Name = "has content", Email = "has@content", Phonenumber = 23232323, IsActivated = true };
+            service.DeleteUser(test.Id);
+            userRepo.Verify(x => x.DeleteUser(It.IsAny<int>()), Times.Once);
+        }
+
     }
 
 }
