@@ -22,5 +22,6 @@ namespace KlinikMathilde.Core.ApplicationServices
         void RequestPasswordReset(string email);
 
         User Login(LoginInputModel login, out string token);
+        User UpdateUserAdmin(User toUpdate);
     }
 }

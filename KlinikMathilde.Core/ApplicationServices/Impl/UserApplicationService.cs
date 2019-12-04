@@ -218,5 +218,19 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             user.PasswordHash = null;
             user.PasswordSalt = null;
         }
+
+        public User UpdateUserAdmin(User toUpdate)
+        {
+            if (toUpdate.Phonenumber.ToString().Length < 6)
+            {
+                throw new InvalidPhoneNumberException("Invalid phonenumber");
+            }
+
+            if (String.IsNullOrEmpty(toUpdate.Name))
+            {
+                throw new NoNameException("A user needs a name");
+            }
+            return _rep.UpdateUser(toUpdate);
+        }
     }
 }

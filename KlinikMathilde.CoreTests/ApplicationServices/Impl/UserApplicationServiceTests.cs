@@ -231,6 +231,69 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             service.RequestPasswordReset("randomEmail2@mail.com");
             userRepo.Verify(x => x.GetUserByEmail(It.IsAny<string>()), Times.Once);
         }
+        [TestMethod()]
+        public void UpdateUserAsAdminMustCallRepositoryOnce()
+        {
+            var userRepo = new Mock<IUserRepository>();
+            var validator = new Mock<IPasswordValidator>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+            var mailService = new Mock<IEmailApplicationService>();
+            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            User toUpdate = new User { Id = 1};
+            userRepo.Setup(x => x.GetUserById(It.IsAny<int>()))
+                .Returns(toUpdate);
+            User test = new User { Id = 1, Name = "has content", Email = "has@content", Phonenumber = 23232323, IsActivated = true };
+            service.UpdateUserAdmin(test);
+            userRepo.Verify(x => x.UpdateUser(It.IsAny<User>()), Times.Once);
+        }
+        [TestMethod()]
+        public void UpdateUserAsAdminWithoutPhonenumberTest()
+        {
+            var userRepo = new Mock<IUserRepository>();
+            var validator = new Mock<IPasswordValidator>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+            var mailService = new Mock<IEmailApplicationService>();
+
+            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            User user = new User { Id = 1, Name = "Hans" };
+            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.UpdateUserAdmin(user));
+        }
+        [TestMethod()]
+        public void UpdateUserAsAdminWithWrongPhonenumberTest()
+        {
+            var userRepo = new Mock<IUserRepository>();
+            var validator = new Mock<IPasswordValidator>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+            var mailService = new Mock<IEmailApplicationService>();
+
+            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            User user = new User { Id = 1, Name = "Hans", Phonenumber = 12345};
+            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.UpdateUserAdmin(user));
+        }
+        [TestMethod()]
+        public void UpdateUserAsAdminWithNameEmptyTest()
+        {
+            var userRepo = new Mock<IUserRepository>();
+            var validator = new Mock<IPasswordValidator>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+            var mailService = new Mock<IEmailApplicationService>();
+
+            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            User user = new User { Id = 1, Name = "", Phonenumber = 12345678 };
+            Assert.ThrowsException<NoNameException>(() => service.UpdateUserAdmin(user));
+        }
+        [TestMethod()]
+        public void UpdateUserAsAdminWithNameMissingTest()
+        {
+            var userRepo = new Mock<IUserRepository>();
+            var validator = new Mock<IPasswordValidator>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+            var mailService = new Mock<IEmailApplicationService>();
+
+            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            User user = new User { Id = 1, Name = null, Phonenumber = 12345678 };
+            Assert.ThrowsException<NoNameException>(() => service.UpdateUserAdmin(user));
+        }
     }
 
 }
