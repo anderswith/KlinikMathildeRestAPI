@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices;
+using KlinikMathilde.Core.DomainServices.Filtering;
 using KlinikMathilde.Core.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -20,11 +21,11 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
         [Authorize(Roles = "Administrator")]
         [HttpGet]
-        public ActionResult<List<Treatment>> GetAllTreatments([FromQuery] string categoryName)
+        public ActionResult<List<Treatment>> GetAllTreatments([FromQuery] TreatmentFilter filter)
         {
             try
             {
-                return Ok(_serv.GetTreatmentsAsAdmin(categoryName));
+                return Ok(_serv.GetTreatmentsAsAdmin(filter));
             }
             catch (Exception ex)
             {

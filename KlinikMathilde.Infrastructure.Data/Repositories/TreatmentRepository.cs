@@ -4,10 +4,11 @@ using KlinikMathilde.Core.Entities;
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using KlinikMathilde.Core.DomainServices.Filtering;
 
 namespace KlinikMathilde.Infrastructure.Data.Repositories
 {
-    
+
     public class TreatmentRepository : ITreatmentRepository
     {
         private ClinicContext _dbContext;
@@ -35,6 +36,37 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
         public IEnumerable<Treatment> GetTreatments()
         {
             return _dbContext.Treatments.Include(x => x.Category);
+        }
+
+        public FilteredList<Treatment> GetTreatmentsAsAdmin(TreatmentFilter filter)
+        {
+            if (filter == null)
+            {
+                return new FilteredList<Treatment>()
+                {
+                    List = _dbContext.Treatments.Include(o => o.Category).ToList(),
+                    Count = _dbContext.Treatments.Count()
+                };
+            }
+            else
+            {
+                if (filter.IncludeDeleted)
+                {
+                    var items = _dbContext.Treatments.Include(o => o.Category)
+                      .Skip((filter.CurrentPage - 1) * filter.ItemsPrPage)
+                      .Take(filter.ItemsPrPage)
+                      .ToList();
+                    return new FilteredList<Treatment>() { List = items, Count = _dbContext.Treatments.Count() };
+                }
+                else
+                {
+                    var items = _dbContext.Treatments.Where(x => x.IsActive == true).Include(o => o.Category)
+                         .Skip((filter.CurrentPage - 1) * filter.ItemsPrPage)
+                         .Take(filter.ItemsPrPage)
+                         .ToList();
+                    return new FilteredList<Treatment>() { List = items, Count = _dbContext.Treatments.Where(x => x.IsActive == true).Count() };
+                }
+            }
         }
 
         public Treatment UpdateTreatment(Treatment toUpdate)

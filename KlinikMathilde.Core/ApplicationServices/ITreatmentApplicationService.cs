@@ -1,4 +1,5 @@
-﻿using KlinikMathilde.Core.Entities;
+﻿using KlinikMathilde.Core.DomainServices.Filtering;
+using KlinikMathilde.Core.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,7 +11,6 @@ namespace KlinikMathilde.Core.ApplicationServices
         List<Treatment> GetTreatments(string categoryName);
         Treatment CreateTreatment(Treatment toAdd);
         Treatment UpdateTreatment(Treatment toUpdate);
-
-        List<Treatment> GetTreatmentsAsAdmin(string categoryName);
+        FilteredList<Treatment> GetTreatmentsAsAdmin(TreatmentFilter filter);
     }
 }

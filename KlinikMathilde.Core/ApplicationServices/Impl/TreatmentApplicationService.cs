@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.DomainServices.Filtering;
 using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
 
@@ -39,16 +40,14 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             return list;
         }
 
-        public List<Treatment> GetTreatmentsAsAdmin(string categoryName)
+        public FilteredList<Treatment> GetTreatmentsAsAdmin(TreatmentFilter filter)
         {
-            if (String.IsNullOrEmpty(categoryName))
+            if(filter.ItemsPrPage == 0 ||filter.CurrentPage == 0)
             {
-                return _treatRepo.GetTreatments().ToList();
+                return _treatRepo.GetTreatmentsAsAdmin(null);
             }
-            else
-            {
-                return _treatRepo.GetTreatments().Where(x => x.Category.Name.ToLower() == categoryName.ToLower()).ToList();
-            }
+            return _treatRepo.GetTreatmentsAsAdmin(filter);
+
         }
           
         public Treatment CreateTreatment(Treatment toAdd)
