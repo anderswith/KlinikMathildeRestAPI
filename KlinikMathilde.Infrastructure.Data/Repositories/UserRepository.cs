@@ -95,13 +95,21 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public User GetUserById(int id)
         {
-            var foundUser = _dbContext.Users.AsNoTracking().Include(o => o.Bookings).ThenInclude(p => p.BookingLines).ThenInclude(t => t.Treatment).FirstOrDefault((user) => user.Id == id);
+            var foundUser = _dbContext.Users.AsNoTracking()
+                .Include(o => o.Bookings)
+                .ThenInclude(p => p.BookingLines)
+                .ThenInclude(t => t.Treatment)
+                .FirstOrDefault((user) => user.Id == id);
             return foundUser;
         }
 
         public User GetUserByEmail(string email)
         {
-            var foundUser = _dbContext.Users.Include(o => o.Bookings).ThenInclude(p => p.BookingLines).ThenInclude(t => t.Treatment).FirstOrDefault(user => user.Email == email);
+            var foundUser = _dbContext.Users
+                .Include(o => o.Bookings)
+                .ThenInclude(p => p.BookingLines)
+                .ThenInclude(t => t.Treatment)
+                .FirstOrDefault(user => user.Email == email);
             return foundUser;
         }
 

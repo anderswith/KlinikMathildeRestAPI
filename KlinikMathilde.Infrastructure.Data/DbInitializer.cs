@@ -234,6 +234,9 @@ namespace KlinikMathilde.Infrastructure.Data
                 WebpageSection section = new WebpageSection { Section = "banner", Content = "20% på alle voksbehandlinger denne uge" };
                 WebpageSection s1 = new WebpageSection { Section = "carousel", Content = "December er kommet¤Gode tilbud hele julen¤Gode tilbud¤10% på alt fodpleje¤Nye åbningstider¤Åbent helt indtil nytår" };
 
+                context.WebpageSections.Add(section);
+                context.WebpageSections.Add(s1);
+
                 string password = "1234";
                 byte[] passwordHashJoe, passwordSaltJoe, passwordHashAnn, passwordSaltAnn, passwordHashBrian, passwordSaltBrian;
                 authenticationHelper.CreatePasswordHash(password, out passwordHashJoe, out passwordSaltJoe);
@@ -283,7 +286,7 @@ namespace KlinikMathilde.Infrastructure.Data
                     BookingDate = DateTime.Now,
                     BookingLines = new List<BookingLine> { bLine, bLine3 },
                     StartTime = DateTime.Now.AddHours(25).AddMinutes(15),
-                    TotalPrice = 360,
+                    TotalPrice = 999,
                     User = users[0]
                 });
                 context.Bookings.Add(new Booking
@@ -291,51 +294,73 @@ namespace KlinikMathilde.Infrastructure.Data
                     Duration = 60,
                     BookingDate = DateTime.Now,
                     BookingLines = new List<BookingLine> { bLine2 },
-                    StartTime = new DateTime(2017, 12, 2, 15, 0, 0),
-                    TotalPrice = 180,
-                    User = users[1]
+                    StartTime = DateTime.Now.AddHours(23).AddMinutes(15),
+                    TotalPrice = 111,
+                    User = users[0]
                 });
                 context.Bookings.Add(new Booking
                 {
                     Duration = 100,
                     BookingDate = DateTime.Now,
                     BookingLines = new List<BookingLine> { bLine4 },
-                    StartTime = DateTime.Now.AddHours(1).AddMinutes(15),
-                    TotalPrice = 250,
+                    StartTime = DateTime.Now.AddHours(26).AddMinutes(15),
+                    TotalPrice = 888,
                     User = users[0]
                 });
-                context.WebpageSections.Add(section);
-                context.WebpageSections.Add(s1);
+
+                context.Bookings.Add(new Booking
+                {
+                    Duration = 100,
+                    BookingDate = DateTime.Now,
+                    BookingLines = new List<BookingLine> { bLine4 },
+                    StartTime = DateTime.Now.AddMinutes(-5),
+                    TotalPrice = 888,
+                    User = users[0]
+                });
+
 
                 //Make available work days
-                Workday day0 = new Workday { 
-                    StartingHours = new DateTime(2019, 12, 15, 8, 0, 0), 
-                    EndingHours = new DateTime(2019, 12, 15, 16, 0, 0) };
+                Workday day0 = new Workday
+                {
+                    StartingHours = new DateTime(2019, 12, 15, 8, 0, 0),
+                    EndingHours = new DateTime(2019, 12, 15, 16, 0, 0)
+                };
 
 
-                WorkBreak b1 = new WorkBreak { 
+                WorkBreak b1 = new WorkBreak
+                {
                     BreakStart = new DateTime(2019, 12, 16, 11, 30, 0),
-                    BreakEnd = new DateTime(2019, 12, 16, 12, 0, 0) };
-                Workday day = new Workday { 
-                    Breaks = new List<WorkBreak> { b1 }, 
-                    StartingHours = new DateTime(2019, 12, 16, 8, 0, 0), 
-                    EndingHours = new DateTime(2019, 12, 16, 16, 0, 0) };
+                    BreakEnd = new DateTime(2019, 12, 16, 12, 0, 0)
+                };
+                Workday day = new Workday
+                {
+                    Breaks = new List<WorkBreak> { b1 },
+                    StartingHours = new DateTime(2019, 12, 16, 8, 0, 0),
+                    EndingHours = new DateTime(2019, 12, 16, 16, 0, 0)
+                };
 
-                WorkBreak b2 = new WorkBreak { 
-                    BreakStart = new DateTime(2019, 12, 17, 11, 30, 0), 
-                    BreakEnd = new DateTime(2019, 12, 17, 12, 0, 0) };
-                WorkBreak b3 = new WorkBreak {
+                WorkBreak b2 = new WorkBreak
+                {
+                    BreakStart = new DateTime(2019, 12, 17, 11, 30, 0),
+                    BreakEnd = new DateTime(2019, 12, 17, 12, 0, 0)
+                };
+                WorkBreak b3 = new WorkBreak
+                {
                     BreakStart = new DateTime(2019, 12, 17, 13, 30, 0),
                     BreakEnd = new DateTime(2019, 12, 17, 14, 0, 0)
                 };
-                Workday day2 = new Workday {
-                    Breaks = new List<WorkBreak> { b2, b3 }, 
-                    StartingHours = new DateTime(2019, 12, 17, 8, 0, 0), 
-                    EndingHours = new DateTime(2019, 12, 17, 16, 0, 0) };
+                Workday day2 = new Workday
+                {
+                    Breaks = new List<WorkBreak> { b2, b3 },
+                    StartingHours = new DateTime(2019, 12, 17, 8, 0, 0),
+                    EndingHours = new DateTime(2019, 12, 17, 16, 0, 0)
+                };
 
-                Workday day3 = new Workday { 
-                    StartingHours = new DateTime(2019, 12, 18, 8, 0, 0), 
-                    EndingHours = new DateTime(2019, 12, 18, 16, 0, 0) };
+                Workday day3 = new Workday
+                {
+                    StartingHours = new DateTime(2019, 12, 18, 8, 0, 0),
+                    EndingHours = new DateTime(2019, 12, 18, 16, 0, 0)
+                };
 
                 WorkBreak b4 = new WorkBreak
                 {
@@ -349,10 +374,10 @@ namespace KlinikMathilde.Infrastructure.Data
                     EndingHours = new DateTime(2019, 12, 19, 10, 0, 0)
                 };
 
-                for (int i = 0; i < 23; i++)
-                {
-                    context.Users.Add(new User { Name = "Test" + i, Email = "test@mail2.dk", Phonenumber = i });
-                }
+                //for (int i = 0; i < 23; i++)
+                //{
+                //    context.Users.Add(new User { Name = "Test" + i, Email = "test@mail2.dk", Phonenumber = i });
+                //}
 
                 context.Workdays.AddRange(day0, day, day2, day3, day4);
                 context.SaveChanges();

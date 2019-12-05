@@ -233,14 +233,31 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             // Remove all sensitive information
             if (user.Bookings != null)
             {
+                var now = DateTime.Now.ToUniversalTime();
+                var denmarkTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+                var danishTimeNow = TimeZoneInfo.ConvertTimeFromUtc(now, denmarkTimeZone);
+
+                List<Booking> bookingsToDelete = new List<Booking>();
                 foreach (var booking in user.Bookings)
                 {
+                    if(booking.StartTime <= danishTimeNow)
+                    {
+                        bookingsToDelete.Add(booking);
+                        continue;
+                    }
                     // Remove the nested user object
                     booking.User = null;
                     // Remove the current treatment price
                     foreach (var bookingLine in booking.BookingLines)
                     {
                         bookingLine.Treatment.Price = 0;
+                    }
+                }
+                if(bookingsToDelete.Count > 0)
+                {
+                    foreach (var booking in bookingsToDelete)
+                    {
+                        user.Bookings.Remove(booking);
                     }
                 }
             }

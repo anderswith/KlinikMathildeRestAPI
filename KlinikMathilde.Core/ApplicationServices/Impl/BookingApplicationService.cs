@@ -98,7 +98,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
             // Check if it is possible to make the booking
             // Get all bookings on the same day as the requested booking
-            var allBookings = _rep.GetBookings().Where(x => x.StartTime.Date == booking.StartTime.Date).ToList();
+            var allBookings = _rep.GetBookings().Where(x => x.StartTime.Date == booking.StartTime.Date && x.User != null).ToList();
             // Check if the added bookings interferes with another booking 
             foreach (var preBook in allBookings)
             {
@@ -140,10 +140,20 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public Booking DeleteBooking(int bookingId, string token)
         {
+            var now = DateTime.Now.ToUniversalTime();
+            var denmarkTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+            var danishTimeNow = TimeZoneInfo.ConvertTimeFromUtc(now, denmarkTimeZone);
+            
+
             var booking =_rep.GetBookingById(bookingId);
             if(booking == null)
             {
                 throw new InvalidIdException("No booking with given id");
+            }
+
+            if (booking.StartTime < danishTimeNow.AddHours(24))
+            {
+                throw new InvalidDateException("Can't cancel a booking this late!");
             }
 
             // Uses the validateToken method to get the ID 
@@ -174,8 +184,12 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             foreach (var booking in bookings)
             {
-                booking.User.PasswordHash = null;
-                booking.User.PasswordSalt = null;
+                if (booking.User != null)
+                {
+                    booking.User.PasswordHash = null;
+                    booking.User.PasswordSalt = null;
+                }
+
                 // Remove all sensitive information
                 foreach (var bookingLine in booking.BookingLines)
                 {
@@ -201,7 +215,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             // Check each 15 minutes of the day if there is space for the booking
 
             // Get all bookings on the same day as the chosen date
-            var allBookings = _rep.GetBookings().Where(x => x.StartTime.Date == chosenDate.Date).ToList();
+            var allBookings = _rep.GetBookings().Where(x => x.StartTime.Date == chosenDate.Date && x.User != null).ToList();
 
             // Check if the current time interferes with another booking 
             bool reachedEnd = false;
