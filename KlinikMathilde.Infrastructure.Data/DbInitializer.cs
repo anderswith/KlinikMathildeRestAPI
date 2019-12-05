@@ -349,6 +349,11 @@ namespace KlinikMathilde.Infrastructure.Data
                     EndingHours = new DateTime(2019, 12, 19, 10, 0, 0)
                 };
 
+                for (int i = 0; i < 23; i++)
+                {
+                    context.Users.Add(new User { Name = "Test" + i, Email = "test@mail2.dk", Phonenumber = i });
+                }
+
                 context.Workdays.AddRange(day0, day, day2, day3, day4);
                 context.SaveChanges();
             }

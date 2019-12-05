@@ -24,12 +24,16 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         // GET api/values
-        //[Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public ActionResult<FilteredList<User>> Get([FromQuery] UserFilter filter)
         {
             try
             {
+                if(filter.SearchWord == "undefined")
+                {
+                    filter.SearchWord = null;
+                }
                 return Ok(_service.GetAllUsers(filter));
             }
             catch (Exception ex)
