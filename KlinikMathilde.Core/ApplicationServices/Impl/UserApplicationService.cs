@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
+using System.IO;
 using System.Linq;
 using System.Text;
 using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.DomainServices.Filtering;
 using KlinikMathilde.Core.DomainServices.Helpers;
 using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
@@ -78,9 +80,18 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             return _rep.DeleteUser(id);
         }
 
-        public List<User> GetAllUsers()
+        public List<User> GetAllUsers(Filter filter)
         {
-            return _rep.GetAllUsers().ToList();
+            if (filter.CurrentPage < 0 || filter.ItemsPrPage < 0)
+            {
+                throw new InvalidDataException("Current page and item page must be 0 or more");
+            }
+
+            if ((filter.CurrentPage - 1 * filter.ItemsPrPage) >= _rep.Count())
+            {
+                throw new InvalidDataException("Page too high, no more items");
+            }
+            return _rep.GetAllUsers(filter).ToList();
         }
 
         public User GetUserByEmail(string email, string token)

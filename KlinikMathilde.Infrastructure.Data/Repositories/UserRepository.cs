@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using KlinikMathilde.Core.DomainServices.Filtering;
 
 namespace KlinikMathilde.Infrastructure.Data.Repositories
 {
@@ -57,9 +58,9 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         }
 
-        public IEnumerable<User> GetAllUsers()
+        public IEnumerable<User> GetAllUsers(Filter filter)
         {
-            return _dbContext.Users.Include(o => o.Bookings).ThenInclude(p => p.BookingLines).ThenInclude(t => t.Treatment);
+            return _dbContext.Users.Skip((filter.CurrentPage - 1) *filter.ItemsPrPage).Take(filter.ItemsPrPage).Include(o => o.Bookings).ThenInclude(p => p.BookingLines).ThenInclude(t => t.Treatment);
         }
 
         public User GetUserById(int id)
@@ -75,11 +76,10 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
         }
 
         public User DeleteUser(int id)
-        {
-            var entity = _dbContext.Users.Remove(new User {Id = id}).Entity;
-
-            
-            return entity;
+        { 
+            _dbContext.Attach(new User {Id = id}).State = EntityState.Deleted;
+            _dbContext.SaveChanges();
+            return GetUserById(id);
         }
 
         public User ResetPassword(string email, byte[] hash, byte[] salt)
@@ -89,6 +89,11 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
             entity.PasswordSalt = salt;
             _dbContext.SaveChanges();
             return entity;
+        }
+
+        public int Count()
+        {
+            return _dbContext.Users.Count();
         }
     }
 }

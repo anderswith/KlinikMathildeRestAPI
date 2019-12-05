@@ -4,12 +4,13 @@ using KlinikMathilde.Core.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using KlinikMathilde.Core.DomainServices.Filtering;
 
 namespace KlinikMathilde.Core.ApplicationServices
 {
     public interface IUserApplicationService
     {
-        List<User> GetAllUsers();
+        List<User> GetAllUsers(Filter filter);
 
         User GetUserById(int id, string token);
         User GetUserByEmail(string email, string token);
