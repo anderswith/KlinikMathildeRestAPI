@@ -263,7 +263,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void DeleteBookingWithIdMismatchThrowsError()
         {
             var bookingRep = new Mock<IBookingRepository>();
-            bookingRep.Setup(x => x.GetBookingById(It.IsAny<int>())).Returns(new Booking { User = new User { Id = 2 } });
+            bookingRep.Setup(x => x.GetBookingById(It.IsAny<int>())).Returns(new Booking { User = new User { Id = 2 }, StartTime = DateTime.Now.AddHours(30) });
             var treatmentRep = new Mock<ITreatmentRepository>();
             var authHelper = new Mock<IAuthenticationHelper>();
             var result = new ValidateTokenResult { Id = 1 };

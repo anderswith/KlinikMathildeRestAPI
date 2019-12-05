@@ -115,9 +115,10 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public User DeleteUser(int id)
         {
-            _dbContext.Attach(new User { Id = id }).State = EntityState.Deleted;
+            var user = _dbContext.Attach(new User { Id = id }).Entity;
+            _dbContext.Entry(user).State = EntityState.Deleted;
             _dbContext.SaveChanges();
-            return GetUserById(id);
+            return user;
         }
 
         public User ResetPassword(string email, byte[] hash, byte[] salt)

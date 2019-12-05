@@ -236,6 +236,10 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                     {
                         validBookingTime = false; ;
                     }
+                    if (tempStart < preBook.StartTime && tempEnd > preBookEndTime)
+                    {
+                        validBookingTime = false;
+                    }
                 }
                 // Check if the booking is in a break
                 // Check if the booking interferes with the break(s)
@@ -250,6 +254,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                         if (currentBreak.BreakEnd >= tempEnd && currentBreak.BreakStart < tempEnd)
                         {
                             validBookingTime = false; ;
+                        }
+
+                        if(tempStart<currentBreak.BreakStart && tempEnd > currentBreak.BreakEnd)
+                        {
+                            validBookingTime = false;
                         }
                     }
                 }

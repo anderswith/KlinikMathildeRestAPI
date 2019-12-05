@@ -275,48 +275,48 @@ namespace KlinikMathilde.Infrastructure.Data
         };
 
                 context.Users.AddRange(users);
-                BookingLine bLine = new BookingLine { Price = 180, TreatmentId = 1 };
-                BookingLine bLine3 = new BookingLine { Price = 180, TreatmentId = 2 };
-                BookingLine bLine2 = new BookingLine { Price = 180, TreatmentId = 2 };
+                //BookingLine bLine = new BookingLine { Price = 180, TreatmentId = 1 };
+                //BookingLine bLine3 = new BookingLine { Price = 180, TreatmentId = 2 };
+                //BookingLine bLine2 = new BookingLine { Price = 180, TreatmentId = 2 };
 
-                BookingLine bLine4 = new BookingLine { Price = 250, TreatmentId = 1 };
-                context.Bookings.Add(new Booking
-                {
-                    Duration = 30,
-                    BookingDate = DateTime.Now,
-                    BookingLines = new List<BookingLine> { bLine, bLine3 },
-                    StartTime = DateTime.Now.AddHours(25).AddMinutes(15),
-                    TotalPrice = 999,
-                    User = users[0]
-                });
-                context.Bookings.Add(new Booking
-                {
-                    Duration = 60,
-                    BookingDate = DateTime.Now,
-                    BookingLines = new List<BookingLine> { bLine2 },
-                    StartTime = DateTime.Now.AddHours(23).AddMinutes(15),
-                    TotalPrice = 111,
-                    User = users[0]
-                });
-                context.Bookings.Add(new Booking
-                {
-                    Duration = 100,
-                    BookingDate = DateTime.Now,
-                    BookingLines = new List<BookingLine> { bLine4 },
-                    StartTime = DateTime.Now.AddHours(26).AddMinutes(15),
-                    TotalPrice = 888,
-                    User = users[0]
-                });
+                //BookingLine bLine4 = new BookingLine { Price = 250, TreatmentId = 1 };
+                //context.Bookings.Add(new Booking
+                //{
+                //    Duration = 30,
+                //    BookingDate = DateTime.Now,
+                //    BookingLines = new List<BookingLine> { bLine, bLine3 },
+                //    StartTime = DateTime.Now.AddHours(25).AddMinutes(15),
+                //    TotalPrice = 999,
+                //    User = users[0]
+                //});
+                //context.Bookings.Add(new Booking
+                //{
+                //    Duration = 60,
+                //    BookingDate = DateTime.Now,
+                //    BookingLines = new List<BookingLine> { bLine2 },
+                //    StartTime = DateTime.Now.AddHours(23).AddMinutes(15),
+                //    TotalPrice = 111,
+                //    User = users[0]
+                //});
+                //context.Bookings.Add(new Booking
+                //{
+                //    Duration = 100,
+                //    BookingDate = DateTime.Now,
+                //    BookingLines = new List<BookingLine> { bLine4 },
+                //    StartTime = DateTime.Now.AddHours(26).AddMinutes(15),
+                //    TotalPrice = 888,
+                //    User = users[0]
+                //});
 
-                context.Bookings.Add(new Booking
-                {
-                    Duration = 100,
-                    BookingDate = DateTime.Now,
-                    BookingLines = new List<BookingLine> { bLine4 },
-                    StartTime = DateTime.Now.AddMinutes(-5),
-                    TotalPrice = 888,
-                    User = users[0]
-                });
+                //context.Bookings.Add(new Booking
+                //{
+                //    Duration = 100,
+                //    BookingDate = DateTime.Now,
+                //    BookingLines = new List<BookingLine> { bLine4 },
+                //    StartTime = DateTime.Now.AddMinutes(-5),
+                //    TotalPrice = 888,
+                //    User = users[0]
+                //});
 
 
                 //Make available work days
@@ -374,10 +374,10 @@ namespace KlinikMathilde.Infrastructure.Data
                     EndingHours = new DateTime(2019, 12, 19, 10, 0, 0)
                 };
 
-                //for (int i = 0; i < 23; i++)
-                //{
-                //    context.Users.Add(new User { Name = "Test" + i, Email = "test@mail2.dk", Phonenumber = i });
-                //}
+                for (int i = 0; i < 23; i++)
+                {
+                    context.Users.Add(new User { Name = "Test" + i, Email = "test@mail2.dk", Phonenumber = i });
+                }
 
                 context.Workdays.AddRange(day0, day, day2, day3, day4);
                 context.SaveChanges();
