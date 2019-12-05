@@ -1,0 +1,69 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using KlinikMathilde.Core.ApplicationServices;
+using KlinikMathilde.Core.Entities;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace KlinikMathilde.UI.RestAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class UserAdminController: ControllerBase
+    {
+        private IUserApplicationService _service;
+
+        public UserAdminController(IUserApplicationService service)
+        {
+            _service = service;
+        }
+        [Authorize(Roles = "Administrator")]
+        [HttpPut("{id}")]
+        public ActionResult<User> Put(int id, [FromBody] User updatedUser)
+        {
+            if (id < 1 || id != updatedUser.Id)
+
+            {
+                return BadRequest("Parameter ID must be the same as User ID");
+            }
+            try
+            {
+                //var accessToken = Request.Headers["Authorization"];
+                //string token = accessToken[0].Substring(7);
+                var user = _service.UpdateUserAdmin(updatedUser);
+
+                return Ok(new
+                {
+                    id = user.Id,
+                    email = user.Email,
+                    bookings = user.Bookings,
+                    phonenumber = user.Phonenumber,
+                    name = user.Name
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
+        }
+
+        [Authorize(Roles = "Administrator")]
+        [HttpDelete("{id}")]
+        public ActionResult<User> Delete(int id)
+        {
+            try
+            {
+                return Ok(_service.DeleteUser(id));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
+        }
+
+    }
+}

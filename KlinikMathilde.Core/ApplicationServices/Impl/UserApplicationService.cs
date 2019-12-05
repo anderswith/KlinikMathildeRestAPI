@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
+using System.IO;
 using System.Linq;
 using System.Text;
 using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.DomainServices.Filtering;
 using KlinikMathilde.Core.DomainServices.Helpers;
 using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
@@ -75,12 +77,37 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public User DeleteUser(int id)
         {
-            throw new NotImplementedException();
+            return _rep.DeleteUser(id);
         }
 
-        public List<User> GetAllUsers()
+        public FilteredList<User> GetAllUsers(UserFilter filter)
         {
-            return _rep.GetAllUsers().ToList();
+            FilteredList<User> list;
+
+            if (filter.CurrentPage == 0 || filter.ItemsPrPage == 0)
+            {
+                if (string.IsNullOrEmpty(filter.SearchWord))
+                {
+                    list = _rep.GetAllUsers(null);
+                }
+                else
+                {
+                    list = _rep.GetAllUsers(filter);
+                }
+            }
+            else
+            {
+                list = _rep.GetAllUsers(filter);
+            }
+
+            foreach (var user in list.List)
+            {
+                RemoveSensitiveData(user);
+            }
+
+            return list;
+
+
         }
 
         public User GetUserByEmail(string email, string token)
@@ -115,7 +142,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 RemoveSensitiveData(foundUser);
             }
-            if(foundUser == null)
+            if (foundUser == null)
             {
                 throw new NoUserException("No user with the given ID");
             }
@@ -204,19 +231,41 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         public void RemoveSensitiveData(User user)
         {
             // Remove all sensitive information
-            foreach (var booking in user.Bookings)
+            if (user.Bookings != null)
             {
-                // Remove the nested user object
-                booking.User = null;
-                // Remove the current treatment price
-                foreach (var bookingLine in booking.BookingLines)
+                foreach (var booking in user.Bookings)
                 {
-                    bookingLine.Treatment.Price = 0;
+                    // Remove the nested user object
+                    booking.User = null;
+                    // Remove the current treatment price
+                    foreach (var bookingLine in booking.BookingLines)
+                    {
+                        bookingLine.Treatment.Price = 0;
+                    }
                 }
             }
             // Remove hash and salt from entity
             user.PasswordHash = null;
             user.PasswordSalt = null;
         }
+
+        public User UpdateUserAdmin(User toUpdate)
+        {
+            if (toUpdate.Phonenumber.ToString().Length < 6)
+            {
+                throw new InvalidPhoneNumberException("Invalid phonenumber");
+            }
+
+            if (String.IsNullOrEmpty(toUpdate.Name))
+            {
+                throw new NoNameException("A user needs a name");
+            }
+            if (!toUpdate.Email.Contains("@"))
+            {
+                throw new InvalidEmailException("Invalid email");
+            }
+            return _rep.UpdateUser(toUpdate);
+        }
+
     }
 }
