@@ -241,6 +241,10 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new NoNameException("A user needs a name");
             }
+            if (!toUpdate.Email.Contains("@"))
+            {
+                throw new InvalidEmailException("Invalid email");
+            }
             return _rep.UpdateUser(toUpdate);
         }
     }

@@ -24,7 +24,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         }
 
         // GET api/values
-        //[Authorize(Roles = "Administrator")]
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public ActionResult<List<User>> Get([FromQuery] Filter filter)
         {
