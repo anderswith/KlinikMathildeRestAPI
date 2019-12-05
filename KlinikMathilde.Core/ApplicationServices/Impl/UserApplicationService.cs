@@ -91,6 +91,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new InvalidDataException("Page too high, no more items");
             }
+
+            if (filter.CurrentPage == 0 || filter.ItemsPrPage == 0)
+            {
+                return _rep.GetAllUsers().ToList();
+            }
             return _rep.GetAllUsers(filter).ToList();
         }
 

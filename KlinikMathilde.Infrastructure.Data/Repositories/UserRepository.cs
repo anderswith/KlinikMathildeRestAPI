@@ -60,6 +60,10 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public IEnumerable<User> GetAllUsers(Filter filter)
         {
+            if (filter == null)
+            {
+                return _dbContext.Users.Include(o => o.Bookings).ThenInclude(p => p.BookingLines).ThenInclude(t => t.Treatment);
+            }
             return _dbContext.Users.Skip((filter.CurrentPage - 1) *filter.ItemsPrPage).Take(filter.ItemsPrPage).Include(o => o.Bookings).ThenInclude(p => p.BookingLines).ThenInclude(t => t.Treatment);
         }
 
