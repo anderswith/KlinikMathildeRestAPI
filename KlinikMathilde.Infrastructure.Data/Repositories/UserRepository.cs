@@ -58,13 +58,39 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         }
 
-        public IEnumerable<User> GetAllUsers(Filter filter)
+        public FilteredList<User> GetAllUsers(UserFilter filter)
         {
+            FilteredList<User> list = new FilteredList<User>();
             if (filter == null)
             {
-                return _dbContext.Users.Include(o => o.Bookings).ThenInclude(p => p.BookingLines).ThenInclude(t => t.Treatment);
+                list.List = _dbContext.Users.ToList();
+                list.Count = list.List.Count();
             }
-            return _dbContext.Users.Skip((filter.CurrentPage - 1) *filter.ItemsPrPage).Take(filter.ItemsPrPage).Include(o => o.Bookings).ThenInclude(p => p.BookingLines).ThenInclude(t => t.Treatment);
+            else if ((filter.ItemsPrPage == 0 || filter.ItemsPrPage == 0) && !string.IsNullOrEmpty(filter.SearchWord))
+            {
+                list.List = _dbContext.Users.Where(x => x.Name.ToLower().Contains(filter.SearchWord.ToLower())).ToList();
+                list.Count = list.List.Count();
+            }
+            else
+            {
+                if (!string.IsNullOrEmpty(filter.SearchWord))
+                {
+                    list.List = _dbContext.Users.Where(x => x.Name.ToLower().Contains(filter.SearchWord.ToLower()))
+                        .Skip((filter.CurrentPage - 1) * filter.ItemsPrPage).
+                            Take(filter.ItemsPrPage).ToList();
+                    list.Count = _dbContext.Users.Where(p => p.Name.ToLower().Contains(filter.SearchWord.ToLower()))
+                       .Skip((filter.CurrentPage - 1) * filter.ItemsPrPage).Count();
+                }
+                else
+                {
+                    list.List = _dbContext.Users
+                      .Skip((filter.CurrentPage - 1) * filter.ItemsPrPage).
+                          Take(filter.ItemsPrPage).ToList();
+                    list.Count = _dbContext.Users.Count();
+                }
+            }
+
+            return list;
         }
 
         public User GetUserById(int id)
@@ -80,8 +106,8 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
         }
 
         public User DeleteUser(int id)
-        { 
-            _dbContext.Attach(new User {Id = id}).State = EntityState.Deleted;
+        {
+            _dbContext.Attach(new User { Id = id }).State = EntityState.Deleted;
             _dbContext.SaveChanges();
             return GetUserById(id);
         }

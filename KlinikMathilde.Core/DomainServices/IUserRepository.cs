@@ -9,7 +9,7 @@ namespace KlinikMathilde.Core.DomainServices
 {
     public interface IUserRepository
     {
-        IEnumerable<User> GetAllUsers(Filter filter = null);
+        FilteredList<User> GetAllUsers(UserFilter filter = null);
 
         User AddUser(UserCreationModel entity, byte[] hash, byte[] salt);
 

@@ -80,23 +80,34 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             return _rep.DeleteUser(id);
         }
 
-        public List<User> GetAllUsers(Filter filter)
+        public FilteredList<User> GetAllUsers(UserFilter filter)
         {
-            if (filter.CurrentPage < 0 || filter.ItemsPrPage < 0)
-            {
-                throw new InvalidDataException("Current page and item page must be 0 or more");
-            }
-
-            if ((filter.CurrentPage - 1 * filter.ItemsPrPage) >= _rep.Count())
-            {
-                throw new InvalidDataException("Page too high, no more items");
-            }
+            FilteredList<User> list;
 
             if (filter.CurrentPage == 0 || filter.ItemsPrPage == 0)
             {
-                return _rep.GetAllUsers().ToList();
+                if (string.IsNullOrEmpty(filter.SearchWord))
+                {
+                    list = _rep.GetAllUsers(null);
+                }
+                else
+                {
+                    list = _rep.GetAllUsers(filter);
+                }
             }
-            return _rep.GetAllUsers(filter).ToList();
+            else
+            {
+                list = _rep.GetAllUsers(filter);
+            }
+
+            foreach (var user in list.List)
+            {
+                RemoveSensitiveData(user);
+            }
+
+            return list;
+
+
         }
 
         public User GetUserByEmail(string email, string token)
@@ -131,7 +142,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 RemoveSensitiveData(foundUser);
             }
-            if(foundUser == null)
+            if (foundUser == null)
             {
                 throw new NoUserException("No user with the given ID");
             }
@@ -220,14 +231,17 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         public void RemoveSensitiveData(User user)
         {
             // Remove all sensitive information
-            foreach (var booking in user.Bookings)
+            if (user.Bookings != null)
             {
-                // Remove the nested user object
-                booking.User = null;
-                // Remove the current treatment price
-                foreach (var bookingLine in booking.BookingLines)
+                foreach (var booking in user.Bookings)
                 {
-                    bookingLine.Treatment.Price = 0;
+                    // Remove the nested user object
+                    booking.User = null;
+                    // Remove the current treatment price
+                    foreach (var bookingLine in booking.BookingLines)
+                    {
+                        bookingLine.Treatment.Price = 0;
+                    }
                 }
             }
             // Remove hash and salt from entity
@@ -252,5 +266,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             }
             return _rep.UpdateUser(toUpdate);
         }
+
     }
 }

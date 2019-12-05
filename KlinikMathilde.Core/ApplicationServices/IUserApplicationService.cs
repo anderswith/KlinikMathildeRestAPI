@@ -10,7 +10,7 @@ namespace KlinikMathilde.Core.ApplicationServices
 {
     public interface IUserApplicationService
     {
-        List<User> GetAllUsers(Filter filter);
+        FilteredList<User> GetAllUsers(UserFilter filter);
 
         User GetUserById(int id, string token);
         User GetUserByEmail(string email, string token);
