@@ -118,11 +118,8 @@ namespace KlinikMathilde
             services.AddScoped<IWorkdayRepository, WorkdayRepository>();
             services.AddScoped<IWorkdayApplicationService, WorkdayApplicationService>();
 
-            // Register the AuthenticationHelper in the helpers folder for dependency
-            // injection. It must be registered as a singleton service. The AuthenticationHelper
-            // is instantiated with a parameter. The parameter is the previously created
-            // "secretBytes" array, which is used to generate a key for signing JWT tokens,
-            services.AddSingleton<IAuthenticationHelper>(new AuthenticationHelper(secretBytesForLogin, secretBytesForActivation, secretBytesForReset));
+            services.AddSingleton<IAuthenticationHelper>(
+                new AuthenticationHelper(secretBytesForLogin, secretBytesForActivation, secretBytesForReset));
 
             services.AddTransient<IDbInitializer, DbInitializer>();
         }
