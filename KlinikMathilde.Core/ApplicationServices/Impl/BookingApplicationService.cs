@@ -14,12 +14,14 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         private IBookingRepository _rep;
         private ITreatmentRepository _treatmentRep;
         private IAuthenticationHelper _authHelper;
+        private ITimeHelper _timeHelper;
 
-        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep, IAuthenticationHelper auth)
+        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep, IAuthenticationHelper auth, ITimeHelper timeHelper)
         {
             _rep = rep;
             _treatmentRep = treatmentRep;
             _authHelper = auth;
+            _timeHelper = timeHelper;
         }
 
         public Booking AddBooking(Booking booking, string token)
@@ -58,7 +60,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             // Set total price
             booking.TotalPrice = CalculateTotalPrice(booking.BookingLines);
 
-            if (booking.StartTime < DateTime.Now)
+            if (booking.StartTime < _timeHelper.GetCurrentTimeInDanishTime())
             {
                 throw new InvalidDateException("A booking can't be in the past");
             }
@@ -140,10 +142,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public Booking DeleteBooking(int bookingId, string token)
         {
-            var now = DateTime.Now.ToUniversalTime();
-            var denmarkTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
-            var danishTimeNow = TimeZoneInfo.ConvertTimeFromUtc(now, denmarkTimeZone);
-            
 
             var booking =_rep.GetBookingById(bookingId);
             if(booking == null)
@@ -151,7 +149,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 throw new InvalidIdException("No booking with given id");
             }
 
-            if (booking.StartTime < danishTimeNow.AddHours(24))
+            if (booking.StartTime < _timeHelper.GetCurrentTimeInDanishTime().AddHours(24))
             {
                 throw new InvalidDateException("Can't cancel a booking this late!");
             }

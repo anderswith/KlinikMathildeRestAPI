@@ -21,16 +21,17 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var bookingRep = new Mock<IBookingRepository>();
             var treatmentRep = new Mock<ITreatmentRepository>();
             var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Treatment chosenService = new Treatment { Id = 1, Name = "Massage", Price = 200, Duration = 15 };
             treatmentRep.Setup(x => x.GetTreatmentById(It.IsAny<int>())).Returns(chosenService);
             List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
             Booking booking = new Booking { BookingLines = list, StartTime = DateTime.Now.AddDays(-3), User = new User { Id = 1 } };
 
-            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking,"token"));
+            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking, "token"));
         }
 
         [TestMethod()]
@@ -39,12 +40,13 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var bookingRep = new Mock<IBookingRepository>();
             var treatmentRep = new Mock<ITreatmentRepository>();
             var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Booking booking = new Booking { BookingLines = null, StartTime = DateTime.Now.AddDays(-3), User = new User { Id = 1 } };
-            Assert.ThrowsException<InvalidOperationException>(() => bookService.AddBooking(booking,"token"));
+            Assert.ThrowsException<InvalidOperationException>(() => bookService.AddBooking(booking, "token"));
         }
         [TestMethod()]
         public void BookingMustHaveStartTimeTest()
@@ -52,10 +54,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var bookingRep = new Mock<IBookingRepository>();
             var treatmentRep = new Mock<ITreatmentRepository>();
             var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Treatment chosenService = new Treatment { Id = 1, Name = "Massage", Price = 200, Duration = 15 };
             treatmentRep.Setup(x => x.GetTreatmentById(It.IsAny<int>())).Returns(chosenService);
 
@@ -69,15 +72,16 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var bookingRep = new Mock<IBookingRepository>();
             var treatmentRep = new Mock<ITreatmentRepository>();
             var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 15, Id = 1 };
             treatmentRep.Setup(x => x.GetTreatmentById(It.IsAny<int>())).Returns(chosenService);
             List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
             Booking booking = new Booking { BookingLines = list, StartTime = DateTime.Now.AddDays(3) };
-            Assert.ThrowsException<NoUserException>(() => bookService.AddBooking(booking,"token"));
+            Assert.ThrowsException<NoUserException>(() => bookService.AddBooking(booking, "token"));
         }
         [TestMethod()]
         public void BookingMustBeOnAWorkingDayTest()
@@ -88,15 +92,16 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
             var treatmentRep = new Mock<ITreatmentRepository>();
             var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 15, Id = 1 };
             treatmentRep.Setup(x => x.GetTreatmentById(It.IsAny<int>())).Returns(chosenService);
             List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
             Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 1, 8, 0, 0) };
-            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking,"token"));
+            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking, "token"));
         }
         [TestMethod()]
         public void BookingMustNotEndAfterWorkingDay()
@@ -106,16 +111,17 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             Workday day = new Workday { StartingHours = new DateTime(2055, 10, 2, 8, 0, 0), EndingHours = new DateTime(2055, 10, 2, 16, 0, 0) };
             bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
             var treatmentRep = new Mock<ITreatmentRepository>();
+            var timeHelper = new Mock<ITimeHelper>();
             var authHelper = new Mock<IAuthenticationHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 45, Id = 1 };
             treatmentRep.Setup(x => x.GetTreatmentById(It.IsAny<int>())).Returns(chosenService);
             List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
             Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 15, 30, 0) };
-            Assert.ThrowsException<ExtendingWorkdayException>(() => bookService.AddBooking(booking,"token"));
+            Assert.ThrowsException<ExtendingWorkdayException>(() => bookService.AddBooking(booking, "token"));
         }
         [TestMethod()]
         public void BookingMustNotStartBeforeWorkingDay()
@@ -126,15 +132,16 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
             var treatmentRep = new Mock<ITreatmentRepository>();
             var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 45, Id = 1 };
             treatmentRep.Setup(x => x.GetTreatmentById(It.IsAny<int>())).Returns(chosenService);
             List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
             Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 7, 30, 0) };
-            Assert.ThrowsException<ExtendingWorkdayException>(() => bookService.AddBooking(booking,"token"));
+            Assert.ThrowsException<ExtendingWorkdayException>(() => bookService.AddBooking(booking, "token"));
         }
         [TestMethod()]
         public void BookingMustNotOverlapTest()
@@ -149,15 +156,16 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
             var treatmentRep = new Mock<ITreatmentRepository>();
             var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 15, Id = 1 };
             treatmentRep.Setup(x => x.GetTreatmentById(It.IsAny<int>())).Returns(chosenService);
             List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
             Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 10, 15, 0) };
-            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking,"token"));
+            Assert.ThrowsException<InvalidDateException>(() => bookService.AddBooking(booking, "token"));
         }
         [TestMethod()]
         public void BookingMustNotEndInBreak()
@@ -172,16 +180,17 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             Booking book2 = new Booking { Duration = 30, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 10, 0, 0) };
             bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
             var treatmentRep = new Mock<ITreatmentRepository>();
+            var timeHelper = new Mock<ITimeHelper>();
             var authHelper = new Mock<IAuthenticationHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 30, Id = 1 };
             treatmentRep.Setup(x => x.GetTreatmentById(It.IsAny<int>())).Returns(chosenService);
             List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
             Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 11, 15, 0) };
-            Assert.ThrowsException<BookingIsInBreakException>(() => bookService.AddBooking(booking,"token"));
+            Assert.ThrowsException<BookingIsInBreakException>(() => bookService.AddBooking(booking, "token"));
         }
         [TestMethod()]
         public void BookingMustNotStartInBreak()
@@ -196,16 +205,17 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             Booking book2 = new Booking { Duration = 30, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 10, 0, 0) };
             bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
             var treatmentRep = new Mock<ITreatmentRepository>();
+            var timeHelper = new Mock<ITimeHelper>();
             var authHelper = new Mock<IAuthenticationHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Treatment chosenService = new Treatment { Name = "Massage", Price = 200, Duration = 30, Id = 1 };
             treatmentRep.Setup(x => x.GetTreatmentById(It.IsAny<int>())).Returns(chosenService);
             List<BookingLine> list = new List<BookingLine> { new BookingLine { Treatment = chosenService, TreatmentId = 1, Price = 200 } };
             Booking booking = new Booking { User = new User { Id = 1 }, BookingLines = list, StartTime = new DateTime(2055, 10, 2, 11, 35, 0) };
-            Assert.ThrowsException<BookingIsInBreakException>(() => bookService.AddBooking(booking,"token"));
+            Assert.ThrowsException<BookingIsInBreakException>(() => bookService.AddBooking(booking, "token"));
         }
 
         [TestMethod()]
@@ -220,8 +230,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             Booking book2 = new Booking { Duration = 30, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 10, 0, 0) };
             bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
             var treatmentRep = new Mock<ITreatmentRepository>();
+            var timeHelper = new Mock<ITimeHelper>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             var list = bookService.GetAvailableBookingTimes(30, new DateTime(2055, 10, 2));
             Assert.AreEqual(10, list.Count);
         }
@@ -237,8 +248,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             Booking book2 = new Booking { Duration = 20, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 14, 0, 0) };
             bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
             var treatmentRep = new Mock<ITreatmentRepository>();
+            var timeHelper = new Mock<ITimeHelper>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             var list = bookService.GetAvailableBookingTimes(30, new DateTime(2055, 10, 2));
             Assert.AreEqual(6, list.Count);
         }
@@ -254,8 +266,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             Booking book2 = new Booking { Duration = 120, User = new User { Id = 2 }, StartTime = new DateTime(2055, 10, 2, 13, 0, 0) };
             bookingRep.Setup(x => x.GetBookings()).Returns(new List<Booking> { book1, book2 });
             var treatmentRep = new Mock<ITreatmentRepository>();
+            var timeHelper = new Mock<ITimeHelper>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             var list = bookService.GetAvailableBookingTimes(30, new DateTime(2055, 10, 2));
             Assert.AreEqual(1, list.Count);
         }
@@ -266,11 +279,63 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             bookingRep.Setup(x => x.GetBookingById(It.IsAny<int>())).Returns(new Booking { User = new User { Id = 2 }, StartTime = DateTime.Now.AddHours(30) });
             var treatmentRep = new Mock<ITreatmentRepository>();
             var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
             var result = new ValidateTokenResult { Id = 1 };
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object);
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
             Assert.ThrowsException<InvalidIdException>(() => bookService.DeleteBooking(2, "token"));
+        }
+
+        [TestMethod]
+        public void DeleteBookingWhichIsRightBeforeTheNext24HoursThrowsException()
+        {
+            var rightNow = DateTime.Now;
+            var booking = new Booking
+            {
+                Id = 2,
+                User = new User { Id = 1 },
+                StartTime = rightNow.AddHours(23).AddMinutes(59).AddSeconds(59)
+            };
+            var bookingRep = new Mock<IBookingRepository>();
+            var treatmentRep = new Mock<ITreatmentRepository>();
+            var timeHelper = new Mock<ITimeHelper>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+
+            var result = new ValidateTokenResult { Id = 1 };
+            bookingRep.Setup(x => x.GetBookingById(It.IsAny<int>())).Returns(booking);
+            timeHelper.Setup(x => x.GetCurrentTimeInDanishTime()).Returns(rightNow);
+            authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
+
+            BookingApplicationService bookService = new BookingApplicationService
+                (bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
+            Assert.ThrowsException<InvalidDateException>(() => bookService.DeleteBooking(2, "randomToken"));
+        }
+
+        [TestMethod]
+        public void DeleteBookingWhichIsExactlyIn24HoursPasses()
+        {
+            var rightNow = DateTime.Now;
+            var booking = new Booking
+            {
+                Id = 2,
+                User = new User { Id = 1 },
+                StartTime = rightNow.AddHours(24)
+            };
+            var bookingRep = new Mock<IBookingRepository>();
+            var treatmentRep = new Mock<ITreatmentRepository>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
+
+            var result = new ValidateTokenResult { Id = 1 };
+            bookingRep.Setup(x => x.GetBookingById(It.IsAny<int>())).Returns(booking);
+            timeHelper.Setup(x => x.GetCurrentTimeInDanishTime()).Returns(rightNow);
+            authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result)).Returns(true);
+         
+            BookingApplicationService bookService = new BookingApplicationService
+                (bookingRep.Object, treatmentRep.Object, authHelper.Object, timeHelper.Object);
+            bookService.DeleteBooking(2, "randomToken");
+            bookingRep.Verify(x => x.DeleteBooking(It.IsAny<Booking>()), Times.Once());
         }
     }
 }
