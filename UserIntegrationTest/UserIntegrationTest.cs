@@ -18,7 +18,7 @@ namespace UserIntegrationTest
     public class UserIntegrationTest
     {
         [TestMethod]
-        public void CreateUserTest()
+        public void CreateUserIntegrationTest()
         {
             Byte[] secretBytesForLogin = new byte[40];
             Byte[] secretBytesForConfirmation = new byte[40];
@@ -64,7 +64,7 @@ namespace UserIntegrationTest
             }
         }
         [TestMethod]
-        public void ActivateUserTest()
+        public void ActivateUserIntegrationTest()
         {
             Byte[] secretBytesForLogin = new byte[40];
             Byte[] secretBytesForConfirmation = new byte[40];
@@ -73,7 +73,6 @@ namespace UserIntegrationTest
             rand.NextBytes(secretBytesForLogin);
             rand.NextBytes(secretBytesForConfirmation);
             rand.NextBytes(secretBytesForReset);
-            //
             var connection = new SqliteConnection("DataSource=:memory:");
             connection.Open();
             try
@@ -81,7 +80,6 @@ namespace UserIntegrationTest
                 var options = new DbContextOptionsBuilder<ClinicContext>()
                     .UseSqlite(connection)
                     .Options;
-
                 using (var context = new ClinicContext(options))
                 {
                     string generatedToken = null;
@@ -92,9 +90,9 @@ namespace UserIntegrationTest
                     var email = new Mock<IEmailApplicationService>();
                     email.Setup(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<string>()))
                         .Callback((User user, string token) => generatedToken = token);
-                    IAuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin, secretBytesForConfirmation, secretBytesForReset);
+                    IAuthenticationHelper helper = new AuthenticationHelper
+                        (secretBytesForLogin, secretBytesForConfirmation, secretBytesForReset);
                     IUserApplicationService service = new UserApplicationService(helper, rep, validator, email.Object);
-
                     string password = "chosenPassword32";
                     var createdUser = service.AddUser(new UserCreationModel
                     { Email = "test@test.com", Name = "User", Password = password, Phonenumber = 12122121 });
@@ -104,7 +102,8 @@ namespace UserIntegrationTest
                     service.ActivateUser(generatedToken);
                     // Retrieves user again from SQL Lite DB 
                     string token;
-                    service.Login(new LoginInputModel { Email = "test@test.com", Password = "chosenPassword32" }, out token);
+                    service.Login(new LoginInputModel
+                    { Email = "test@test.com", Password = "chosenPassword32" }, out token);
                     var dbUser = service.GetUserByEmail(createdUser.Email, token);
                     //Makes sure it is now activated
                     Assert.AreEqual(true, dbUser.IsActivated);
@@ -116,7 +115,7 @@ namespace UserIntegrationTest
             }
         }
         [TestMethod]
-        public void ChangePasswordTest()
+        public void ChangePasswordIntegrationTest()
         {
             Byte[] secretBytesForLogin = new byte[40];
             Byte[] secretBytesForConfirmation = new byte[40];
