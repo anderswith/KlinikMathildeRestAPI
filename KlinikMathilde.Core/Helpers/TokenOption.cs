@@ -6,6 +6,6 @@ namespace KlinikMathilde.Core.Helpers
 {
     public enum TokenOption
     {
-        Activation, Reset, Login
+        Activation, Reset
     }
 }

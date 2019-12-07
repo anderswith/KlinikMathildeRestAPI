@@ -8,8 +8,8 @@ namespace KlinikMathilde.Core.Helpers
     public interface IAuthenticationHelper
     {
         void CreatePasswordHash(string password, out byte[] passwordHash, out byte[] passwordSalt);
-        string GenerateToken(TokenOption option, User user);
-        bool ValidateToken(TokenOption option, string token, out ValidateTokenResult result);
+        string GenerateToken(User user);
+        bool ValidateToken(string token, out ValidateTokenResult result);
         bool VerifyPasswordHash(string password, byte[] storedHash, byte[] storedSalt);
     }
 }

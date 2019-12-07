@@ -13,10 +13,12 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     public class BookingController : ControllerBase
     {
         private readonly IBookingApplicationService _service;
+        private readonly IAuthenticationHelper _authenticationHelper;
 
-        public BookingController(IBookingApplicationService service)
+        public BookingController(IBookingApplicationService service, IAuthenticationHelper authHelper)
         {
             _service = service;
+            _authenticationHelper = authHelper;
         }
 
         [HttpGet]
@@ -55,7 +57,13 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             {
                 var accessToken = Request.Headers["Authorization"];
                 var token = accessToken[0].Substring(7);
-                return Ok(_service.AddBooking(booking, token));
+                // Makes sure the user Id in the booking and the Id in the token is the same - for security
+                _authenticationHelper.ValidateToken(token, out var result);
+                if (result.Id != booking.User.Id)
+                {
+                    return BadRequest("ID mismatch");
+                }
+                return Ok(_service.AddBooking(booking));
             }
             catch (Exception ex)
             {
@@ -71,12 +79,15 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             {
                 var accessToken = Request.Headers["Authorization"];
                 var token = accessToken[0].Substring(7);
-                return Ok(_service.DeleteBooking(id, token));
+                // Uses the validateToken method to get the ID 
+                _authenticationHelper.ValidateToken(token, out ValidateTokenResult result);
+                return Ok(_service.DeleteBooking(id, result.Id));
             }
             catch (Exception ex)
             {
                 return BadRequest(ex.Message);
             }
+
         }
     }
 }

@@ -12,15 +12,15 @@ namespace KlinikMathilde.Core.ApplicationServices
     {
         FilteredList<User> GetAllUsers(UserFilter filter);
 
-        User GetUserById(int id, string token);
-        User GetUserByEmail(string email, string token);
-        User AddUser(UserCreationModel entity);
-        User UpdateUser(User entity, String token);
+        User GetUserById(int id);
+        User GetUserByEmail(string email);
+        User AddUser(UserCreationModel entity, byte[] hash, byte[] salt);
+        User UpdateUser(User entity);
         User DeleteUser(int id);
         void ActivateUser(string token);
-        User ResetPassword(ResetPasswordModel input);
+        User ResetPassword(ResetPasswordModel input, byte[] hash, byte[] salt);
         void RequestPasswordReset(string email);
-        User Login(LoginInputModel login, out string token);
         User UpdateUserAdmin(User toUpdate);
+        User GetUserWithSaltAndHash(string email);
     }
 }

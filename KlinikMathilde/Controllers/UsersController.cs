@@ -6,6 +6,7 @@ using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.DomainServices.Filtering;
 using KlinikMathilde.Core.DomainServices.Helpers;
 using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Core.Helpers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -17,10 +18,14 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     public class UsersController : ControllerBase
     {
         private readonly IUserApplicationService _service;
+        private readonly IAuthenticationHelper _authenticationHelper;
+        private readonly IPasswordValidator _validator;
 
-        public UsersController(IUserApplicationService service)
+        public UsersController(IUserApplicationService service, IAuthenticationHelper authHelper, IPasswordValidator validator)
         {
             _service = service;
+            _authenticationHelper = authHelper;
+            _validator = validator;
         }
 
 
@@ -33,7 +38,14 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             {
                 var accessToken = Request.Headers["Authorization"];
                 string token = accessToken[0].Substring(7);
-                return Ok(_service.GetUserById(id, token));
+                // Uses the validateToken method to get the ID 
+                _authenticationHelper.ValidateToken(token, out var result);
+                if (result.Id != id)
+                {
+                    return BadRequest("Mismatch between ID's");
+                }
+
+                return Ok(_service.GetUserById(id));
             }
             catch (Exception ex)
             {
@@ -47,7 +59,11 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                var user = _service.AddUser(addedUser);
+                //Throws an exception if the password is invalid
+                _validator.ValidatePassword(addedUser.Password);
+
+                _authenticationHelper.CreatePasswordHash(addedUser.Password, out byte[] hash, out byte[] salt);
+                var user = _service.AddUser(addedUser, hash, salt);
                 return Ok(new { user.Name, user.Phonenumber, user.Email, });
             }
             catch (Exception ex)
@@ -71,7 +87,14 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             {
                 var accessToken = Request.Headers["Authorization"];
                 var token = accessToken[0].Substring(7);
-                var user = _service.UpdateUser(updatedUser, token);
+
+                _authenticationHelper.ValidateToken(token, out var result);
+                if (result.Id != updatedUser.Id)
+                {
+                    return BadRequest("The token and user doesn't share the same id");
+                }
+
+                var user = _service.UpdateUser(updatedUser);
 
                 return Ok(new
                 {
