@@ -11,13 +11,15 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
     public class BookingApplicationService : IBookingApplicationService
     {
         private readonly IBookingRepository _rep;
+        private readonly IAuthenticationHelper _authHelper;
         private readonly ITreatmentRepository _treatmentRep;
         private readonly ITimeHelper _timeHelper;
         private readonly IEmailService _emailService;
 
-        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep, ITimeHelper timeHelper, IEmailService emailService)
+        public BookingApplicationService(IBookingRepository rep, IAuthenticationHelper authHelper, ITreatmentRepository treatmentRep, ITimeHelper timeHelper, IEmailService emailService)
         {
             _rep = rep;
+            _authHelper = authHelper;
             _treatmentRep = treatmentRep;
             _timeHelper = timeHelper;
             _emailService = emailService;
@@ -39,6 +41,13 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             if (booking.BookingLines == null)
             {
                 throw new InvalidOperationException("A booking must have at least one service");
+            }
+
+            // Makes sure the user Id in the booking and the Id in the token is the same - for security
+            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
+            if (result.Id != booking.User.Id)
+            {
+                throw new InvalidIdException("ID mismatch");
             }
 
             // Get correct information on each treatment
@@ -135,7 +144,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         }
 
 
-        public Booking DeleteBooking(int bookingId, int userId)
+        public Booking DeleteBooking(int bookingId, string token)
         {
 
             var booking = _rep.GetBookingById(bookingId);
@@ -148,8 +157,10 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new InvalidDateException("Can't cancel a booking this late!");
             }
+            // Uses the validateToken method to get the ID 
+            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
 
-            if (userId != booking.User.Id)
+            if (result.Id != booking.User.Id)
             {
                 throw new InvalidIdException("Mismatch between ID's");
             }
