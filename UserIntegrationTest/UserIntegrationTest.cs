@@ -1,3 +1,4 @@
+using System;
 using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using KlinikMathilde.Core.DomainServices;
@@ -10,9 +11,8 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using System;
 
-namespace UserIntegrationTest
+namespace KlinikMathilde.IntegrationTest
 {
     [TestClass]
     public class UserIntegrationTest

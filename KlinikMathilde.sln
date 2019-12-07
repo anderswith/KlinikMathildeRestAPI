@@ -21,7 +21,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KlinikMathilde.Infrastructu
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KlinikMathilde.CoreTests", "KlinikMathilde.CoreTests\KlinikMathilde.CoreTests.csproj", "{F7982E47-1BC0-4421-89D7-40A75A9933D9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntegrationTest", "UserIntegrationTest\IntegrationTest.csproj", "{1515D2A1-43AD-422D-B1FB-C5A844119CDD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KlinikMathilde.IntegrationTest", "UserIntegrationTest\KlinikMathilde.IntegrationTest.csproj", "{1515D2A1-43AD-422D-B1FB-C5A844119CDD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

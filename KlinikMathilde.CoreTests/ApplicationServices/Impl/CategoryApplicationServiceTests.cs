@@ -1,14 +1,11 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using KlinikMathilde.Core.ApplicationServices.Impl;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using KlinikMathilde.Core.DomainServices;
 using KlinikMathilde.Core.Entities;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 
-namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
+namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
 {
     [TestClass()]
     public class CategoryApplicationServiceTests

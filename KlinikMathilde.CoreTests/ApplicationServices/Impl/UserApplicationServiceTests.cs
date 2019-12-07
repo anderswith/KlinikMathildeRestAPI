@@ -1,16 +1,14 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using KlinikMathilde.Core.ApplicationServices.Impl;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using KlinikMathilde.Core.DomainServices;
-using Moq;
-using KlinikMathilde.Core.Entities;
-using KlinikMathilde.Core.DomainServices.Helpers;
+﻿using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.ApplicationServices.Exceptions;
+using KlinikMathilde.Core.ApplicationServices.Impl;
+using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.DomainServices.Helpers;
+using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 
-namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
+namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
 {
     [TestClass()]
     public class UserApplicationServiceTests
