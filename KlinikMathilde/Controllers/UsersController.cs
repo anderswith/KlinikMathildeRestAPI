@@ -70,7 +70,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             try
             {
                 var accessToken = Request.Headers["Authorization"];
-                string token = accessToken[0].Substring(7);
+                var token = accessToken[0].Substring(7);
                 var user = _service.UpdateUser(updatedUser, token);
 
                 return Ok(new

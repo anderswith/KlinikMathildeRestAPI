@@ -12,15 +12,13 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
     {
         private readonly IBookingRepository _rep;
         private readonly ITreatmentRepository _treatmentRep;
-        private readonly IAuthenticationHelper _authHelper;
         private readonly ITimeHelper _timeHelper;
         private readonly IEmailService _emailService;
 
-        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep, IAuthenticationHelper auth, ITimeHelper timeHelper, IEmailService emailService)
+        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep, ITimeHelper timeHelper, IEmailService emailService)
         {
             _rep = rep;
             _treatmentRep = treatmentRep;
-            _authHelper = auth;
             _timeHelper = timeHelper;
             _emailService = emailService;
         }
@@ -36,12 +34,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new NoUserException("A booking must have a user");
             }
-            // Makes sure the user Id in the booking and the Id in the token is the same - for security
-            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
-            if (result.Id != booking.User.Id)
-            {
-                throw new InvalidIdException("ID mismatch");
-            }
+
 
             if (booking.BookingLines == null)
             {
@@ -142,7 +135,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         }
 
 
-        public Booking DeleteBooking(int bookingId, string token)
+        public Booking DeleteBooking(int bookingId, int userId)
         {
 
             var booking = _rep.GetBookingById(bookingId);
@@ -156,10 +149,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 throw new InvalidDateException("Can't cancel a booking this late!");
             }
 
-            // Uses the validateToken method to get the ID 
-            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
-
-            if (result.Id != booking.User.Id)
+            if (userId != booking.User.Id)
             {
                 throw new InvalidIdException("Mismatch between ID's");
             }
