@@ -14,7 +14,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     [ApiController]
     public class WorkdayController : ControllerBase
     {
-        private IWorkdayApplicationService _service;
+        private readonly IWorkdayApplicationService _service;
 
         public WorkdayController(IWorkdayApplicationService service)
         {

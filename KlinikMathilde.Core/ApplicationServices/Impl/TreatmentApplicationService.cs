@@ -12,24 +12,22 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 {
     public class TreatmentApplicationService : ITreatmentApplicationService
     {
-        private IAuthenticationHelper _authHelper;
-        private ITreatmentRepository _treatRepo;
-        public TreatmentApplicationService(ITreatmentRepository treatRepo, IAuthenticationHelper helper)
+        private readonly ITreatmentRepository _treatRepo;
+        public TreatmentApplicationService(ITreatmentRepository treatRepo)
         {
-            _authHelper = helper;
             _treatRepo = treatRepo;
         }
 
         public List<Treatment> GetTreatments(string categoryName)
         {
             List<Treatment> list;
-            if (String.IsNullOrEmpty(categoryName))
+            if (string.IsNullOrEmpty(categoryName))
             {
                 list = _treatRepo.GetTreatments().Where(x => x.IsActive == true).ToList();
             }
             else
             {
-                list = _treatRepo.GetTreatments().Where(x => x.Category != null && x.Category.Name.ToLower() == categoryName.ToLower() &&
+                list = _treatRepo.GetTreatments().Where(x => x.Category != null && string.Equals(x.Category.Name, categoryName, StringComparison.CurrentCultureIgnoreCase) &&
                 x.IsActive == true).ToList();
             }
             //Remove sensitive information
@@ -42,21 +40,21 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public FilteredList<Treatment> GetTreatmentsAsAdmin(TreatmentFilter filter)
         {
-            if(filter.ItemsPrPage == 0 ||filter.CurrentPage == 0)
+            if (filter.ItemsPrPage == 0 || filter.CurrentPage == 0)
             {
                 return _treatRepo.GetTreatmentsAsAdmin(null);
             }
             return _treatRepo.GetTreatmentsAsAdmin(filter);
 
         }
-          
+
         public Treatment CreateTreatment(Treatment toAdd)
         {
-            if (String.IsNullOrEmpty(toAdd.Description))
+            if (string.IsNullOrEmpty(toAdd.Description))
             {
                 throw new InvalidContentException("A treatment must have a description");
             }
-            if (String.IsNullOrEmpty(toAdd.Name))
+            if (string.IsNullOrEmpty(toAdd.Name))
             {
                 throw new InvalidContentException("A treatment must have a name");
             }
@@ -77,12 +75,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public Treatment UpdateTreatment(Treatment toUpdate)
         {
-
-            if (String.IsNullOrEmpty(toUpdate.Description))
+            if (string.IsNullOrEmpty(toUpdate.Description))
             {
                 throw new InvalidContentException("A treatment must have a description");
             }
-            if (String.IsNullOrEmpty(toUpdate.Name))
+            if (string.IsNullOrEmpty(toUpdate.Name))
             {
                 throw new InvalidContentException("A treatment must have a name");
             }
@@ -104,7 +101,5 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             }
             return _treatRepo.UpdateTreatment(toUpdate);
         }
-
-
     }
 }

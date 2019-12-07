@@ -28,7 +28,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                var user = _userService.Login(model, out string generatedToken);
+                var user = _userService.Login(model, out var generatedToken);
                 // Authentication successful
                 return Ok(new
                 {
@@ -44,8 +44,6 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             {
                 return BadRequest(ex.Message);
             }
-
-
         }
 
     }

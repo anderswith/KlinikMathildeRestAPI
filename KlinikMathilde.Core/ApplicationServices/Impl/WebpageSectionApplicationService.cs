@@ -18,15 +18,15 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         public WebpageSection GetWebpageSection(string section)
         {
             var foundSection = _rep.GetSectionById(section);
-            if(foundSection==null)
+            if (foundSection == null)
             {
                 throw new NoWebSectionException("No webpage section with the given id");
             }
             return foundSection;
         }
-        public WebpageSection UpdateWebsection(WebpageSection toUpdate)
+        public WebpageSection UpdateWebSection(WebpageSection toUpdate)
         {
-            if (toUpdate.Section == null || toUpdate.Section == "")
+            if (string.IsNullOrEmpty(toUpdate.Section))
             {
                 throw new InvalidSectionException("Section can't be null or empty");
             }

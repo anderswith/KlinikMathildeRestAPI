@@ -12,7 +12,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     [ApiController]
     public class ActivationController : ControllerBase
     {
-        private IUserApplicationService _service;
+        private readonly IUserApplicationService _service;
 
         public ActivationController(IUserApplicationService service)
         {

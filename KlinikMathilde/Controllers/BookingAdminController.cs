@@ -14,7 +14,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     [ApiController]
     public class BookingAdminController : ControllerBase
     {
-        private IBookingApplicationService _service;
+        private readonly IBookingApplicationService _service;
 
         public BookingAdminController(IBookingApplicationService service)
         {

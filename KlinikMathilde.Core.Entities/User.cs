@@ -7,8 +7,8 @@ namespace KlinikMathilde.Core.Entities
     public class User
     {
         public int Id { get; set; }
-        public String Name { get; set; }
-        public String Email { get; set; }
+        public string Name { get; set; }
+        public string Email { get; set; }
         public int Phonenumber { get; set; }
         public byte[] PasswordHash { get; set; }
         public byte[] PasswordSalt { get; set; }

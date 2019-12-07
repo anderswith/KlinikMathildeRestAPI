@@ -8,11 +8,11 @@ namespace KlinikMathilde.Infrastructure.Data
 {
     public class DbInitializer : IDbInitializer
     {
-        private readonly IAuthenticationHelper authenticationHelper;
+        private readonly IAuthenticationHelper _authenticationHelper;
 
         public DbInitializer(IAuthenticationHelper helper)
         {
-            this.authenticationHelper = helper;
+            _authenticationHelper = helper;
         }
 
         public void SeedDb(ClinicContext context)
@@ -239,9 +239,9 @@ namespace KlinikMathilde.Infrastructure.Data
 
                 string password = "1234";
                 byte[] passwordHashJoe, passwordSaltJoe, passwordHashAnn, passwordSaltAnn, passwordHashBrian, passwordSaltBrian;
-                authenticationHelper.CreatePasswordHash(password, out passwordHashJoe, out passwordSaltJoe);
-                authenticationHelper.CreatePasswordHash(password, out passwordHashAnn, out passwordSaltAnn);
-                authenticationHelper.CreatePasswordHash(password, out passwordHashBrian, out passwordSaltBrian);
+                _authenticationHelper.CreatePasswordHash(password, out passwordHashJoe, out passwordSaltJoe);
+                _authenticationHelper.CreatePasswordHash(password, out passwordHashAnn, out passwordSaltAnn);
+                _authenticationHelper.CreatePasswordHash(password, out passwordHashBrian, out passwordSaltBrian);
 
                 List<User> users = new List<User>
             {

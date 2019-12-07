@@ -9,7 +9,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 {
     public class WorkdayRepository : IWorkdayRepository
     {
-        private ClinicContext _dbContext;
+        private readonly ClinicContext _dbContext;
 
         public WorkdayRepository(ClinicContext con)
         {

@@ -18,8 +18,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void GetTreatmentsMustCallRepositoryOnce()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             service.GetTreatments("Name");
             treatmentRepo.Verify(x => x.GetTreatments(), Times.Once());
         }
@@ -27,8 +26,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentMustUpdateMethodInRepositoryOnce()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment newTreatment = new Treatment{Id = 1};
             treatmentRepo.Setup(x => x.GetTreatmentById(It.IsAny<int>()))
                 .Returns(newTreatment);
@@ -40,8 +38,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentWithCategoryMissingException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = 20, Price = 10, Category = null, IsActive = true};
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateTreatment(test));
         }
@@ -50,8 +47,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentWithPriceIsZeroException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = 20, Price = 0, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateTreatment(test));
         }
@@ -59,8 +55,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentWithPriceIsMinusException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = 20, Price = -2, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateTreatment(test));
         }
@@ -68,8 +63,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentWithDurationIsZeroException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = 0, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateTreatment(test));
         }
@@ -77,8 +71,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentWithDurationIsMinusException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = -2, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateTreatment(test));
         }
@@ -86,8 +79,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentWithDescriptionMissingException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = null, Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateTreatment(test));
         }
@@ -95,8 +87,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentWithDescriptionEmptyException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "", Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateTreatment(test));
         }
@@ -104,8 +95,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentWithNameEmptyException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "", Description = "has content", Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateTreatment(test));
         }
@@ -113,8 +103,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentWithNameMissingException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = null, Description = "has content", Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.UpdateTreatment(test));
         }
@@ -122,8 +111,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmetMustCallRepositoryOnce()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             service.CreateTreatment(test);
             treatmentRepo.Verify(x => x.CreateTreatment(It.IsAny<Treatment>()), Times.Once());
@@ -132,8 +120,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmentWithCategoryMissingException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = 20, Price = 10, Category = null, IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateTreatment(test));
         }
@@ -142,8 +129,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmentWithPriceZeroException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = 20, Price = 0, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateTreatment(test));
         }
@@ -151,8 +137,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmentWithPriceMinusException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = 20, Price = -2, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateTreatment(test));
         }
@@ -160,8 +145,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmentWithDurationZeroException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = 0, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateTreatment(test));
         }
@@ -169,8 +153,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmentWithDurationMinusException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "has content", Duration = -2, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateTreatment(test));
         }
@@ -178,8 +161,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmentWithDescriptionMissingException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = null, Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateTreatment(test));
         }
@@ -187,8 +169,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmentWithDescriptionEmptyException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "has content", Description = "", Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateTreatment(test));
         }
@@ -196,8 +177,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmentWithNameEmptyException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = "", Description = "has content", Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateTreatment(test));
         }
@@ -205,8 +185,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void CreateTreatmentWithNameMissingException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = new Treatment { Name = null, Description = "has content", Duration = 20, Price = 10, Category = new Category(), IsActive = true };
             Assert.ThrowsException<InvalidContentException>(() => service.CreateTreatment(test));
         }
@@ -214,8 +193,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
         public void UpdateTreatmentDoesNotExistException()
         {
             var treatmentRepo = new Mock<ITreatmentRepository>();
-            var helper = new Mock<IAuthenticationHelper>();
-            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object, helper.Object);
+            ITreatmentApplicationService service = new TreatmentApplicationService(treatmentRepo.Object);
             Treatment test = null;
             treatmentRepo.Setup(x => x.GetTreatmentById(It.IsAny<int>()))
                 .Returns(test);

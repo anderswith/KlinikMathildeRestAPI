@@ -1,27 +1,26 @@
-﻿using KlinikMathilde.Core.Entities;
+﻿using KlinikMathilde.Core.DomainServices;
+using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
 using System;
-using System.Collections.Generic;
 using System.Net.Mail;
-using System.Text;
 
-namespace KlinikMathilde.Core.ApplicationServices.Impl
+namespace KlinikMathilde.Infrastructure.Data.Repositories
 {
-    public class EmailApplicationService : IEmailApplicationService
+    public class EmailService : IEmailService
     {
         private SmtpClient _smtpServer;
-        private String _email;
+        private string _email;
 
         private void SetupMailService()
         {
             // Load email settings from txt file
             string[] lines = System.IO.File.ReadAllLines(@"EmailSettings.txt");
             _email = lines[0].Substring(6);
-            String _pass = lines[1].Substring(5);
+            var pass = lines[1].Substring(5);
             // Setup SmtpClient
             _smtpServer = new SmtpClient(lines[3].Substring(7));
             _smtpServer.Port = int.Parse(lines[2].Substring(5));
-            _smtpServer.Credentials = new System.Net.NetworkCredential(_email, _pass);
+            _smtpServer.Credentials = new System.Net.NetworkCredential(_email, pass);
             _smtpServer.EnableSsl = true;
 
         }
@@ -30,18 +29,18 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             SetupMailService();
 
-            MailMessage mail = new MailMessage();
+            var mail = new MailMessage();
             mail.From = new MailAddress(_email);
             mail.To.Add(chosenUser.Email);
             mail.Subject = "Booking confirmed";
-            mail.Body = "Your booking has been placed. I am looking forward to your visit";
+            mail.Body = "Your booking has been placed. I am looking forward to your visit the following date: " + booking.StartTime.Day + "/" + booking.StartTime.Month + "-" + booking.StartTime.Year + " at " + booking.StartTime.TimeOfDay;
             _smtpServer.Send(mail);
         }
 
         public void SendActivationEmail(User chosenUser, string token)
         {
             SetupMailService();
-            MailMessage mail = new MailMessage();
+            var mail = new MailMessage();
             mail.From = new MailAddress(_email);
             mail.To.Add(chosenUser.Email);
             mail.Subject = "Activation";
@@ -52,7 +51,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         public void SendPasswordReset(string email, string token)
         {
             SetupMailService();
-            MailMessage mail = new MailMessage();
+            var mail = new MailMessage();
             mail.From = new MailAddress(_email);
             mail.To.Add(email);
             mail.Subject = "Password reset";
@@ -63,10 +62,10 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         public void SendMessageFromVisitor(MessageModel message)
         {
             SetupMailService();
-            MailMessage mail = new MailMessage();
+            var mail = new MailMessage();
             mail.From = new MailAddress(_email);
             mail.To.Add(_email);
-            if (message.Email == null || message.Email == "")
+            if (string.IsNullOrEmpty(message.Email))
             {
                 mail.Subject = "Message from " + message.Name;
             }

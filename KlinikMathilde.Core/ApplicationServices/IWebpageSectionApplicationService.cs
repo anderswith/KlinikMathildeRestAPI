@@ -7,7 +7,7 @@ namespace KlinikMathilde.Core.ApplicationServices
 {
     public interface IWebpageSectionApplicationService
     {
-        WebpageSection UpdateWebsection(WebpageSection toUpdate);
+        WebpageSection UpdateWebSection(WebpageSection toUpdate);
         WebpageSection GetWebpageSection(string section);
     }
 }

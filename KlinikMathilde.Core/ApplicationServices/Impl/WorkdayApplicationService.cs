@@ -11,12 +11,10 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 {
     public class WorkdayApplicationService : IWorkdayApplicationService
     {
-        private IBookingRepository _bookingRep;
-        private IWorkdayRepository _workRep;
+        private readonly IWorkdayRepository _workRep;
 
-        public WorkdayApplicationService(IBookingRepository bookRep, IWorkdayRepository workRep)
+        public WorkdayApplicationService(IWorkdayRepository workRep)
         {
-            _bookingRep = bookRep;
             _workRep = workRep;
         }
         public Workday AddWorkday(Workday toAdd)
@@ -28,7 +26,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             toAdd.StartingHours = danishTimeStarting;
             toAdd.EndingHours = danishTimeEnding;
             // Set the break dates to danish time
-            if(toAdd.Breaks != null)
+            if (toAdd.Breaks != null)
             {
                 foreach (var workBreak in toAdd.Breaks)
                 {
@@ -37,7 +35,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                     workBreak.BreakStart = breakStart;
                     workBreak.BreakEnd = breakEnd;
                 }
-
             }
 
             if (toAdd.Breaks != null && toAdd.Breaks.Count > 2)
@@ -45,8 +42,8 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 throw new InvalidDataException("Only 2 breaks allowed");
             }
 
-            var dayFromRep = _workRep.GetWorkdays().Where
-                (x => x.StartingHours.Date == toAdd.StartingHours.Date).FirstOrDefault();
+            var dayFromRep = _workRep.GetWorkdays()
+                .FirstOrDefault(x => x.StartingHours.Date == toAdd.StartingHours.Date);
             if (dayFromRep != null)
             {
                 throw new WorkdayAlreadyMadeException("A workday already exists with the given date");
@@ -62,11 +59,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new InvalidDateException("The starting hours has to be before the ending hours");
             }
-            if(toAdd.Breaks != null) {
+            if (toAdd.Breaks != null)
+            {
                 foreach (var workBreak in toAdd.Breaks)
                 {
                     // Check that the start break and end break times are correct
-
                     if (workBreak.BreakStart >= workBreak.BreakEnd)
                     {
                         throw new InvalidBreakException("The starting hours has to be before the ending hours in a break");
@@ -90,24 +87,22 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                     {
                         throw new InvalidBreakException("The breaks must be within start and end time");
                     }
-                    
                 }
                 // Check if the breaks overlap
                 if (toAdd.Breaks.Count == 2)
                 {
                     var break1 = toAdd.Breaks[0];
                     var break2 = toAdd.Breaks[1];
-                    if(break1.BreakStart >= break2.BreakStart && break1.BreakStart<=break2.BreakEnd)
+                    if (break1.BreakStart >= break2.BreakStart && break1.BreakStart <= break2.BreakEnd)
                     {
                         throw new BreaksOverlapException("The breaks overlap");
                     }
-                    if(break1.BreakEnd >= break2.BreakStart && break1.BreakEnd <= break2.BreakEnd)
+                    if (break1.BreakEnd >= break2.BreakStart && break1.BreakEnd <= break2.BreakEnd)
                     {
                         throw new BreaksOverlapException("The breaks overlap");
                     }
                 }
             }
-
             return _workRep.AddWorkday(toAdd);
         }
 
@@ -118,16 +113,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 AddWorkday(workday);
             }
             return toAdd;
-        }
-
-        public Workday DeleteWorkday(int id)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Workday UpdateWorkday(Workday toUpdate)
-        {
-            throw new NotImplementedException();
         }
     }
 }

@@ -12,10 +12,10 @@ namespace KlinikMathilde.Core.Helpers
 {
     public class AuthenticationHelper : IAuthenticationHelper
     {
-        private byte[] secretBytes;
-        private byte[] secretBytesForActivation;
-        private byte[] secretBytesForReset;
-        public AuthenticationHelper(Byte[] secret, Byte[] secretForActivation, Byte[] secretForReset)
+        private readonly byte[] secretBytes;
+        private readonly byte[] secretBytesForActivation;
+        private readonly byte[] secretBytesForReset;
+        public AuthenticationHelper(byte[] secret, byte[] secretForActivation, byte[] secretForReset)
         {
             secretBytes = secret;
             secretBytesForActivation = secretForActivation;
@@ -44,7 +44,6 @@ namespace KlinikMathilde.Core.Helpers
             }
         }
 
-
         // This method verifies that the password entered by a user corresponds to the stored
         // password hash for this user. The method computes a Hash-based Message Authentication
         // Code (HMAC) using the SHA512 hash function. The inputs to the computation is the
@@ -64,12 +63,11 @@ namespace KlinikMathilde.Core.Helpers
             return true;
         }
 
-
         // This method generates and returns a JWT token for a user.
         public string GenerateToken(TokenOption option, User user)
         {
             SymmetricSecurityKey chosenKey = null;
-            DateTime expireTime = DateTime.Now;
+            var expireTime = DateTime.Now;
             switch (option)
             {
                 case TokenOption.Activation:
@@ -113,7 +111,6 @@ namespace KlinikMathilde.Core.Helpers
         }
 
 
-
         public bool ValidateToken(TokenOption option, string token, out ValidateTokenResult result)
         {
             SymmetricSecurityKey key = null;
@@ -154,8 +151,8 @@ namespace KlinikMathilde.Core.Helpers
                 var email = allClaims[1].Value;
                 var id = allClaims[2].Value;
                 var role = allClaims[3].Value;
-                result = new ValidateTokenResult { Role= role, Email = email, Id = System.Convert.ToInt32(id) };
-               return true; 
+                result = new ValidateTokenResult { Role = role, Email = email, Id = System.Convert.ToInt32(id) };
+                return true;
             }
             catch
             {

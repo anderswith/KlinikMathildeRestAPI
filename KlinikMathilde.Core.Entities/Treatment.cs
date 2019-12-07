@@ -7,8 +7,8 @@ namespace KlinikMathilde.Core.Entities
     public class Treatment
     {
         public int Id { get; set; }
-        public String Name { get; set; }
-        public String Description { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
         public int Duration { get; set; }
         public double Price { get; set; }
         public List<BookingLine> BookingLines { get; set; }

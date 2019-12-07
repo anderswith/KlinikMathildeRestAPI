@@ -13,7 +13,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     [ApiController]
     public class ResetPasswordController : ControllerBase
     {
-        private IUserApplicationService _service;
+        private readonly IUserApplicationService _service;
 
         public ResetPasswordController(IUserApplicationService service)
         {

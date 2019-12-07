@@ -40,7 +40,7 @@ namespace UserIntegrationTest
                 {
                     context.Database.EnsureCreated();
                     IUserRepository rep = new UserRepository(context);
-                    var email = new Mock<IEmailApplicationService>();
+                    var email = new Mock<IEmailService>();
                     IPasswordValidator validator = new PasswordValidator();
                     IAuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin, secretBytesForConfirmation, secretBytesForReset);
                     IUserApplicationService service = new UserApplicationService(helper, rep, validator, email.Object);
@@ -87,7 +87,7 @@ namespace UserIntegrationTest
                     IUserRepository rep = new UserRepository(context);
                     IPasswordValidator validator = new PasswordValidator();
 
-                    var email = new Mock<IEmailApplicationService>();
+                    var email = new Mock<IEmailService>();
                     email.Setup(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<string>()))
                         .Callback((User user, string token) => generatedToken = token);
                     IAuthenticationHelper helper = new AuthenticationHelper
@@ -140,7 +140,7 @@ namespace UserIntegrationTest
                     context.Database.EnsureCreated();
                     IPasswordValidator validator = new PasswordValidator();
                     UserRepository rep = new UserRepository(context);
-                    var email = new Mock<IEmailApplicationService>();
+                    var email = new Mock<IEmailService>();
                     email.Setup(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<string>()))
                    .Callback((User user, string token) => activationToken = token);
                     email.Setup(x => x.SendPasswordReset(It.IsAny<string>(), It.IsAny<string>()))

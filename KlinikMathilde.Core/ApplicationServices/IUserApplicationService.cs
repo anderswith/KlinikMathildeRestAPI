@@ -18,10 +18,8 @@ namespace KlinikMathilde.Core.ApplicationServices
         User UpdateUser(User entity, String token);
         User DeleteUser(int id);
         void ActivateUser(string token);
-
         User ResetPassword(ResetPasswordModel input);
         void RequestPasswordReset(string email);
-
         User Login(LoginInputModel login, out string token);
         User UpdateUserAdmin(User toUpdate);
     }

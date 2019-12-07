@@ -9,7 +9,5 @@ namespace KlinikMathilde.Core.ApplicationServices
     {
         Workday AddWorkday(Workday toAdd);
         List<Workday> AddWorkdayRange(List<Workday> toAdd);
-        Workday UpdateWorkday(Workday toUpdate);
-        Workday DeleteWorkday(int id);
     }
 }

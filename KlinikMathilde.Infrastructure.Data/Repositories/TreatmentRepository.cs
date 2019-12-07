@@ -11,7 +11,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
     public class TreatmentRepository : ITreatmentRepository
     {
-        private ClinicContext _dbContext;
+        private readonly ClinicContext _dbContext;
 
         public TreatmentRepository(ClinicContext con)
         {
@@ -25,7 +25,6 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
             _dbContext.SaveChanges();
             return toAdd;
         }
-
 
 
         public Treatment GetTreatmentById(int id)

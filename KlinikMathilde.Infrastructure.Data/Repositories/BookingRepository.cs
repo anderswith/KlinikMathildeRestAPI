@@ -8,9 +8,9 @@ using System.Text;
 
 namespace KlinikMathilde.Infrastructure.Data.Repositories
 {
-    public class BookingRepository: IBookingRepository
+    public class BookingRepository : IBookingRepository
     {
-        private ClinicContext _context;
+        private readonly ClinicContext _context;
 
         public BookingRepository(ClinicContext con)
         {
@@ -40,7 +40,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public IEnumerable<Workday> GetWorkDays()
         {
-            return _context.Workdays.Include(x=>x.Breaks).ToList();
+            return _context.Workdays.Include(x => x.Breaks).ToList();
         }
 
         public Booking GetBookingById(int id)
@@ -50,7 +50,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public IEnumerable<Booking> GetBookings()
         {
-            return _context.Bookings.Include(u=>u.User).Include(p => p.BookingLines).ThenInclude(t => t.Treatment);
+            return _context.Bookings.Include(u => u.User).Include(p => p.BookingLines).ThenInclude(t => t.Treatment);
         }
     }
 }

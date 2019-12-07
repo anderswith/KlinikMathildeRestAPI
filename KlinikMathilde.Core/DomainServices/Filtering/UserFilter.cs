@@ -9,6 +9,5 @@ namespace KlinikMathilde.Core.DomainServices.Filtering
         public int CurrentPage { get; set; }
         public int ItemsPrPage { get; set; }
         public string SearchWord { get; set; }
-
     }
 }

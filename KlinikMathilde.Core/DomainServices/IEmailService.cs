@@ -4,14 +4,13 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace KlinikMathilde.Core.ApplicationServices.Impl
+namespace KlinikMathilde.Core.DomainServices
 {
-    public interface IEmailApplicationService
+    public interface IEmailService
     {
         void SendActivationEmail(User chosenUser, string token);
         void SendBookingConfirmation(User chosenUser, Booking booking);
         void SendPasswordReset(string email, string token);
-
         void SendMessageFromVisitor(MessageModel message);
     }
 }

@@ -22,7 +22,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "email@email.com", Name = "", Phonenumber = 54545656, Password = "password" };
@@ -34,7 +34,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "email@email.com", Name = "Kaj Kajsen", Password = "password" };
@@ -46,7 +46,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "email@email.com", Name = "Kaj Kajsen", Password = "password", Phonenumber = 433 };
@@ -58,7 +58,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "email", Name = "Kaj Kajsen", Password = "password", Phonenumber = 43423233 };
@@ -70,7 +70,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
             userRepo.Setup(x => x.GetUserByEmail(It.IsAny<string>()))
                .Returns(new User { Email = "mail@mail.com" });
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
@@ -84,7 +84,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "", Name = "Kaj Kajsen", Password = "password", Phonenumber = 43423233 };
@@ -96,7 +96,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "mail@mail.com", Name = "Kaj Kajsen", Password = "password", Phonenumber = 43423233 };
@@ -109,7 +109,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "mail@mail.com", Name = "Kaj Kajsen", Password = "secret132A", Phonenumber = 43423233 };
@@ -123,7 +123,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
             ValidateTokenResult tokenResult;
             authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out tokenResult))
     .Returns(true);
@@ -138,7 +138,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             User user = new User { Id = 1, Name = "Hans" };
@@ -150,7 +150,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             User user = new User { Id = 1, Name = "Hans", Phonenumber = 121212 };
@@ -163,7 +163,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             ResetPasswordModel reset = new ResetPasswordModel { Email = "testc@test.com", Password = "Hanshans90", Token = "randomToken" };
@@ -183,7 +183,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             ResetPasswordModel reset = new ResetPasswordModel { Email = "testc@test.com", Password = "Hanshans90", Token = "randomToken" };
@@ -205,7 +205,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
 
@@ -221,7 +221,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
 
@@ -237,7 +237,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             User toUpdate = new User { Id = 1};
             userRepo.Setup(x => x.GetUserById(It.IsAny<int>()))
@@ -252,7 +252,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             User user = new User { Id = 1, Name = "Hans" };
@@ -264,7 +264,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             User user = new User { Id = 1, Name = "Hans", Phonenumber = 12345};
@@ -276,7 +276,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             User user = new User { Id = 1, Name = "", Phonenumber = 12345678 };
@@ -288,7 +288,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
 
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             User user = new User { Id = 1, Name = null, Phonenumber = 12345678 };
@@ -301,7 +301,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var userRepo = new Mock<IUserRepository>();
             var validator = new Mock<IPasswordValidator>();
             var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailApplicationService>();
+            var mailService = new Mock<IEmailService>();
             IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
             User toDelete = new User { Id = 1 };
             userRepo.Setup(x => x.GetUserById(It.IsAny<int>()))

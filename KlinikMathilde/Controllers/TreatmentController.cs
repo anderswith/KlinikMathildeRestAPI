@@ -14,10 +14,10 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     [ApiController]
     public class TreatmentController: ControllerBase
     {
-        private ITreatmentApplicationService _serv;
-        public TreatmentController(ITreatmentApplicationService serv)
+        private readonly ITreatmentApplicationService _treatmentService;
+        public TreatmentController(ITreatmentApplicationService treatmentService)
         {
-            this._serv = serv;
+            _treatmentService = treatmentService;
         }
         [Authorize(Roles = "Administrator")]
         [HttpGet]
@@ -25,7 +25,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                return Ok(_serv.GetTreatmentsAsAdmin(filter));
+                return Ok(_treatmentService.GetTreatmentsAsAdmin(filter));
             }
             catch (Exception ex)
             {
@@ -42,7 +42,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             }
             try
             {
-                return Ok(_serv.UpdateTreatment(treatment));
+                return Ok(_treatmentService.UpdateTreatment(treatment));
             }
             catch (Exception ex)
             {
@@ -56,7 +56,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                return Ok(_serv.CreateTreatment(addedTreatment));
+                return Ok(_treatmentService.CreateTreatment(addedTreatment));
             }
             catch (Exception ex)
             {

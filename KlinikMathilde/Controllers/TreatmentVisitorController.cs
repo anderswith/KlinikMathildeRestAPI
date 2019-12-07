@@ -13,10 +13,10 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     [ApiController]
     public class TreatmentVisitorController : ControllerBase
     {
-        private ITreatmentApplicationService _serv;
-        public TreatmentVisitorController(ITreatmentApplicationService serv)
+        private readonly ITreatmentApplicationService _treatmentService;
+        public TreatmentVisitorController(ITreatmentApplicationService treatmentService)
         {
-            this._serv = serv;
+            _treatmentService = treatmentService;
         }
 
         [HttpGet]
@@ -24,7 +24,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                return Ok(_serv.GetTreatments(categoryName));
+                return Ok(_treatmentService.GetTreatments(categoryName));
             }
             catch (Exception ex)
             {

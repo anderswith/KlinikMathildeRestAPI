@@ -16,7 +16,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        private IUserApplicationService _service;
+        private readonly IUserApplicationService _service;
 
         public UsersController(IUserApplicationService service)
         {
@@ -30,7 +30,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                if(filter.SearchWord == "undefined")
+                if (filter.SearchWord == "undefined")
                 {
                     filter.SearchWord = null;
                 }
@@ -91,14 +91,15 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 string token = accessToken[0].Substring(7);
                 var user = _service.UpdateUser(updatedUser, token);
 
-                 return Ok(new
-                 {
-                     id = user.Id,
-                     email = user.Email,
-                     bookings = user.Bookings,
-                     phonenumber = user.Phonenumber,
-                     name = user.Name
-                 }); }
+                return Ok(new
+                {
+                    id = user.Id,
+                    email = user.Email,
+                    bookings = user.Bookings,
+                    phonenumber = user.Phonenumber,
+                    name = user.Name
+                });
+            }
             catch (Exception ex)
             {
                 return BadRequest(ex.Message);

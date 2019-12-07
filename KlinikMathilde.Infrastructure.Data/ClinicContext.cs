@@ -28,10 +28,9 @@ namespace KlinikMathilde.Infrastructure.Data
             modelBuilder.Entity<Treatment>().HasOne(o => o.Category)
             .WithMany(c => c.Treatments).OnDelete(DeleteBehavior.SetNull);
 
-
-            // Setting up many-to-many
-            modelBuilder.Entity<BookingLine>().HasKey(fp => new { fp.TreatmentId, fp.BookingId });
             modelBuilder.Entity<WebpageSection>().HasKey(k => new { k.Section });
+            // Setting up many-to-many 
+            modelBuilder.Entity<BookingLine>().HasKey(fp => new { fp.TreatmentId, fp.BookingId });
         }
     }
 }

@@ -18,9 +18,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         private readonly IAuthenticationHelper _authHelper;
         private readonly IUserRepository _rep;
         private readonly IPasswordValidator _validator;
-        private readonly IEmailApplicationService _emailService;
+        private readonly IEmailService _emailService;
 
-        public UserApplicationService(IAuthenticationHelper authHelper, IUserRepository rep, IPasswordValidator validator, IEmailApplicationService emailService)
+        public UserApplicationService(IAuthenticationHelper authHelper, IUserRepository rep, IPasswordValidator validator, IEmailService emailService)
         {
             _authHelper = authHelper;
             _rep = rep;
@@ -33,7 +33,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new InvalidTokenException("Token could not be validated");
             }
-            User toBeActivated = _rep.GetUserByEmail(result.Email);
+            var toBeActivated = _rep.GetUserByEmail(result.Email);
             if (toBeActivated == null)
             {
                 throw new NoUserException("No user with given email");
@@ -44,11 +44,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public User AddUser(UserCreationModel entity)
         {
-            if (entity.Name == null || entity.Name == "")
+            if (string.IsNullOrEmpty(entity.Name))
             {
                 throw new NoNameException("A user needs a name");
             }
-            if (entity.Email == null || entity.Email == "")
+            if (string.IsNullOrEmpty(entity.Email))
             {
                 throw new InvalidEmailException("A user needs an e-mail");
             }
@@ -104,15 +104,12 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 RemoveSensitiveData(user);
             }
-
             return list;
-
-
         }
 
         public User GetUserByEmail(string email, string token)
         {
-            if (!_authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result))
+            if (!_authHelper.ValidateToken(TokenOption.Login, token, out var result))
             {
                 throw new InvalidTokenException("Could not validate token");
             }
@@ -131,12 +128,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         public User GetUserById(int id, string token)
         {
             // Uses the validateToken method to get the ID 
-            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
+            _authHelper.ValidateToken(TokenOption.Login, token, out var result);
             if (result.Id != id)
             {
                 throw new InvalidIdException("Mismatch between ID's");
             }
-
             var foundUser = _rep.GetUserById(id);
             if (foundUser != null)
             {
@@ -181,7 +177,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             {
                 throw new InvalidOperationException("The user has not been activated yet");
             }
-            string token = _authHelper.GenerateToken(TokenOption.Reset, user);
+            var token = _authHelper.GenerateToken(TokenOption.Reset, user);
             _emailService.SendPasswordReset(user.Email, token);
         }
 
@@ -203,9 +199,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             return _rep.ResetPassword(result.Email, hash, salt);
         }
 
-        public User UpdateUser(User entity, String token)
+        public User UpdateUser(User entity, string token)
         {
-            if (entity.Name == null || entity.Name == "")
+            if (string.IsNullOrEmpty(entity.Name))
             {
                 throw new NoNameException("A user needs a name");
             }
@@ -215,7 +211,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 throw new InvalidPhoneNumberException("Invalid phonenumber");
             }
             // Gets the token claims - used for later check
-            _authHelper.ValidateToken(TokenOption.Login, token, out ValidateTokenResult result);
+            _authHelper.ValidateToken(TokenOption.Login, token, out var result);
             if (result.Email != entity.Email)
             {
                 throw new InvalidEmailException("The token and user doesn't share the same e-mail address");
@@ -237,10 +233,10 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 var denmarkTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
                 var danishTimeNow = TimeZoneInfo.ConvertTimeFromUtc(now, denmarkTimeZone);
 
-                List<Booking> bookingsToDelete = new List<Booking>();
+                var bookingsToDelete = new List<Booking>();
                 foreach (var booking in user.Bookings)
                 {
-                    if(booking.StartTime <= danishTimeNow)
+                    if (booking.StartTime <= danishTimeNow)
                     {
                         bookingsToDelete.Add(booking);
                         continue;
@@ -253,7 +249,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                         bookingLine.Treatment.Price = 0;
                     }
                 }
-                if(bookingsToDelete.Count > 0)
+                if (bookingsToDelete.Count > 0)
                 {
                     foreach (var booking in bookingsToDelete)
                     {
@@ -273,13 +269,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 throw new InvalidPhoneNumberException("Invalid phonenumber");
             }
 
-            if (String.IsNullOrEmpty(toUpdate.Name))
+            if (string.IsNullOrEmpty(toUpdate.Name))
             {
                 throw new NoNameException("A user needs a name");
             }
-
             return _rep.UpdateUser(toUpdate);
         }
-
     }
 }

@@ -10,7 +10,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 {
     public class WebpageSectionRepository : IWebpageSectionRepository
     {
-        private ClinicContext _dbContext;
+        private readonly ClinicContext _dbContext;
 
         public WebpageSectionRepository(ClinicContext con)
         {

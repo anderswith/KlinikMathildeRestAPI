@@ -40,12 +40,13 @@ namespace KlinikMathilde
             // Create 3 byte arrays with random different values. The byte arrays are used
             // to generate keys for signing JWT tokens.
 
-            Byte[] secretBytesForLogin = new byte[40];
-            Byte[] secretBytesForActivation = new byte[40];
-            Byte[] secretBytesForReset = new byte[40];
-            Random rand = new Random();
+            var secretBytesForLogin = new byte[40];
+            var secretBytesForActivation = new byte[40];
+            var secretBytesForReset = new byte[40];
+            var rand = new Random();
             rand.NextBytes(secretBytesForLogin);
-            bool createdUniqueRandomByte = false;
+            // Make sure that all bytes are different
+            var createdUniqueRandomByte = false;
             while (!createdUniqueRandomByte)
             {
                 rand.NextBytes(secretBytesForActivation);
@@ -91,11 +92,11 @@ namespace KlinikMathilde
 
             if (Environment.IsDevelopment())
             {
-                services.AddDbContext<Infrastructure.Data.ClinicContext>(opt => opt.UseSqlite("Data Source=klinik.db"));
+                services.AddDbContext<ClinicContext>(opt => opt.UseSqlite("Data Source=klinik.db"));
             }
             else
             {
-                services.AddDbContext<Infrastructure.Data.ClinicContext>(opt => opt.UseSqlServer(Configuration.GetConnectionString("defaultConnection")));
+                services.AddDbContext<ClinicContext>(opt => opt.UseSqlServer(Configuration.GetConnectionString("defaultConnection")));
             }
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
             services.AddScoped<ITreatmentApplicationService, TreatmentApplicationService>();
@@ -107,7 +108,7 @@ namespace KlinikMathilde
 
             services.AddScoped<IUserApplicationService, UserApplicationService>();
             services.AddScoped<IUserRepository, UserRepository>();
-            services.AddScoped<IEmailApplicationService, EmailApplicationService>();
+            services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IPasswordValidator, PasswordValidator>();
 
             services.AddScoped<IBookingApplicationService, BookingApplicationService>();
@@ -117,6 +118,8 @@ namespace KlinikMathilde
 
             services.AddScoped<IWorkdayRepository, WorkdayRepository>();
             services.AddScoped<IWorkdayApplicationService, WorkdayApplicationService>();
+
+            services.AddScoped<ITimeHelper, TimeHelper>();
 
             services.AddSingleton<IAuthenticationHelper>(
                 new AuthenticationHelper(secretBytesForLogin, secretBytesForActivation, secretBytesForReset));
@@ -129,7 +132,7 @@ namespace KlinikMathilde
         {
             using (var scope = app.ApplicationServices.CreateScope())
             {
-                var context = scope.ServiceProvider.GetService<Infrastructure.Data.ClinicContext>();
+                var context = scope.ServiceProvider.GetService<ClinicContext>();
                 var dbInitializer = scope.ServiceProvider.GetService<IDbInitializer>();
                 if (env.IsDevelopment())
                 {

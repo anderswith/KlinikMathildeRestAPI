@@ -14,7 +14,7 @@ namespace KlinikMathilde.UI_RestAPI.Controllers
     [ApiController]
     public class WebpageController : ControllerBase
     {
-        private IWebpageSectionApplicationService _service;
+        private readonly IWebpageSectionApplicationService _service;
 
         public WebpageController(IWebpageSectionApplicationService service)
         {
@@ -44,7 +44,7 @@ namespace KlinikMathilde.UI_RestAPI.Controllers
             }
             try
             {
-                return Ok(_service.UpdateWebsection(updatedSection));
+                return Ok(_service.UpdateWebSection(updatedSection));
             }
             catch (Exception ex)
             {

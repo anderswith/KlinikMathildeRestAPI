@@ -11,19 +11,19 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CategoryController: ControllerBase
+    public class CategoryController : ControllerBase
     {
-        private ICategoryApplicationService _serv;
-        public CategoryController(ICategoryApplicationService serv)
+        private readonly ICategoryApplicationService _categoryService;
+        public CategoryController(ICategoryApplicationService categoryService)
         {
-            this._serv = serv;
+            _categoryService = categoryService;
         }
         [HttpGet]
         public ActionResult<List<Category>> GetAllCategories()
         {
             try
             {
-                return Ok(_serv.GetCategories());
+                return Ok(_categoryService.GetCategories());
             }
             catch (Exception ex)
             {
@@ -36,7 +36,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                return Ok(_serv.CreateCategory(addedCategory));
+                return Ok(_categoryService.CreateCategory(addedCategory));
             }
             catch (Exception ex)
             {
@@ -53,7 +53,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             }
             try
             {
-                return Ok(_serv.UpdateCategory(category));
+                return Ok(_categoryService.UpdateCategory(category));
             }
             catch (Exception ex)
             {
@@ -66,7 +66,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                return Ok(_serv.DeleteCategory(id));
+                return Ok(_categoryService.DeleteCategory(id));
             }
             catch (Exception ex)
             {

@@ -29,7 +29,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
         public User AddUser(UserCreationModel entity, byte[] hash, byte[] salt)
         {
 
-            User addedUser = new User
+            var addedUser = new User
             {
                 Phonenumber = entity.Phonenumber,
                 Email = entity.Email,
@@ -55,12 +55,11 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
             _dbContext.Entry(toUpdate).Property(u => u.Email).IsModified = false;
             _dbContext.SaveChanges();
             return GetUserById(toUpdate.Id);
-
         }
 
         public FilteredList<User> GetAllUsers(UserFilter filter)
         {
-            FilteredList<User> list = new FilteredList<User>();
+            var list = new FilteredList<User>();
             if (filter == null)
             {
                 list.List = _dbContext.Users.ToList();

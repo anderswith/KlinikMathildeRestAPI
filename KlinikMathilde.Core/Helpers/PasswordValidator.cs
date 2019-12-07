@@ -8,7 +8,7 @@ namespace KlinikMathilde.Core.Helpers
 {
     public class PasswordValidator : IPasswordValidator
     {
-        public void ValidatePassword(String pass)
+        public void ValidatePassword(string pass)
         {
             if (pass.Length < 8)
             {

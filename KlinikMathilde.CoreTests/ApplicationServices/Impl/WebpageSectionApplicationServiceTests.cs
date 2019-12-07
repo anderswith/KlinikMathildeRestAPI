@@ -20,7 +20,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var webSectionRepo = new Mock<IWebpageSectionRepository>();
             IWebpageSectionApplicationService service = new WebpageSectionApplicationService(webSectionRepo.Object);
             WebpageSection test = new WebpageSection { Section = "", Content = "Content here" };
-            Assert.ThrowsException<InvalidSectionException>(() => service.UpdateWebsection(test));
+            Assert.ThrowsException<InvalidSectionException>(() => service.UpdateWebSection(test));
         }
         [TestMethod()]
         public void MustCallRepositoryOnceTestDuringUpdate()
@@ -31,7 +31,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             
             webSectionRepo.Setup(x => x.GetSectionById(It.IsAny<string>()))
                 .Returns(new WebpageSection{Section="section",Content="content"});
-            service.UpdateWebsection(test);
+            service.UpdateWebSection(test);
             webSectionRepo.Verify(x => x.GetSectionById(It.IsAny<string>()), Times.Once);
         }
         [TestMethod()]
@@ -44,7 +44,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             WebpageSection test = new WebpageSection { Section = "section", Content = "Content here" };
             webSectionRepo.Setup(x => x.GetSectionById(It.IsAny<string>()))
                 .Returns(testObject);
-            Assert.ThrowsException<InvalidSectionException>(() => service.UpdateWebsection(test));
+            Assert.ThrowsException<InvalidSectionException>(() => service.UpdateWebSection(test));
         }
         [TestMethod()]
         public void NoSectionFoundException()

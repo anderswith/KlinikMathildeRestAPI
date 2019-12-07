@@ -1,12 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using KlinikMathilde.Core.Entities;
-using KlinikMathilde.Core.Helpers;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KlinikMathilde.UI.RestAPI.Controllers
@@ -15,7 +11,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     [ApiController]
     public class BookingController : ControllerBase
     {
-        private IBookingApplicationService _service;
+        private readonly IBookingApplicationService _service;
 
         public BookingController(IBookingApplicationService service)
         {
@@ -27,7 +23,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                if (String.IsNullOrEmpty(type))
+                if (string.IsNullOrEmpty(type))
                 {
                     return BadRequest("You must type in a GET type");
                 }
@@ -57,7 +53,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             try
             {
                 var accessToken = Request.Headers["Authorization"];
-                string token = accessToken[0].Substring(7);                   
+                var token = accessToken[0].Substring(7);
                 return Ok(_service.AddBooking(booking, token));
             }
             catch (Exception ex)
@@ -73,7 +69,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             try
             {
                 var accessToken = Request.Headers["Authorization"];
-                string token = accessToken[0].Substring(7);    
+                var token = accessToken[0].Substring(7);
                 return Ok(_service.DeleteBooking(id, token));
             }
             catch (Exception ex)

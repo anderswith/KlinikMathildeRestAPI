@@ -13,7 +13,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     [ApiController]
     public class VisitorController : ControllerBase
     {
-        private IVisitorApplicationService _service;
+        private readonly IVisitorApplicationService _service;
 
         public VisitorController(IVisitorApplicationService service)
         {

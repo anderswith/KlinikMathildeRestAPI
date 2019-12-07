@@ -8,25 +8,25 @@ using KlinikMathilde.Core.Entities;
 
 namespace KlinikMathilde.Core.ApplicationServices.Impl
 {
-    public class CategoryApplicationService: ICategoryApplicationService
+    public class CategoryApplicationService : ICategoryApplicationService
     {
-        private ICategoryRepository _categoryRepo;
+        private readonly ICategoryRepository _categoryRepo;
         public CategoryApplicationService(ICategoryRepository categoryRepo)
         {
             _categoryRepo = categoryRepo;
         }
         public Category CreateCategory(Category toAdd)
         {
-            if (String.IsNullOrEmpty(toAdd.Name))
+            if (string.IsNullOrEmpty(toAdd.Name))
             {
                 throw new InvalidContentException("A category must have a name");
             }
 
-            if (String.IsNullOrEmpty(toAdd.Description))
+            if (string.IsNullOrEmpty(toAdd.Description))
             {
                 throw new InvalidContentException("A category must have a description");
             }
-            if (String.IsNullOrEmpty(toAdd.ImageUrl))
+            if (string.IsNullOrEmpty(toAdd.ImageUrl))
             {
                 throw new InvalidContentException("A category must have a ImageUrl");
             }
@@ -35,7 +35,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public Category DeleteCategory(int id)
         {
-           if(_categoryRepo.GetCategoryById(id) == null)
+            if (_categoryRepo.GetCategoryById(id) == null)
             {
                 throw new NoCategoryException("No category with given ID");
             }
@@ -49,15 +49,15 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public Category UpdateCategory(Category toUpdate)
         {
-            if (String.IsNullOrEmpty(toUpdate.Name))
+            if (string.IsNullOrEmpty(toUpdate.Name))
             {
                 throw new InvalidContentException("A category must have a name");
             }
-            if (String.IsNullOrEmpty(toUpdate.Description))
+            if (string.IsNullOrEmpty(toUpdate.Description))
             {
                 throw new InvalidContentException("A category must have a description");
             }
-            if (String.IsNullOrEmpty(toUpdate.ImageUrl))
+            if (string.IsNullOrEmpty(toUpdate.ImageUrl))
             {
                 throw new InvalidContentException("A category must have a imageUrl");
             }

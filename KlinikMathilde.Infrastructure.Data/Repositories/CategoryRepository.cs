@@ -8,9 +8,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KlinikMathilde.Infrastructure.Data.Repositories
 {
-    public class CategoryRepository: ICategoryRepository
+    public class CategoryRepository : ICategoryRepository
     {
-        private ClinicContext _dbContext;
+        private readonly ClinicContext _dbContext;
 
         public CategoryRepository(ClinicContext con)
         {

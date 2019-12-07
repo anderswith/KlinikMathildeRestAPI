@@ -5,23 +5,24 @@ using KlinikMathilde.Core.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 namespace KlinikMathilde.Core.ApplicationServices.Impl
 {
-    public class BookingApplicationService: IBookingApplicationService
+    public class BookingApplicationService : IBookingApplicationService
     {
-        private IBookingRepository _rep;
-        private ITreatmentRepository _treatmentRep;
-        private IAuthenticationHelper _authHelper;
-        private ITimeHelper _timeHelper;
+        private readonly IBookingRepository _rep;
+        private readonly ITreatmentRepository _treatmentRep;
+        private readonly IAuthenticationHelper _authHelper;
+        private readonly ITimeHelper _timeHelper;
+        private readonly IEmailService _emailService;
 
-        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep, IAuthenticationHelper auth, ITimeHelper timeHelper)
+        public BookingApplicationService(IBookingRepository rep, ITreatmentRepository treatmentRep, IAuthenticationHelper auth, ITimeHelper timeHelper, IEmailService emailService)
         {
             _rep = rep;
             _treatmentRep = treatmentRep;
             _authHelper = auth;
             _timeHelper = timeHelper;
+            _emailService = emailService;
         }
 
         public Booking AddBooking(Booking booking, string token)
@@ -53,7 +54,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 var treatment = _treatmentRep.GetTreatmentById(bookLine.TreatmentId);
                 bookLine.Treatment = treatment;
                 bookLine.Price = treatment.Price;
-                
+
             }
             // Set total duration
             booking.Duration = CalculateTotalDuration(booking.BookingLines);
@@ -116,12 +117,13 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                     throw new InvalidDateException("The requested booking is overlapping with another");
                 }
             }
+            _emailService.SendBookingConfirmation(booking.User, booking);
             return _rep.AddBooking(booking);
         }
 
         private int CalculateTotalDuration(List<BookingLine> allBookingLines)
         {
-            int total = 0;
+            var total = 0;
             foreach (var booking in allBookingLines)
             {
                 total += booking.Treatment.Duration;
@@ -143,8 +145,8 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         public Booking DeleteBooking(int bookingId, string token)
         {
 
-            var booking =_rep.GetBookingById(bookingId);
-            if(booking == null)
+            var booking = _rep.GetBookingById(bookingId);
+            if (booking == null)
             {
                 throw new InvalidIdException("No booking with given id");
             }
@@ -165,17 +167,12 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             return _rep.DeleteBooking(booking);
         }
 
-        public Booking GetBookingById(int id)
-        {
-            throw new NotImplementedException();
-        }
-
         public List<Booking> GetBookings()
         {
             var list = _rep.GetBookings().ToList();
             RemoveSensitiveData(list);
             return list;
-            
+
         }
 
         public void RemoveSensitiveData(List<Booking> bookings)
@@ -195,14 +192,13 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                     bookingLine.Treatment.BookingLines = null;
                 }
             }
-           
         }
         /**
          * Gets all available booking times with a spacing of 15 minutes
          */
         public List<DateTime> GetAvailableBookingTimes(int duration, DateTime chosenDate)
         {
-            List<DateTime> availableBookingTimes = new List<DateTime>();
+            var availableBookingTimes = new List<DateTime>();
 
             var workingDay = _rep.GetWorkDays().FirstOrDefault(x => x.StartingHours.Date == chosenDate.Date);
             if (workingDay == null)
@@ -226,11 +222,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 foreach (var preBook in allBookings)
                 {
                     DateTime preBookEndTime = preBook.StartTime.AddMinutes(preBook.Duration);
-                    if (preBook.StartTime <= tempStart && preBookEndTime > tempStart  )
+                    if (preBook.StartTime <= tempStart && preBookEndTime > tempStart)
                     {
                         validBookingTime = false; ;
                     }
-                    if (preBookEndTime >=tempEnd && preBook.StartTime < tempEnd)
+                    if (preBookEndTime >= tempEnd && preBook.StartTime < tempEnd)
                     {
                         validBookingTime = false; ;
                     }
@@ -254,7 +250,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                             validBookingTime = false; ;
                         }
 
-                        if(tempStart<currentBreak.BreakStart && tempEnd > currentBreak.BreakEnd)
+                        if (tempStart < currentBreak.BreakStart && tempEnd > currentBreak.BreakEnd)
                         {
                             validBookingTime = false;
                         }
@@ -273,10 +269,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 }
                 tempStart = tempStart.AddMinutes(15);
                 tempEnd = tempEnd.AddMinutes(15);
-            }
-            foreach (var item in availableBookingTimes)
-            {
-                System.Diagnostics.Debug.WriteLine(item);
             }
             return availableBookingTimes;
         }

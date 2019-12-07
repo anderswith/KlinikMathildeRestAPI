@@ -6,6 +6,6 @@ namespace KlinikMathilde.Core.Helpers
 {
     public interface IPasswordValidator
     {
-        void ValidatePassword(String pass);
+        void ValidatePassword(string pass);
     }
 }
