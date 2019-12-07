@@ -2,6 +2,7 @@
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using KlinikMathilde.Core.DomainServices;
 using KlinikMathilde.Core.Entities;
@@ -366,5 +367,51 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             bookService.DeleteBooking(2, "token");
             bookingRep.Verify(x => x.DeleteBooking(It.IsAny<Booking>()), Times.Once());
         }
+
+        [DataRow(new string[] { "02-10-2020 08:00:00", "02-10-2020 08:15:00", "02-10-2020 09:00:00",
+            "02-10-2020 09:15:00", "02-10-2020 09:30:00", "02-10-2020 09:45:00" }, 10, "02-10-2020")]
+        [DataRow(new string[] { "02-10-2020 08:00:00", "02-10-2020 08:15:00", "02-10-2020 09:00:00",
+            "02-10-2020 09:15:00", "02-10-2020 09:30:00", "02-10-2020 09:45:00" }, 15, "02-10-2020")]
+        [DataRow(new string[] { "02-10-2020 08:00:00", "02-10-2020 09:00:00",
+            "02-10-2020 09:15:00", "02-10-2020 09:30:00" }, 20, "02-10-2020")]
+        [DataRow(new string[] { "02-10-2020 08:00:00", "02-10-2020 09:00:00",
+            "02-10-2020 09:15:00", "02-10-2020 09:30:00" }, 30, "02-10-2020")]
+        [DataRow(new string[] { "02-10-2020 09:00:00", "02-10-2020 09:15:00"}, 45, "02-10-2020")]
+        [DataRow(new string[] { "02-10-2020 09:00:00"}, 60, "02-10-2020")]
+        [TestMethod]
+        public void BookingTimesTest(string[] inputBooking, int duration, string inputDate)
+        {
+            //parses input string to date
+            List<DateTime> dateList = inputBooking.Select(date => DateTime.Parse(date)).ToList();
+            DateTime chosenDate = DateTime.Parse(inputDate);
+
+            //set work day with break
+            var bookingRep = new Mock<IBookingRepository>();
+            Workday wDay = new Workday
+            {
+                StartingHours = new DateTime(2020, 10, 2, 08, 0, 0, 0),
+                EndingHours = new DateTime(2020, 10, 2, 10, 0, 0, 0),
+                Breaks = new List<WorkBreak>
+                {
+                    new WorkBreak
+                    {
+                        BreakStart = new DateTime(2020, 10, 2, 8, 30, 0,0),
+                        BreakEnd = new DateTime(2020, 10, 2, 9, 0, 0,0)
+                    }
+                }
+            };
+            bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { wDay });
+
+            var treatmentRep = new Mock<ITreatmentRepository>();
+            var authHelper = new Mock<IAuthenticationHelper>();
+            var timeHelper = new Mock<ITimeHelper>();
+            var emailService = new Mock<IEmailService>();
+
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, authHelper.Object,
+                treatmentRep.Object,  timeHelper.Object, emailService.Object);
+
+            CollectionAssert.AreEqual(dateList, bookService.GetAvailableBookingTimes(duration, chosenDate));
+        }
+
     }
 }
