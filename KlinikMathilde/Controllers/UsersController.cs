@@ -23,24 +23,6 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             _service = service;
         }
 
-        // GET api/values
-        [Authorize(Roles = "Administrator")]
-        [HttpGet]
-        public ActionResult<FilteredList<User>> Get([FromQuery] UserFilter filter)
-        {
-            try
-            {
-                if (filter.SearchWord == "undefined")
-                {
-                    filter.SearchWord = null;
-                }
-                return Ok(_service.GetAllUsers(filter));
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-        }
 
         // GET api/values/5
         [Authorize]
@@ -105,21 +87,6 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 return BadRequest(ex.Message);
             }
 
-        }
-
-        // DELETE api/values/5
-        [Authorize(Roles = "Administrator")]
-        [HttpDelete("{id}")]
-        public ActionResult<User> Delete(int id)
-        {
-            try
-            {
-                return Ok(_service.DeleteUser(id));
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
         }
 
     }
