@@ -55,7 +55,8 @@ namespace KlinikMathilde.IntegrationTest
                     // Checks that a new user isn't activated
                     Assert.AreEqual(false, createdUser.IsActivated);
                     // Checks that the new user gets the right password hash 
-                    Assert.AreEqual(true, authHelper.VerifyPasswordHash(password, createdUser.PasswordHash, createdUser.PasswordSalt));
+                    var userObject = service.GetUserWithSaltAndHash(createdUser.Email);
+                    Assert.AreEqual(true, authHelper.VerifyPasswordHash(password, userObject.PasswordHash, userObject.PasswordSalt));
                 }
             }
             finally
@@ -135,7 +136,6 @@ namespace KlinikMathilde.IntegrationTest
                     string generatedToken = null;
                     string activationToken = null;
                     context.Database.EnsureCreated();
-                    IPasswordValidator validator = new PasswordValidator();
                     UserRepository rep = new UserRepository(context);
                     var email = new Mock<IEmailService>();
                     email.Setup(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<string>()))
@@ -151,7 +151,8 @@ namespace KlinikMathilde.IntegrationTest
                     var createdUser = service.AddUser(new UserCreationModel
                     { Email = "test@test.com", Name = "User", Password = password, Phonenumber = 12122121 }, hash, salt);
                     // Makes sure the old password is stored correctly
-                    Assert.AreEqual(true, helper.VerifyPasswordHash(password, createdUser.PasswordHash, createdUser.PasswordSalt));
+                    var userObject = service.GetUserWithSaltAndHash(createdUser.Email);
+                    Assert.AreEqual(true, helper.VerifyPasswordHash(password, userObject.PasswordHash, userObject.PasswordSalt));
                     // Activate user
                     service.ActivateUser(activationToken);
                     //Request a password change

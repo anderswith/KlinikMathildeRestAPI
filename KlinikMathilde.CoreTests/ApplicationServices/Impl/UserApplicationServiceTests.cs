@@ -93,7 +93,8 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
             var userHelper = new Mock<IUserHelper>();
             byte[] randomBytes = new byte[10];
             var mailService = new Mock<IEmailService>();
-
+            userRepo.Setup(x => x.AddUser(It.IsAny<UserCreationModel>(), It.IsAny<byte[]>(), It.IsAny<byte[]>()))
+                .Returns(new User() {Id = 1, IsActivated = false});
             IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object,mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "mail@mail.com", Name = "Kaj Kajsen", Password = "secret132A", Phonenumber = 43423233 };
             service.AddUser(model, randomBytes, randomBytes);

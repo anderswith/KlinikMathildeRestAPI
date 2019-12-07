@@ -301,10 +301,8 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var bookingRep = new Mock<IBookingRepository>();
             var treatmentRep = new Mock<ITreatmentRepository>();
             var timeHelper = new Mock<ITimeHelper>();
-            var authHelper = new Mock<IAuthenticationHelper>();
             var emailService = new Mock<IEmailService>();
 
-            var result = new ValidateTokenResult { Id = 1 };
             bookingRep.Setup(x => x.GetBookingById(It.IsAny<int>())).Returns(booking);
             timeHelper.Setup(x => x.GetCurrentTimeInDanishTime()).Returns(rightNow);
 

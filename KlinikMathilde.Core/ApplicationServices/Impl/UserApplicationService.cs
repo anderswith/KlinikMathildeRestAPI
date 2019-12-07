@@ -65,6 +65,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             }
 
             var user = _rep.AddUser(entity, hash, salt);
+            RemoveSensitiveData(user);
             var token = _userHelper.GenerateToken(TokenOption.Activation, user);
             _emailService.SendActivationEmail(user, token);
             return user;
