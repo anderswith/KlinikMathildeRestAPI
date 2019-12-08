@@ -17,6 +17,7 @@
     <ProjectReference Include="..\KlinikMathilde.Core.Entities\KlinikMathilde.Core.Entities.csproj" />
     <ProjectReference Include="..\KlinikMathilde.Core\KlinikMathilde.Core.csproj" />
     <ProjectReference Include="..\KlinikMathilde.Infrastructure.Data\KlinikMathilde.Infrastructure.Data.csproj" />
+    <ProjectReference Include="..\KlinikMathilde.Infrastructure.Email\KlinikMathilde.Infrastructure.Email.csproj" />
   </ItemGroup>
 
 </Project>

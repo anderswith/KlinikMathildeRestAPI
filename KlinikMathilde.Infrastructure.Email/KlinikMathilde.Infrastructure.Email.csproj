@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KlinikMathilde.Core.Entities\KlinikMathilde.Core.Entities.csproj" />
+    <ProjectReference Include="..\KlinikMathilde.Core\KlinikMathilde.Core.csproj" />
+  </ItemGroup>
+
+</Project>
