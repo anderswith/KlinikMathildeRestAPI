@@ -1,4 +1,5 @@
-﻿using KlinikMathilde.Core.ApplicationServices;
+﻿using System;
+using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using KlinikMathilde.Core.DomainServices;
@@ -18,100 +19,85 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
         public void CreateUserWithoutNameTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var helper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
-
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            byte[] randomBytes= new byte[10];
+            IUserApplicationService service = new UserApplicationService(helper.Object, userRepo.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "email@email.com", Name = "", Phonenumber = 54545656, Password = "password" };
-            Assert.ThrowsException<NoNameException>(() => service.AddUser(model));
+            Assert.ThrowsException<NoNameException>(() => service.AddUser(model, randomBytes, randomBytes));
         }
         [TestMethod()]
         public void CreateUserWithoutPhonenumberTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
-
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            byte[] randomBytes = new byte[10];
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "email@email.com", Name = "Kaj Kajsen", Password = "password" };
-            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.AddUser(model));
+            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.AddUser(model, randomBytes, randomBytes));
         }
         [TestMethod()]
         public void CreateUserWithWrongPhonenumberTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
-
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            byte[] randomBytes = new byte[10];
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "email@email.com", Name = "Kaj Kajsen", Password = "password", Phonenumber = 433 };
-            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.AddUser(model));
+            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.AddUser(model, randomBytes, randomBytes));
         }
         [TestMethod()]
         public void CreateUserWithInvalidEmailTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
-
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            byte[] randomBytes = new byte[10];
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "email", Name = "Kaj Kajsen", Password = "password", Phonenumber = 43423233 };
-            Assert.ThrowsException<InvalidEmailException>(() => service.AddUser(model));
+            Assert.ThrowsException<InvalidEmailException>(() => service.AddUser(model, randomBytes, randomBytes));
         }
         [TestMethod()]
         public void CreateUserWithTakenEmailTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
+            byte[] randomBytes = new byte[10];
             var mailService = new Mock<IEmailService>();
             userRepo.Setup(x => x.GetUserByEmail(It.IsAny<string>()))
                .Returns(new User { Email = "mail@mail.com" });
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "mail@mail.com", Name = "Kaj Kajsen", Password = "password", Phonenumber = 43423233 };
-            Assert.ThrowsException<InvalidEmailException>(() => service.AddUser(model));
+            Assert.ThrowsException<InvalidEmailException>(() => service.AddUser(model, randomBytes,randomBytes));
         }
 
         [TestMethod()]
         public void CreateUserWithInvalidEmailTest2()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
+            byte[] randomBytes = new byte[10];
             var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "", Name = "Kaj Kajsen", Password = "password", Phonenumber = 43423233 };
-            Assert.ThrowsException<InvalidEmailException>(() => service.AddUser(model));
+            Assert.ThrowsException<InvalidEmailException>(() => service.AddUser(model, randomBytes, randomBytes));
         }
-        [TestMethod()]
-        public void PasswordValidatorIsCalledOnceDuringCreation()
-        {
-            var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
-            UserCreationModel model = new UserCreationModel { Email = "mail@mail.com", Name = "Kaj Kajsen", Password = "password", Phonenumber = 43423233 };
-            service.AddUser(model);
-            validator.Verify(x => x.ValidatePassword(It.IsAny<string>()), Times.Once);
-        }
         [TestMethod()]
         public void RepoAddIsCalledDuringSuccesfulCreation()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
+            byte[] randomBytes = new byte[10];
             var mailService = new Mock<IEmailService>();
-
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            userRepo.Setup(x => x.AddUser(It.IsAny<UserCreationModel>(), It.IsAny<byte[]>(), It.IsAny<byte[]>()))
+                .Returns(new User() {Id = 1, IsActivated = false});
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object,mailService.Object);
             UserCreationModel model = new UserCreationModel { Email = "mail@mail.com", Name = "Kaj Kajsen", Password = "secret132A", Phonenumber = 43423233 };
-            service.AddUser(model);
+            service.AddUser(model, randomBytes, randomBytes);
             userRepo.Verify(x => x.AddUser(It.IsAny<UserCreationModel>(), It.IsAny<byte[]>(), It.IsAny<byte[]>()), Times.Once);
         }
 
@@ -119,97 +105,62 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
         public void UpdateUserWithoutNameTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
-            ValidateTokenResult tokenResult;
-            authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out tokenResult))
-    .Returns(true);
-
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             User user = new User { Id = 1, Name = "", Phonenumber = 12121212 };
-            Assert.ThrowsException<NoNameException>(() => service.UpdateUser(user, "token"));
+            Assert.ThrowsException<NoNameException>(() => service.UpdateUser(user));
         }
         [TestMethod()]
         public void UpdateUserWithoutPhonenumberTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             User user = new User { Id = 1, Name = "Hans" };
-            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.UpdateUser(user, "token"));
+            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.UpdateUser(user));
         }
         [TestMethod()]
         public void UpdateUserWithWrongPhonenumberTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             User user = new User { Id = 1, Name = "Hans", Phonenumber = 121212 };
-            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.UpdateUser(user, "token"));
+            Assert.ThrowsException<InvalidPhoneNumberException>(() => service.UpdateUser(user));
         }
 
         [TestMethod()]
         public void ResetPasswordMustCallRepoOnceWithCorrectInput()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
-
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
-            ResetPasswordModel reset = new ResetPasswordModel { Email = "testc@test.com", Password = "Hanshans90", Token = "randomToken" };
-            ValidateTokenResult result = new ValidateTokenResult();
-            result.Email ="testc@test.com";
-            byte[] hash;
-            byte[] salt;
-            authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result))
-            .Returns(true);
-            authHelper.Setup(x => x.CreatePasswordHash(It.IsAny<string>(), out hash, out salt));
-            service.ResetPassword(reset);
-            userRepo.Verify(x => x.ResetPassword(It.IsAny<string>(), It.IsAny<byte[]>(), It.IsAny<byte[]>()), Times.Once);
-        }
-        [TestMethod()]
-        public void ResetPasswordMustCallValidateTokenOnceWithCorrectInput()
-        {
-            var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
-            var mailService = new Mock<IEmailService>();
-
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
-            ResetPasswordModel reset = new ResetPasswordModel { Email = "testc@test.com", Password = "Hanshans90", Token = "randomToken" };
             ValidateTokenResult result = new ValidateTokenResult();
             result.Email = "testc@test.com";
-            byte[] hash;
-            byte[] salt;
-            authHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result))
-            .Returns(true);
-            authHelper.Setup(x => x.CreatePasswordHash(It.IsAny<string>(), out hash, out salt));
-            service.ResetPassword(reset);
-            authHelper.Verify(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result), Times.Once);
+            userHelper.Setup(x => x.ValidateToken(It.IsAny<TokenOption>(), It.IsAny<string>(), out result))
+                .Returns(true);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
+            ResetPasswordModel reset = new ResetPasswordModel { Email = "testc@test.com", Password = "Hanshans90", Token = "randomToken" };
+            byte[] randomBytes = new byte[10];
+            service.ResetPassword(reset, randomBytes, randomBytes);
+            userRepo.Verify(x => x.ResetPassword(It.IsAny<string>(), It.IsAny<byte[]>(), It.IsAny<byte[]>()), Times.Once);
         }
-
-
+        
         [TestMethod()]
         public void RequestResetPasswordMustCallRepoGetUserByEmailOnce()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
 
             userRepo.Setup(x => x.GetUserByEmail(It.IsAny<string>())).Returns(new User { Email = "randomEmail2@mail.com", IsActivated = true });
-            authHelper.Setup(x => x.GenerateToken(It.IsAny<TokenOption>(), It.IsAny<User>()))
-          .Returns("Token");
             service.RequestPasswordReset("randomEmail2@mail.com");
             userRepo.Verify(x => x.GetUserByEmail(It.IsAny<string>()), Times.Once);
         }
@@ -217,15 +168,12 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
         public void RequestResetPasswordMustCallEmailServiceOnceWithCorrectInput()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
 
             userRepo.Setup(x => x.GetUserByEmail(It.IsAny<string>())).Returns(new User { Email = "randomEmail2@mail.com", IsActivated = true });
-            authHelper.Setup(x => x.GenerateToken(It.IsAny<TokenOption>(), It.IsAny<User>()))
-          .Returns("Token");
             service.RequestPasswordReset("randomEmail2@mail.com");
             userRepo.Verify(x => x.GetUserByEmail(It.IsAny<string>()), Times.Once);
         }
@@ -233,10 +181,9 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
         public void UpdateUserAsAdminMustCallRepositoryOnce()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             User toUpdate = new User { Id = 1};
             userRepo.Setup(x => x.GetUserById(It.IsAny<int>()))
                 .Returns(toUpdate);
@@ -248,11 +195,10 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
         public void UpdateUserAsAdminWithoutPhonenumberTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             User user = new User { Id = 1, Name = "Hans" };
             Assert.ThrowsException<InvalidPhoneNumberException>(() => service.UpdateUserAdmin(user));
         }
@@ -260,11 +206,10 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
         public void UpdateUserAsAdminWithWrongPhonenumberTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             User user = new User { Id = 1, Name = "Hans", Phonenumber = 12345};
             Assert.ThrowsException<InvalidPhoneNumberException>(() => service.UpdateUserAdmin(user));
         }
@@ -272,11 +217,10 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
         public void UpdateUserAsAdminWithNameEmptyTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             User user = new User { Id = 1, Name = "", Phonenumber = 12345678 };
             Assert.ThrowsException<NoNameException>(() => service.UpdateUserAdmin(user));
         }
@@ -284,11 +228,10 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
         public void UpdateUserAsAdminWithNameMissingTest()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
 
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             User user = new User { Id = 1, Name = null, Phonenumber = 12345678 };
             Assert.ThrowsException<NoNameException>(() => service.UpdateUserAdmin(user));
         }
@@ -297,10 +240,9 @@ namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
         public void DeleteUserAsAdminMustCallRepositoryOnce()
         {
             var userRepo = new Mock<IUserRepository>();
-            var validator = new Mock<IPasswordValidator>();
-            var authHelper = new Mock<IAuthenticationHelper>();
+            var userHelper = new Mock<IUserHelper>();
             var mailService = new Mock<IEmailService>();
-            IUserApplicationService service = new UserApplicationService(authHelper.Object, userRepo.Object, validator.Object, mailService.Object);
+            IUserApplicationService service = new UserApplicationService(userHelper.Object, userRepo.Object, mailService.Object);
             User toDelete = new User { Id = 1 };
             userRepo.Setup(x => x.GetUserById(It.IsAny<int>()))
                 .Returns(toDelete);

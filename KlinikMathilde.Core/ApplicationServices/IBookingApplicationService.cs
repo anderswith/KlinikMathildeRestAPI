@@ -7,8 +7,8 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 {
     public interface IBookingApplicationService
     {
-        Booking AddBooking(Booking booking, string token);
-        Booking DeleteBooking(int bookingId, string token);
+        Booking AddBooking(Booking booking);
+        Booking DeleteBooking(int bookingId, int userId);
         Booking DeleteBookingAsAdmin(int bookingId);
         List<Booking> GetBookings();
         List<DateTime> GetAvailableBookingTimes(int duration, DateTime chosenDay);

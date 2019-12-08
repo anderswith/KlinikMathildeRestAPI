@@ -41,13 +41,13 @@ namespace KlinikMathilde.IntegrationTest
                     context.Database.EnsureCreated();
                     IUserRepository rep = new UserRepository(context);
                     var email = new Mock<IEmailService>();
-                    IPasswordValidator validator = new PasswordValidator();
-                    IAuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin, secretBytesForConfirmation, secretBytesForReset);
-                    IUserApplicationService service = new UserApplicationService(helper, rep, validator, email.Object);
-
+                    IUserHelper helper = new UserHelper(secretBytesForConfirmation, secretBytesForReset);
+                    IUserApplicationService service = new UserApplicationService(helper, rep, email.Object);
+                    IAuthenticationHelper authHelper = new AuthenticationHelper(secretBytesForLogin);
                     string password = "chosenPassword32";
+                    authHelper.CreatePasswordHash(password, out var hash, out var salt);
                     var createdUser = service.AddUser(new UserCreationModel
-                    { Email = "test@test.com", Name = "User", Password = password, Phonenumber=12122121 });
+                    { Email = "test@test.com", Name = "User", Password = password, Phonenumber=12122121 }, hash, salt);
                     // Tests that the user gets the right id
                     Assert.AreEqual(1, createdUser.Id);
                     // Verifies that the send confirmation method is called once
@@ -55,7 +55,8 @@ namespace KlinikMathilde.IntegrationTest
                     // Checks that a new user isn't activated
                     Assert.AreEqual(false, createdUser.IsActivated);
                     // Checks that the new user gets the right password hash 
-                    Assert.AreEqual(true, helper.VerifyPasswordHash(password, createdUser.PasswordHash, createdUser.PasswordSalt));
+                    var userObject = service.GetUserWithSaltAndHash(createdUser.Email);
+                    Assert.AreEqual(true, authHelper.VerifyPasswordHash(password, userObject.PasswordHash, userObject.PasswordSalt));
                 }
             }
             finally
@@ -85,26 +86,23 @@ namespace KlinikMathilde.IntegrationTest
                     string generatedToken = null;
                     context.Database.EnsureCreated();
                     IUserRepository rep = new UserRepository(context);
-                    IPasswordValidator validator = new PasswordValidator();
-
                     var email = new Mock<IEmailService>();
                     email.Setup(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<string>()))
                         .Callback((User user, string token) => generatedToken = token);
                     IAuthenticationHelper helper = new AuthenticationHelper
-                        (secretBytesForLogin, secretBytesForConfirmation, secretBytesForReset);
-                    IUserApplicationService service = new UserApplicationService(helper, rep, validator, email.Object);
+                        (secretBytesForLogin);
+                    IUserHelper userHelper = new UserHelper(secretBytesForConfirmation, secretBytesForReset);
+                    IUserApplicationService service = new UserApplicationService(userHelper, rep, email.Object);
                     string password = "chosenPassword32";
+                    helper.CreatePasswordHash(password, out var hash, out var salt);
                     var createdUser = service.AddUser(new UserCreationModel
-                    { Email = "test@test.com", Name = "User", Password = password, Phonenumber = 12122121 });
+                    { Email = "test@test.com", Name = "User", Password = password, Phonenumber = 12122121 }, hash, salt);
                     // Makes sure the createdUser isn't activated
                     Assert.AreEqual(false, createdUser.IsActivated);
                     // Uses the generated token to activate user
                     service.ActivateUser(generatedToken);
                     // Retrieves user again from SQL Lite DB 
-                    string token;
-                    service.Login(new LoginInputModel
-                    { Email = "test@test.com", Password = "chosenPassword32" }, out token);
-                    var dbUser = service.GetUserByEmail(createdUser.Email, token);
+                    var dbUser = service.GetUserByEmail(createdUser.Email);
                     //Makes sure it is now activated
                     Assert.AreEqual(true, dbUser.IsActivated);
                 }
@@ -138,21 +136,23 @@ namespace KlinikMathilde.IntegrationTest
                     string generatedToken = null;
                     string activationToken = null;
                     context.Database.EnsureCreated();
-                    IPasswordValidator validator = new PasswordValidator();
                     UserRepository rep = new UserRepository(context);
                     var email = new Mock<IEmailService>();
                     email.Setup(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<string>()))
                    .Callback((User user, string token) => activationToken = token);
                     email.Setup(x => x.SendPasswordReset(It.IsAny<string>(), It.IsAny<string>()))
                    .Callback((string email, string token) => generatedToken = token);
-                    AuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin, secretBytesForConfirmation, secretBytesForReset);
-                    UserApplicationService service = new UserApplicationService(helper, rep, validator, email.Object);
+                    AuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin);
+                    UserHelper userHelper = new UserHelper(secretBytesForConfirmation, secretBytesForReset);
+                    UserApplicationService service = new UserApplicationService(userHelper, rep, email.Object);
 
                     string password = "chosenPassword32";
+                    helper.CreatePasswordHash(password, out var hash, out var salt);
                     var createdUser = service.AddUser(new UserCreationModel
-                    { Email = "test@test.com", Name = "User", Password = password, Phonenumber = 12122121 });
+                    { Email = "test@test.com", Name = "User", Password = password, Phonenumber = 12122121 }, hash, salt);
                     // Makes sure the old password is stored correctly
-                    Assert.AreEqual(true, helper.VerifyPasswordHash(password, createdUser.PasswordHash, createdUser.PasswordSalt));
+                    var userObject = service.GetUserWithSaltAndHash(createdUser.Email);
+                    Assert.AreEqual(true, helper.VerifyPasswordHash(password, userObject.PasswordHash, userObject.PasswordSalt));
                     // Activate user
                     service.ActivateUser(activationToken);
                     //Request a password change
@@ -160,12 +160,12 @@ namespace KlinikMathilde.IntegrationTest
                     email.Verify(x => x.SendPasswordReset(It.IsAny<string>(), It.IsAny<string>()), Times.Once);
                     // Uses the generated token to activate user
                     string newPassword = "1234qQqQq";
+                    helper.CreatePasswordHash(newPassword, out var newHash, out var newSalt);
                     ResetPasswordModel resetter = new ResetPasswordModel { Password = newPassword, Token = generatedToken, Email = createdUser.Email };
-                    service.ResetPassword(resetter);
+                    service.ResetPassword(resetter, newHash, newSalt);
                     // Retrieves user again from SQL Lite DB 
-                    string token;
-                    var result = service.Login(new LoginInputModel { Password = "1234qQqQq", Email = "test@test.com" }, out token);
-                    Assert.AreEqual(createdUser.Id,result.Id);
+                    var dbUser = service.GetUserWithSaltAndHash(createdUser.Email);
+                    Assert.AreEqual(true,helper.VerifyPasswordHash(newPassword, dbUser.PasswordHash, dbUser.PasswordSalt));
                 }
             }
             finally

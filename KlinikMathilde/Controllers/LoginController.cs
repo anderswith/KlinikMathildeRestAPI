@@ -16,10 +16,12 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 
     {
         private readonly IUserApplicationService _userService;
+        private readonly IAuthenticationHelper _authenticationHelper;
 
-        public LoginController(IUserApplicationService service, IAuthenticationHelper authService)
+        public LoginController(IUserApplicationService service, IAuthenticationHelper authHelper)
         {
             _userService = service;
+            _authenticationHelper = authHelper;
         }
 
 
@@ -28,7 +30,16 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             try
             {
-                var user = _userService.Login(model, out var generatedToken);
+                var user = _userService.GetUserWithSaltAndHash(model.Email);
+                if (user == null || !user.IsActivated)
+                {
+                    return BadRequest("No user with the given email");
+                }
+                if (!_authenticationHelper.VerifyPasswordHash(model.Password, user.PasswordHash, user.PasswordSalt))
+                {
+                    return BadRequest("Incorrect password");
+                }
+
                 // Authentication successful
                 return Ok(new
                 {
@@ -37,7 +48,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                     bookings = user.Bookings,
                     phonenumber = user.Phonenumber,
                     name = user.Name,
-                    token = generatedToken
+                    token = _authenticationHelper.GenerateToken(user)
                 });
             }
             catch (Exception ex)

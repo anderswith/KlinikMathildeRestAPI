@@ -13,13 +13,10 @@ namespace KlinikMathilde.Core.Helpers
     public class AuthenticationHelper : IAuthenticationHelper
     {
         private readonly byte[] secretBytes;
-        private readonly byte[] secretBytesForActivation;
-        private readonly byte[] secretBytesForReset;
-        public AuthenticationHelper(byte[] secret, byte[] secretForActivation, byte[] secretForReset)
+
+        public AuthenticationHelper(byte[] secret)
         {
             secretBytes = secret;
-            secretBytesForActivation = secretForActivation;
-            secretBytesForReset = secretForReset;
         }
 
         // This method computes a hashed and salted password using the HMACSHA512 algorithm.
@@ -64,27 +61,10 @@ namespace KlinikMathilde.Core.Helpers
         }
 
         // This method generates and returns a JWT token for a user.
-        public string GenerateToken(TokenOption option, User user)
+        public string GenerateToken(User user)
         {
-            SymmetricSecurityKey chosenKey = null;
-            var expireTime = DateTime.Now;
-            switch (option)
-            {
-                case TokenOption.Activation:
-                    chosenKey = new SymmetricSecurityKey(secretBytesForActivation);
-                    expireTime = DateTime.Now.AddDays(7);
-                    break;
-                case TokenOption.Reset:
-                    chosenKey = new SymmetricSecurityKey(secretBytesForReset);
-                    expireTime = DateTime.Now.AddMinutes(30);
-                    break;
-                case TokenOption.Login:
-                    chosenKey = new SymmetricSecurityKey(secretBytes);
-                    expireTime = DateTime.Now.AddMinutes(10);
-                    break;
-                default:
-                    break;
-            }
+            SymmetricSecurityKey chosenKey = new SymmetricSecurityKey(secretBytes);
+            var expireTime = DateTime.Now.AddMinutes(30);
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, user.Name),
@@ -111,23 +91,9 @@ namespace KlinikMathilde.Core.Helpers
         }
 
 
-        public bool ValidateToken(TokenOption option, string token, out ValidateTokenResult result)
+        public bool ValidateToken(string token, out ValidateTokenResult result)
         {
-            SymmetricSecurityKey key = null;
-            switch (option)
-            {
-                case TokenOption.Activation:
-                    key = new SymmetricSecurityKey(secretBytesForActivation);
-                    break;
-                case TokenOption.Reset:
-                    key = new SymmetricSecurityKey(secretBytesForReset);
-                    break;
-                case TokenOption.Login:
-                    key = new SymmetricSecurityKey(secretBytes);
-                    break;
-                default:
-                    break;
-            }
+            SymmetricSecurityKey key = new SymmetricSecurityKey(secretBytes);
             var tokenHandler = new JwtSecurityTokenHandler();
             var validationParameters = new TokenValidationParameters
             {

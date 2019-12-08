@@ -122,8 +122,10 @@ namespace KlinikMathilde
             services.AddScoped<ITimeHelper, TimeHelper>();
 
             services.AddSingleton<IAuthenticationHelper>(
-                new AuthenticationHelper(secretBytesForLogin, secretBytesForActivation, secretBytesForReset));
+                new AuthenticationHelper(secretBytesForLogin));
 
+            services.AddSingleton<IUserHelper>(
+                new UserHelper(secretBytesForActivation, secretBytesForReset));
             services.AddTransient<IDbInitializer, DbInitializer>();
         }
 

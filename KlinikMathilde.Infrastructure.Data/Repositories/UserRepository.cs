@@ -41,6 +41,7 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
             _dbContext.Users.Add(addedUser);
             _dbContext.SaveChanges();
+            _dbContext.Entry(addedUser).State = EntityState.Detached;
             return addedUser;
         }
 
