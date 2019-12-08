@@ -11,10 +11,10 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CategoryController : ControllerBase
+    public class CategoriesController : ControllerBase
     {
         private readonly ICategoryApplicationService _categoryService;
-        public CategoryController(ICategoryApplicationService categoryService)
+        public CategoriesController(ICategoryApplicationService categoryService)
         {
             _categoryService = categoryService;
         }

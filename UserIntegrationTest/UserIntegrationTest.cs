@@ -7,6 +7,7 @@ using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
 using KlinikMathilde.Infrastructure.Data;
 using KlinikMathilde.Infrastructure.Data.Repositories;
+using KlinikMathilde.UI.RestAPI.AuthenticationHelper;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.VisualStudio.TestTools.UnitTesting;

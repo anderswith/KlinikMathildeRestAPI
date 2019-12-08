@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.Helpers;
-using Microsoft.AspNetCore.Http;
+using KlinikMathilde.UI.RestAPI.AuthenticationHelper;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KlinikMathilde.UI.RestAPI.Controllers

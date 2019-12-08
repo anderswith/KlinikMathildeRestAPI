@@ -12,11 +12,11 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class UserAdminController: ControllerBase
+    public class UsersAdminController: ControllerBase
     {
         private readonly IUserApplicationService _service;
 
-        public UserAdminController(IUserApplicationService service)
+        public UsersAdminController(IUserApplicationService service)
         {
             _service = service;
         }
