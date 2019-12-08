@@ -23,7 +23,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KlinikMathilde.CoreTests", 
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KlinikMathilde.IntegrationTest", "UserIntegrationTest\KlinikMathilde.IntegrationTest.csproj", "{1515D2A1-43AD-422D-B1FB-C5A844119CDD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KlinikMathilde.Infrastructure.Email", "KlinikMathilde.Infrastructure.Email\KlinikMathilde.Infrastructure.Email.csproj", "{9E063809-67D9-4D3F-9E0B-7048EAD58CC5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "KlinikMathilde.Infrastructure.Email", "KlinikMathilde.Infrastructure.Email\KlinikMathilde.Infrastructure.Email.csproj", "{9E063809-67D9-4D3F-9E0B-7048EAD58CC5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

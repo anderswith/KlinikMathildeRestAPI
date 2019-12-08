@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
-using KlinikMathilde.UI.RestAPI.AuthenticationHelper;
+using KlinikMathilde.UI.RestAPI.Helper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

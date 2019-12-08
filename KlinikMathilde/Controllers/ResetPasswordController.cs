@@ -2,7 +2,7 @@
 using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.DomainServices.Helpers;
 using KlinikMathilde.Core.Helpers;
-using KlinikMathilde.UI.RestAPI.AuthenticationHelper;
+using KlinikMathilde.UI.RestAPI.Helper;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KlinikMathilde.UI.RestAPI.Controllers

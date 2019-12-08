@@ -8,7 +8,7 @@ using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
 using Microsoft.IdentityModel.Tokens;
 
-namespace KlinikMathilde.UI.RestAPI.AuthenticationHelper
+namespace KlinikMathilde.UI.RestAPI.Helper
 {
     public class AuthenticationHelper : IAuthenticationHelper
     {

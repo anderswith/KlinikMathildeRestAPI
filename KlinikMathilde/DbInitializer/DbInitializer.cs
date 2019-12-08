@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Infrastructure.Data;
-using KlinikMathilde.UI.RestAPI.AuthenticationHelper;
+using KlinikMathilde.UI.RestAPI.Helper;
 
 namespace KlinikMathilde.UI.RestAPI.DbInitializer
 {

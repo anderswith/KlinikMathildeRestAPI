@@ -6,7 +6,8 @@ using KlinikMathilde.Core.DomainServices;
 using KlinikMathilde.Core.Helpers;
 using KlinikMathilde.Infrastructure.Data;
 using KlinikMathilde.Infrastructure.Data.Repositories;
-using KlinikMathilde.UI.RestAPI.AuthenticationHelper;
+using KlinikMathilde.Infrastructure.Email;
+using KlinikMathilde.UI.RestAPI.Helper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -119,7 +120,7 @@ namespace KlinikMathilde.UI.RestAPI
             services.AddScoped<ITimeHelper, TimeHelper>();
 
             services.AddSingleton<IAuthenticationHelper>(
-                new AuthenticationHelper.AuthenticationHelper(secretBytesForLogin));
+                new AuthenticationHelper(secretBytesForLogin));
 
             services.AddSingleton<IUserHelper>(
                 new UserHelper(secretBytesForActivation, secretBytesForReset));

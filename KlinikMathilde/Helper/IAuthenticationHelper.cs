@@ -1,7 +1,7 @@
 ﻿using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
 
-namespace KlinikMathilde.UI.RestAPI.AuthenticationHelper
+namespace KlinikMathilde.UI.RestAPI.Helper
 {
     public interface IAuthenticationHelper
     {
