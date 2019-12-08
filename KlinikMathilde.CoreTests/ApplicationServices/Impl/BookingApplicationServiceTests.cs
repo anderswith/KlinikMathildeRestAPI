@@ -370,11 +370,10 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { wDay });
 
             var treatmentRep = new Mock<ITreatmentRepository>();
-            var authHelper = new Mock<IAuthenticationHelper>();
             var timeHelper = new Mock<ITimeHelper>();
             var emailService = new Mock<IEmailService>();
 
-            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object, authHelper.Object,
+            BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object,
                 treatmentRep.Object,  timeHelper.Object, emailService.Object);
 
             CollectionAssert.AreEqual(dateList, bookService.GetAvailableBookingTimes(duration, chosenDate));
