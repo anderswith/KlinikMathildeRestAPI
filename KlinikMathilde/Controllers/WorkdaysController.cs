@@ -12,11 +12,11 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class WorkdayController : ControllerBase
+    public class WorkdaysController : ControllerBase
     {
         private readonly IWorkdayApplicationService _service;
 
-        public WorkdayController(IWorkdayApplicationService service)
+        public WorkdaysController(IWorkdayApplicationService service)
         {
             _service = service;
         }

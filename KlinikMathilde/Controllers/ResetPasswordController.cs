@@ -1,11 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.DomainServices.Helpers;
 using KlinikMathilde.Core.Helpers;
-using Microsoft.AspNetCore.Http;
+using KlinikMathilde.UI.RestAPI.Helper;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KlinikMathilde.UI.RestAPI.Controllers
@@ -15,8 +12,8 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
     public class ResetPasswordController : ControllerBase
     {
         private readonly IUserApplicationService _service;
-        private IPasswordValidator _validator;
-        private IAuthenticationHelper _authenticationHelper;
+        private readonly IPasswordValidator _validator;
+        private readonly IAuthenticationHelper _authenticationHelper;
 
         public ResetPasswordController(IUserApplicationService service, IPasswordValidator validator, IAuthenticationHelper authenticationHelper)
         {

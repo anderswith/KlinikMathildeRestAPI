@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
+using KlinikMathilde.UI.RestAPI.Helper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,15 +11,15 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class BookingController : ControllerBase
+    public class BookingsController : ControllerBase
     {
         private readonly IBookingApplicationService _service;
         private readonly IAuthenticationHelper _authenticationHelper;
 
-        public BookingController(IBookingApplicationService service, IAuthenticationHelper authHelper)
+        public BookingsController(IBookingApplicationService service, IAuthenticationHelper authenticationHelper)
         {
             _service = service;
-            _authenticationHelper = authHelper;
+            _authenticationHelper = authenticationHelper;
         }
 
         [HttpGet]

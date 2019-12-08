@@ -1,10 +1,9 @@
-﻿using KlinikMathilde.Core.DomainServices;
+﻿using System.Net.Mail;
+using KlinikMathilde.Core.DomainServices;
 using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
-using System;
-using System.Net.Mail;
 
-namespace KlinikMathilde.Infrastructure.Data.Repositories
+namespace KlinikMathilde.Infrastructure.Email
 {
     public class EmailService : IEmailService
     {

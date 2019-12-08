@@ -1,27 +1,24 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices;
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using KlinikMathilde.Core.DomainServices;
 using KlinikMathilde.Core.Helpers;
 using KlinikMathilde.Infrastructure.Data;
 using KlinikMathilde.Infrastructure.Data.Repositories;
+using KlinikMathilde.Infrastructure.Email;
+using KlinikMathilde.UI.RestAPI.Helper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 
-namespace KlinikMathilde
+namespace KlinikMathilde.UI.RestAPI
 {
     public class Startup
     {
@@ -45,6 +42,7 @@ namespace KlinikMathilde
             var secretBytesForReset = new byte[40];
             var rand = new Random();
             rand.NextBytes(secretBytesForLogin);
+
             // Make sure that all bytes are different
             var createdUniqueRandomByte = false;
             while (!createdUniqueRandomByte)
@@ -126,7 +124,7 @@ namespace KlinikMathilde
 
             services.AddSingleton<IUserHelper>(
                 new UserHelper(secretBytesForActivation, secretBytesForReset));
-            services.AddTransient<IDbInitializer, DbInitializer>();
+            services.AddTransient<IDbInitializer, DbInitializer.DbInitializer>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

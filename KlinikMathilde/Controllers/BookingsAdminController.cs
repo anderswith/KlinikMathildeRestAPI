@@ -1,22 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using KlinikMathilde.Core.ApplicationServices.Impl;
 using KlinikMathilde.Core.Entities;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KlinikMathilde.UI.RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class BookingAdminController : ControllerBase
+    public class BookingsAdminController : ControllerBase
     {
         private readonly IBookingApplicationService _service;
 
-        public BookingAdminController(IBookingApplicationService service)
+        public BookingsAdminController(IBookingApplicationService service)
         {
             _service = service;
         }

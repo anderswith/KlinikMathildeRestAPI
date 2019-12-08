@@ -1,10 +1,10 @@
-﻿using KlinikMathilde.Core.Entities;
-using KlinikMathilde.Core.Helpers;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Text;
+using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Infrastructure.Data;
+using KlinikMathilde.UI.RestAPI.Helper;
 
-namespace KlinikMathilde.Infrastructure.Data
+namespace KlinikMathilde.UI.RestAPI.DbInitializer
 {
     public class DbInitializer : IDbInitializer
     {

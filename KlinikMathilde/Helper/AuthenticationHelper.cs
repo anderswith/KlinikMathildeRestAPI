@@ -1,14 +1,14 @@
-﻿using KlinikMathilde.Core.Entities;
-using Microsoft.IdentityModel.Tokens;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Security.Claims;
 using System.Security.Principal;
-using System.Text;
+using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Core.Helpers;
+using Microsoft.IdentityModel.Tokens;
 
-namespace KlinikMathilde.Core.Helpers
+namespace KlinikMathilde.UI.RestAPI.Helper
 {
     public class AuthenticationHelper : IAuthenticationHelper
     {
