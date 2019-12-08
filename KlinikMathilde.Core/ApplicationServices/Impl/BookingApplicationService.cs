@@ -32,13 +32,13 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
             if (booking.User == null)
             {
-                throw new NoUserException("A booking must have a user");
+                throw new NoUserException("En booking skal have en bruger");
             }
 
 
             if (booking.BookingLines == null)
             {
-                throw new InvalidOperationException("A booking must have at least one service");
+                throw new InvalidOperationException("En booking skal have mindst 1 behandling");
             }
 
             // Get correct information on each treatment
@@ -56,23 +56,23 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
             if (booking.StartTime < _timeHelper.GetCurrentTimeInDanishTime())
             {
-                throw new InvalidDateException("A booking can't be in the past");
+                throw new InvalidDateException("En booking kan ikke ske i fortiden");
             }
             // Check if the booking time is on a work day
             var workDay = _rep.GetWorkDays().FirstOrDefault(x => x.StartingHours.Date == booking.StartTime.Date);
             if (workDay == null)
             {
-                throw new InvalidDateException("The requested booking date isn't on an available work day");
+                throw new InvalidDateException("Bookingen ligger ikke på en arbejdsdag");
             }
             // Check if the booking extends the working day
 
             if (booking.StartTime < workDay.StartingHours)
             {
-                throw new ExtendingWorkdayException("The booking starts before the working day begins");
+                throw new ExtendingWorkdayException("Bookingen starter før arbejdsdagen begynder");
             }
             if (workDay.EndingHours < booking.StartTime.AddMinutes(booking.Duration))
             {
-                throw new ExtendingWorkdayException("The booking ends after the working day ends");
+                throw new ExtendingWorkdayException("Bookingen slutter efter arbejdsdagen er slut");
             }
             // Check if the booking interferes with the break(s)
             if (workDay.Breaks != null)
@@ -81,12 +81,12 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 {
                     if (currentBreak.BreakStart < booking.StartTime && currentBreak.BreakEnd > booking.StartTime)
                     {
-                        throw new BookingIsInBreakException("The booking can't start during the break");
+                        throw new BookingIsInBreakException("En booking kan ikke starte i en pause");
                     }
                     DateTime bookingEnd = booking.StartTime.AddMinutes(booking.Duration);
                     if (currentBreak.BreakEnd > bookingEnd && currentBreak.BreakStart < bookingEnd)
                     {
-                        throw new BookingIsInBreakException("The booking can't end during the break");
+                        throw new BookingIsInBreakException("En booking kan ikke slutte i en pause");
                     }
                 }
             }
@@ -103,11 +103,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
                 if (preBook.StartTime <= booking.StartTime && booking.StartTime < preBookEndTime)
                 {
-                    throw new InvalidDateException("The requested booking is overlapping with another");
+                    throw new InvalidDateException("Bookingen overlapper en anden");
                 }
                 if (preBook.StartTime < bookEndTime && bookEndTime <= preBookEndTime)
                 {
-                    throw new InvalidDateException("The requested booking is overlapping with another");
+                    throw new InvalidDateException("Bookingen overlapper en anden");
                 }
             }
             _emailService.SendBookingConfirmation(booking.User, booking);
@@ -141,17 +141,17 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             var booking = _rep.GetBookingById(bookingId);
             if (booking == null)
             {
-                throw new InvalidIdException("No booking with given id");
+                throw new InvalidIdException("Ingen booking med det pågældende id");
             }
 
             if (userId != booking.User.Id)
             {
-                throw new InvalidIdException("Mismatch between ID's");
+                throw new InvalidIdException("Uoverensstemmelse på id'erne");
             }
 
             if (booking.StartTime < _timeHelper.GetCurrentTimeInDanishTime().AddHours(24))
             {
-                throw new InvalidDateException("Can't cancel a booking this late!");
+                throw new InvalidDateException("En booking kan ikke annulleres så sent");
             }
 
             return _rep.DeleteBooking(booking);

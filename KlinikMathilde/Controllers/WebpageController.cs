@@ -40,7 +40,7 @@ namespace KlinikMathilde.UI_RestAPI.Controllers
             if (id != updatedSection.Section)
 
             {
-                return BadRequest("Parameter ID must be the same as Section ID");
+                return BadRequest("Parameter ID skal være det samme som sektions ID");
             }
             try
             {

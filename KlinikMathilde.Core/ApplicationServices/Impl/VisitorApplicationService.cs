@@ -19,11 +19,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if(string.IsNullOrEmpty(message.Name))
             {
-                throw new NoNameException("The message must include a name");
+                throw new NoNameException("Beskeden skal indeholde et navn");
             }
             if(string.IsNullOrEmpty(message.Message))
             {
-                throw new InvalidContentException("The message can't be null or empty");
+                throw new InvalidContentException("Beskeden må ikke være tom");
             }
             _service.SendMessageFromVisitor(message);
         }

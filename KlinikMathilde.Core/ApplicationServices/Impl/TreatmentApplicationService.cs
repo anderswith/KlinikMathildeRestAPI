@@ -52,23 +52,23 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (string.IsNullOrEmpty(toAdd.Description))
             {
-                throw new InvalidContentException("A treatment must have a description");
+                throw new InvalidContentException("En behandling skal have en beskrivelse");
             }
             if (string.IsNullOrEmpty(toAdd.Name))
             {
-                throw new InvalidContentException("A treatment must have a name");
+                throw new InvalidContentException("En behandling skal have et navn");
             }
             if (toAdd.Price <= 0)
             {
-                throw new InvalidContentException("A treatment must have a price");
+                throw new InvalidContentException("En behandling skal have en pris");
             }
             if (toAdd.Category == null)
             {
-                throw new InvalidContentException("A treatment must have a category");
+                throw new InvalidContentException("En behandling skal have en kategori");
             }
             if (toAdd.Duration <= 0)
             {
-                throw new InvalidContentException("A treatment must be at least have a duration time");
+                throw new InvalidContentException("En behandling skal have en varighed");
             }
             return _treatRepo.CreateTreatment(toAdd);
         }
@@ -77,27 +77,27 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (string.IsNullOrEmpty(toUpdate.Description))
             {
-                throw new InvalidContentException("A treatment must have a description");
+                throw new InvalidContentException("En behandling skal have en beskrivelse");
             }
             if (string.IsNullOrEmpty(toUpdate.Name))
             {
-                throw new InvalidContentException("A treatment must have a name");
+                throw new InvalidContentException("En behandling skal have et navn");
             }
             if (toUpdate.Price <= 0)
             {
-                throw new InvalidContentException("A treatment must have a price");
+                throw new InvalidContentException("En behandling skal have en pris");
             }
             if (toUpdate.Category == null)
             {
-                throw new InvalidContentException("A treatment must have a category");
+                throw new InvalidContentException("En behandling skal have en kategori");
             }
             if (toUpdate.Duration <= 0)
             {
-                throw new InvalidContentException("A treatment must be at least have a duration time");
+                throw new InvalidContentException("En behandling skal have en varighed");
             }
             if (_treatRepo.GetTreatmentById(toUpdate.Id) == null)
             {
-                throw new NoTreatmentException("The treatment does not exist");
+                throw new NoTreatmentException("Ingen behandling med det pågældende id");
             }
             return _treatRepo.UpdateTreatment(toUpdate);
         }
