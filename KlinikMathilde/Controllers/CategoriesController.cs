@@ -49,7 +49,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             if (id != category.Id)
             {
-                return BadRequest("Parameter ID and Category ID do not match");
+                return BadRequest("Parameter ID og kategori ID stemmer ikke overens");
             }
             try
             {

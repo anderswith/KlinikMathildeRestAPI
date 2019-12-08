@@ -30,11 +30,11 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 var user = _userService.GetUserWithSaltAndHash(model.Email);
                 if (user == null || !user.IsActivated)
                 {
-                    return BadRequest("No user with the given email");
+                    return BadRequest("Ingen bruger med den pågældende e-mail");
                 }
                 if (!_authenticationHelper.VerifyPasswordHash(model.Password, user.PasswordHash, user.PasswordSalt))
                 {
-                    return BadRequest("Incorrect password");
+                    return BadRequest("Forkert adgangskode");
                 }
 
                 // Authentication successful

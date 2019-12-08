@@ -13,6 +13,9 @@ namespace KlinikMathilde
 {
     public class Program
     {
+        /**
+         * Version 1.0
+         */
         public static void Main(string[] args)
         {
             CreateWebHostBuilder(args).Build().Run();

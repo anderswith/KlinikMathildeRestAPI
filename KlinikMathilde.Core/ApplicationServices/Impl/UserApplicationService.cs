@@ -29,12 +29,12 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (!_userHelper.ValidateToken(TokenOption.Activation, token, out ValidateTokenResult result))
             {
-                throw new InvalidTokenException("Token could not be validated");
+                throw new InvalidTokenException("Den medsendte token kan ikke valideres");
             }
             var toBeActivated = _rep.GetUserByEmail(result.Email);
             if (toBeActivated == null)
             {
-                throw new NoUserException("No user with given email");
+                throw new NoUserException("Ingen bruger med den pågældende e-mail");
             }
 
             _rep.ActivateUser(toBeActivated);
@@ -44,24 +44,24 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (string.IsNullOrEmpty(entity.Name))
             {
-                throw new NoNameException("A user needs a name");
+                throw new NoNameException("En bruger skal have et navn");
             }
             if (string.IsNullOrEmpty(entity.Email))
             {
-                throw new InvalidEmailException("A user needs an e-mail");
+                throw new InvalidEmailException("En bruger skal have e-mail");
             }
             if (_rep.GetUserByEmail(entity.Email) != null)
             {
-                throw new InvalidEmailException("This e-mail is already in use");
+                throw new InvalidEmailException("Den pågældende e-mail er allerede i brug");
             }
             if (!entity.Email.Contains("@"))
             {
-                throw new InvalidEmailException("Not a valid email");
+                throw new InvalidEmailException("Ikke en gyldig e-mail");
             }
             
             if (entity.Phonenumber.ToString().Length != 8)
             {
-                throw new InvalidPhoneNumberException("Invalid phonenumber");
+                throw new InvalidPhoneNumberException("Ikke et gyldigt telefonnummer");
             }
 
             var user = _rep.AddUser(entity, hash, salt);
@@ -112,7 +112,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             }
             if (foundUser == null)
             {
-                throw new NoUserException("No user with the given ID");
+                throw new NoUserException("Ingen bruger med det pågældende id");
             }
             return foundUser;
         }
@@ -132,11 +132,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             var user = _rep.GetUserByEmail(email);
             if (user == null)
             {
-                throw new InvalidOperationException("No user with given e-mail");
+                throw new InvalidOperationException("Ingen bruger med den pågældende e-mail");
             }
             if (!user.IsActivated)
             {
-                throw new InvalidOperationException("The user has not been activated yet");
+                throw new InvalidOperationException("Brugeren er ikke aktiveret endnu");
             }
             var token = _userHelper.GenerateToken(TokenOption.Reset, user);
             _emailService.SendPasswordReset(user.Email, token);
@@ -147,11 +147,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
             if (!_userHelper.ValidateToken(TokenOption.Reset, input.Token, out ValidateTokenResult result))
             {
-                throw new InvalidOperationException("Invalid token");
+                throw new InvalidOperationException("Ugyldig token");
             }
             if (result.Email != input.Email)
             {
-                throw new InvalidOperationException("Inconsistency between emails input");
+                throw new InvalidOperationException("Uoverensstemmelse mellem e-mails");
             }
             return _rep.ResetPassword(result.Email, hash, salt);
         }
@@ -160,12 +160,12 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (string.IsNullOrEmpty(entity.Name))
             {
-                throw new NoNameException("A user needs a name");
+                throw new NoNameException("En bruger skal have et navn");
             }
 
             if (entity.Phonenumber.ToString().Length != 8)
             {
-                throw new InvalidPhoneNumberException("Invalid phonenumber");
+                throw new InvalidPhoneNumberException("Ugyldigt telefonnummer");
             }
 
             return _rep.UpdateUser(entity);
@@ -213,12 +213,12 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (toUpdate.Phonenumber.ToString().Length < 6)
             {
-                throw new InvalidPhoneNumberException("Invalid phonenumber");
+                throw new InvalidPhoneNumberException("Ugyldigt telefonnnummer");
             }
 
             if (string.IsNullOrEmpty(toUpdate.Name))
             {
-                throw new NoNameException("A user needs a name");
+                throw new NoNameException("En bruger skal have et navn");
             }
             return _rep.UpdateUser(toUpdate);
         }

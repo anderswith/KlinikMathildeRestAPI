@@ -9,6 +9,7 @@ using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using Moq;
 using KlinikMathilde.Core.Helpers;
+using System.Linq;
 
 namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
 {
@@ -40,10 +41,10 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var emailService = new Mock<IEmailService>();
             var bookingRep = new Mock<IBookingRepository>();
             var treatmentRep = new Mock<ITreatmentRepository>();
-         
+
             var timeHelper = new Mock<ITimeHelper>();
-            
-         
+
+
 
             BookingApplicationService bookService = new BookingApplicationService
                 (bookingRep.Object,treatmentRep.Object, timeHelper.Object, emailService.Object);
@@ -56,7 +57,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var emailService = new Mock<IEmailService>();
             var bookingRep = new Mock<IBookingRepository>();
             var treatmentRep = new Mock<ITreatmentRepository>();
-  
+
             var timeHelper = new Mock<ITimeHelper>();
         ;
 
@@ -76,7 +77,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var bookingRep = new Mock<IBookingRepository>();
             var treatmentRep = new Mock<ITreatmentRepository>();
             var timeHelper = new Mock<ITimeHelper>();
-        
+
 
             BookingApplicationService bookService = new BookingApplicationService
                 (bookingRep.Object, treatmentRep.Object, timeHelper.Object, emailService.Object);
@@ -134,7 +135,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
             var treatmentRep = new Mock<ITreatmentRepository>();
             var timeHelper = new Mock<ITimeHelper>();
-         
+
 
             BookingApplicationService bookService = new BookingApplicationService
                 (bookingRep.Object, treatmentRep.Object, timeHelper.Object, emailService.Object);
@@ -334,25 +335,33 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             bookService.DeleteBooking(2, 1);
             bookingRep.Verify(x => x.DeleteBooking(It.IsAny<Booking>()), Times.Once());
         }
-
-        [DataRow(new string[] { "02-10-2020 08:00:00", "02-10-2020 08:15:00", "02-10-2020 09:00:00",
-            "02-10-2020 09:15:00", "02-10-2020 09:30:00", "02-10-2020 09:45:00" }, 10, "02-10-2020")]
-        [DataRow(new string[] { "02-10-2020 08:00:00", "02-10-2020 08:15:00", "02-10-2020 09:00:00",
-            "02-10-2020 09:15:00", "02-10-2020 09:30:00", "02-10-2020 09:45:00" }, 15, "02-10-2020")]
+        [DataRow(new string[]
+        { "02-10-2020 08:00:00", "02-10-2020 08:15:00", "02-10-2020 09:00:00",
+            "02-10-2020 09:15:00", "02-10-2020 09:30:00", "02-10-2020 09:45:00" },
+            10, "02-10-2020")]
+        [DataRow(new string[]
+        { "02-10-2020 08:00:00", "02-10-2020 08:15:00", "02-10-2020 09:00:00",
+            "02-10-2020 09:15:00", "02-10-2020 09:30:00", "02-10-2020 09:45:00" },
+            15,
+            "02-10-2020")]
         [DataRow(new string[] { "02-10-2020 08:00:00", "02-10-2020 09:00:00",
-            "02-10-2020 09:15:00", "02-10-2020 09:30:00" }, 20, "02-10-2020")]
+            "02-10-2020 09:15:00", "02-10-2020 09:30:00" },
+            20, "02-10-2020")]
         [DataRow(new string[] { "02-10-2020 08:00:00", "02-10-2020 09:00:00",
-            "02-10-2020 09:15:00", "02-10-2020 09:30:00" }, 30, "02-10-2020")]
-        [DataRow(new string[] { "02-10-2020 09:00:00", "02-10-2020 09:15:00"}, 45, "02-10-2020")]
-        [DataRow(new string[] { "02-10-2020 09:00:00"}, 60, "02-10-2020")]
+            "02-10-2020 09:15:00", "02-10-2020 09:30:00" },
+            30, "02-10-2020")]
+        [DataRow(new string[] { "02-10-2020 09:00:00", "02-10-2020 09:15:00" },
+            45, "02-10-2020")]
+        [DataRow(new string[] { "02-10-2020 09:00:00" },
+            60, "02-10-2020")]
         [TestMethod]
-        public void BookingTimesTest(string[] inputBooking, int duration, string inputDate)
+        public void BookingTimesTest(string[] expectedTimes, int duration, string inputDate)
         {
-            //parses input string to date
-            List<DateTime> dateList = inputBooking.Select(date => DateTime.Parse(date)).ToList();
+            //Parses input string to DateTime objects
+            List<DateTime> expectedBookingTimes = expectedTimes.Select(date => DateTime.Parse(date)).ToList();
             DateTime chosenDate = DateTime.Parse(inputDate);
 
-            //set work day with break
+            //Set work day with break
             var bookingRep = new Mock<IBookingRepository>();
             Workday wDay = new Workday
             {
@@ -374,10 +383,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             var emailService = new Mock<IEmailService>();
 
             BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object,
-                treatmentRep.Object,  timeHelper.Object, emailService.Object);
+                treatmentRep.Object, timeHelper.Object, emailService.Object);
 
-            CollectionAssert.AreEqual(dateList, bookService.GetAvailableBookingTimes(duration, chosenDate));
+            CollectionAssert.AreEqual(expectedBookingTimes, bookService.GetAvailableBookingTimes(duration, chosenDate));
         }
-
     }
 }

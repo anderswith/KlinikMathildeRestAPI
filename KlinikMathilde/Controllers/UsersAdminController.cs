@@ -47,7 +47,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             if (id < 1 || id != updatedUser.Id)
 
             {
-                return BadRequest("Parameter ID must be the same as User ID");
+                return BadRequest("Parameter ID skal være det samme som bruger ID");
             }
             try
             {

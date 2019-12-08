@@ -19,16 +19,16 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (string.IsNullOrEmpty(toAdd.Name))
             {
-                throw new InvalidContentException("A category must have a name");
+                throw new InvalidContentException("En kategori skal have et navn");
             }
 
             if (string.IsNullOrEmpty(toAdd.Description))
             {
-                throw new InvalidContentException("A category must have a description");
+                throw new InvalidContentException("En kategori skal have en beskrivelse");
             }
             if (string.IsNullOrEmpty(toAdd.ImageUrl))
             {
-                throw new InvalidContentException("A category must have a ImageUrl");
+                throw new InvalidContentException("En kategori skal have en tilknyttet filsti");
             }
             return _categoryRepo.CreateCategory(toAdd);
         }
@@ -37,7 +37,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (_categoryRepo.GetCategoryById(id) == null)
             {
-                throw new NoCategoryException("No category with given ID");
+                throw new NoCategoryException("Ingen kategori med det pågældende id");
             }
             return _categoryRepo.DeleteCategory(id);
         }
@@ -51,19 +51,19 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (string.IsNullOrEmpty(toUpdate.Name))
             {
-                throw new InvalidContentException("A category must have a name");
+                throw new InvalidContentException("En kategori skal have et navn");
             }
             if (string.IsNullOrEmpty(toUpdate.Description))
             {
-                throw new InvalidContentException("A category must have a description");
+                throw new InvalidContentException("En kategori skal have en beskrivelse");
             }
             if (string.IsNullOrEmpty(toUpdate.ImageUrl))
             {
-                throw new InvalidContentException("A category must have a imageUrl");
+                throw new InvalidContentException("En kategori skal have en tilknyttet filsti");
             }
             if (_categoryRepo.GetCategoryById(toUpdate.Id) == null)
             {
-                throw new NoCategoryException("The category does not exist");
+                throw new NoCategoryException("Ingen kategori med det pågældende id");
             }
             return _categoryRepo.UpdateCategory(toUpdate);
         }

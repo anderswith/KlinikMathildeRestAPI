@@ -20,7 +20,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             var foundSection = _rep.GetSectionById(section);
             if (foundSection == null)
             {
-                throw new NoWebSectionException("No webpage section with the given id");
+                throw new NoWebSectionException("Ingen webpage sektion med det pågældende id");
             }
             return foundSection;
         }
@@ -28,11 +28,11 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         {
             if (string.IsNullOrEmpty(toUpdate.Section))
             {
-                throw new InvalidSectionException("Section can't be null or empty");
+                throw new InvalidSectionException("En sektion må ikke være tom");
             }
             if (_rep.GetSectionById(toUpdate.Section) == null)
             {
-                throw new InvalidSectionException("Section key isn't valid");
+                throw new InvalidSectionException("Sektionsnøglen er ugyldig");
             }
             return _rep.UpdateSection(toUpdate);
         }

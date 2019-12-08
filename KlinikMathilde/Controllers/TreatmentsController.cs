@@ -38,7 +38,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
         {
             if (id != treatment.Id)
             {
-                return BadRequest("Parameter ID and Treatment ID do not match");
+                return BadRequest("Parameter ID og behandlings ID stemmer ikke overens");
             }
             try
             {

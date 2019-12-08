@@ -29,7 +29,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             {
                 if (string.IsNullOrEmpty(type))
                 {
-                    return BadRequest("You must type in a GET type");
+                    return BadRequest("Du skal indtaste en GET type");
                 }
                 if (type.Equals("AvailableDays"))
                 {
@@ -41,7 +41,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 }
                 else
                 {
-                    return BadRequest("You must type in a GET type");
+                    return BadRequest("Du skal indtaste en GET type");
                 }
             }
             catch (Exception ex)
@@ -62,7 +62,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 _authenticationHelper.ValidateToken(token, out var result);
                 if (result.Id != booking.User.Id)
                 {
-                    return BadRequest("ID mismatch");
+                    return BadRequest("ID uoverensstemmelse");
                 }
                 return Ok(_service.AddBooking(booking));
             }

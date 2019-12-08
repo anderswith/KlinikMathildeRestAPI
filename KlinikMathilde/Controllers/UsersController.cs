@@ -38,7 +38,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 _authenticationHelper.ValidateToken(token, out var result);
                 if (result.Id != id)
                 {
-                    return BadRequest("Mismatch between ID's");
+                    return BadRequest("Uoverensstemmelse på IDer");
                 }
 
                 return Ok(_service.GetUserById(id));
