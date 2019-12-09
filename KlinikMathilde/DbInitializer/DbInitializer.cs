@@ -238,87 +238,34 @@ namespace KlinikMathilde.UI.RestAPI.DbInitializer
                 context.WebpageSections.Add(s1);
 
                 string password = "1234";
-                byte[] passwordHashJoe, passwordSaltJoe, passwordHashAnn, passwordSaltAnn, passwordHashBrian, passwordSaltBrian;
-                _authenticationHelper.CreatePasswordHash(password, out passwordHashJoe, out passwordSaltJoe);
-                _authenticationHelper.CreatePasswordHash(password, out passwordHashAnn, out passwordSaltAnn);
-                _authenticationHelper.CreatePasswordHash(password, out passwordHashBrian, out passwordSaltBrian);
+                byte[] passwordHashUser, passwordSaltUser, passwordHashAdmin, passwordSaltAdmin;
+                _authenticationHelper.CreatePasswordHash(password, out passwordHashUser, out passwordSaltUser);
+                _authenticationHelper.CreatePasswordHash(password, out passwordHashAdmin, out passwordSaltAdmin);
 
                 List<User> users = new List<User>
             {
                     new User {
-                    Name = "Kaj",
-                    Email = "test1@test.dk",
-                    Phonenumber=43434343,
-                    PasswordHash = passwordHashJoe,
-                    PasswordSalt = passwordSaltJoe,
-                    IsAdmin = false,
-                    IsActivated = true
-                },
-                    new User {
                         Name = "Michael",
-                        Email = "test2@test.dk",
+                        Email = "usertest2@test.dk",
                          Phonenumber=43434343,
-                PasswordHash = passwordHashAnn,
-                        PasswordSalt = passwordSaltAnn,
+                PasswordHash = passwordHashUser,
+                        PasswordSalt = passwordSaltUser,
                         IsAdmin = false,
                     IsActivated = true
                 },
                     new User {
-                        Name = "Brian",
-                        Email = "test3@test.dk",
-                        PasswordHash = passwordHashBrian,
+                        Name = "Mathilde",
+                        Email = "admintest@test.dk",
+                        PasswordHash = passwordHashAdmin,
                          Phonenumber=43434343,
-                PasswordSalt = passwordSaltBrian,
+                PasswordSalt = passwordSaltAdmin,
                         IsAdmin = true,
                     IsActivated = true
                 }
         };
 
                 context.Users.AddRange(users);
-                //BookingLine bLine = new BookingLine { Price = 180, TreatmentId = 1 };
-                //BookingLine bLine3 = new BookingLine { Price = 180, TreatmentId = 2 };
-                //BookingLine bLine2 = new BookingLine { Price = 180, TreatmentId = 2 };
-
-                //BookingLine bLine4 = new BookingLine { Price = 250, TreatmentId = 1 };
-                //context.Bookings.Add(new Booking
-                //{
-                //    Duration = 30,
-                //    BookingDate = DateTime.Now,
-                //    BookingLines = new List<BookingLine> { bLine, bLine3 },
-                //    StartTime = DateTime.Now.AddHours(25).AddMinutes(15),
-                //    TotalPrice = 999,
-                //    User = users[0]
-                //});
-                //context.Bookings.Add(new Booking
-                //{
-                //    Duration = 60,
-                //    BookingDate = DateTime.Now,
-                //    BookingLines = new List<BookingLine> { bLine2 },
-                //    StartTime = DateTime.Now.AddHours(23).AddMinutes(15),
-                //    TotalPrice = 111,
-                //    User = users[0]
-                //});
-                //context.Bookings.Add(new Booking
-                //{
-                //    Duration = 100,
-                //    BookingDate = DateTime.Now,
-                //    BookingLines = new List<BookingLine> { bLine4 },
-                //    StartTime = DateTime.Now.AddHours(26).AddMinutes(15),
-                //    TotalPrice = 888,
-                //    User = users[0]
-                //});
-
-                //context.Bookings.Add(new Booking
-                //{
-                //    Duration = 100,
-                //    BookingDate = DateTime.Now,
-                //    BookingLines = new List<BookingLine> { bLine4 },
-                //    StartTime = DateTime.Now.AddMinutes(-5),
-                //    TotalPrice = 888,
-                //    User = users[0]
-                //});
-
-
+           
                 //Make available work days
                 Workday day0 = new Workday
                 {
@@ -373,11 +320,6 @@ namespace KlinikMathilde.UI.RestAPI.DbInitializer
                     StartingHours = new DateTime(2019, 12, 19, 8, 0, 0),
                     EndingHours = new DateTime(2019, 12, 19, 10, 0, 0)
                 };
-
-                for (int i = 0; i < 23; i++)
-                {
-                    context.Users.Add(new User { Name = "Test" + i, Email = "test@mail2.dk", Phonenumber = i });
-                }
 
                 context.Workdays.AddRange(day0, day, day2, day3, day4);
                 context.SaveChanges();

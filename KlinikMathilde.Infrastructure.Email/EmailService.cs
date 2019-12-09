@@ -31,8 +31,9 @@ namespace KlinikMathilde.Infrastructure.Email
             var mail = new MailMessage();
             mail.From = new MailAddress(_email);
             mail.To.Add(chosenUser.Email);
-            mail.Subject = "Booking confirmed";
-            mail.Body = "Your booking has been placed. I am looking forward to your visit the following date: " + booking.StartTime.Day + "/" + booking.StartTime.Month + "-" + booking.StartTime.Year + " at " + booking.StartTime.TimeOfDay;
+            mail.Subject = "Booking bekræftet";
+            mail.Body = "Din booking er registreret. Jeg glæder mig til at se dig den følgende dato og tidspunkt: "
+                + booking.StartTime.Day + "/" + booking.StartTime.Month + "-" + booking.StartTime.Year + " kl. " + booking.StartTime.TimeOfDay;
             _smtpServer.Send(mail);
         }
 
@@ -42,8 +43,8 @@ namespace KlinikMathilde.Infrastructure.Email
             var mail = new MailMessage();
             mail.From = new MailAddress(_email);
             mail.To.Add(chosenUser.Email);
-            mail.Subject = "Activation";
-            mail.Body = "You need to press this link to activate your account: http://localhost:4200/login/activateuser/" + token;
+            mail.Subject = "Aktivering af profil";
+            mail.Body = "Tryk på dette link for at aktivere din profil: http://localhost:4200/login/activateuser/" + token;
             _smtpServer.Send(mail);
         }
 
@@ -53,8 +54,8 @@ namespace KlinikMathilde.Infrastructure.Email
             var mail = new MailMessage();
             mail.From = new MailAddress(_email);
             mail.To.Add(email);
-            mail.Subject = "Password reset";
-            mail.Body = "You need to press this link to reset your password: http://localhost:4200/login/resetpassword/" + token;
+            mail.Subject = "Nulstille adgangskode";
+            mail.Body = "Tryk på dette link for at nulstille din adgangskode: http://localhost:4200/login/resetpassword/" + token;
             _smtpServer.Send(mail);
         }
 
@@ -66,11 +67,11 @@ namespace KlinikMathilde.Infrastructure.Email
             mail.To.Add(_email);
             if (string.IsNullOrEmpty(message.Email))
             {
-                mail.Subject = "Message from " + message.Name;
+                mail.Subject = "Besked fra " + message.Name;
             }
             else
             {
-                mail.Subject = "Message from " + message.Name + " with the e-mail: " + message.Email;
+                mail.Subject = "Besked fra " + message.Name + " med følgende e-mail: " + message.Email;
             }
             mail.Body = message.Message;
             _smtpServer.Send(mail);
