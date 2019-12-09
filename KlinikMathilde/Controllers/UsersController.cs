@@ -66,7 +66,6 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             {
                 return BadRequest(ex.Message);
             }
-
         }
 
         // PUT api/values/5

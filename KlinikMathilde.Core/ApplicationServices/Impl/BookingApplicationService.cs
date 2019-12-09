@@ -110,8 +110,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                     throw new InvalidDateException("Bookingen overlapper en anden");
                 }
             }
+            var savedBooking = _rep.AddBooking(booking);
             _emailService.SendBookingConfirmation(booking.User, booking);
-            return _rep.AddBooking(booking);
+            return savedBooking;
         }
 
         private int CalculateTotalDuration(List<BookingLine> allBookingLines)

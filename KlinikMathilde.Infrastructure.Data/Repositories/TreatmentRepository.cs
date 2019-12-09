@@ -63,7 +63,8 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
                          .Skip((filter.CurrentPage - 1) * filter.ItemsPrPage)
                          .Take(filter.ItemsPrPage)
                          .ToList();
-                    return new FilteredList<Treatment>() { List = items, Count = _dbContext.Treatments.Where(x => x.IsActive == true).Count() };
+                    return new FilteredList<Treatment>() { List = items, 
+                        Count = _dbContext.Treatments.Where(x => x.IsActive == true).Count() };
                 }
             }
         }
