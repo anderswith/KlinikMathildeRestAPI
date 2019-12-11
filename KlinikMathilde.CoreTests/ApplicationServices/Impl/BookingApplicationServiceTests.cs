@@ -359,7 +359,6 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
             //Parses input string to DateTime objects
             List<DateTime> expectedBookingTimes = expectedTimes.Select(date => DateTime.Parse(date)).ToList();
             DateTime chosenDate = DateTime.Parse(inputDate);
-
             //Set work day with break
             var bookingRep = new Mock<IBookingRepository>();
             Workday wDay = new Workday
@@ -376,11 +375,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
                 }
             };
             bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { wDay });
-
             var treatmentRep = new Mock<ITreatmentRepository>();
             var timeHelper = new Mock<ITimeHelper>();
             var emailService = new Mock<IEmailService>();
-
             BookingApplicationService bookService = new BookingApplicationService(bookingRep.Object,
                 treatmentRep.Object, timeHelper.Object, emailService.Object);
 

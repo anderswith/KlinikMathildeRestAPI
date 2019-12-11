@@ -246,7 +246,7 @@ namespace KlinikMathilde.UI.RestAPI.DbInitializer
             {
                     new User {
                         Name = "Michael",
-                        Email = "usertest2@test.dk",
+                        Email = "usertest@test.dk",
                          Phonenumber=43434343,
                 PasswordHash = passwordHashUser,
                         PasswordSalt = passwordSaltUser,
