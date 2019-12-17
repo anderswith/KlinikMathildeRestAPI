@@ -267,61 +267,26 @@ namespace KlinikMathilde.UI.RestAPI.DbInitializer
                 context.Users.AddRange(users);
            
                 //Make available work days
-                Workday day0 = new Workday
+                Workday day = new Workday
                 {
-                    StartingHours = new DateTime(2019, 12, 15, 8, 0, 0),
-                    EndingHours = new DateTime(2019, 12, 15, 16, 0, 0)
+                    StartingHours = new DateTime(2020, 1, 25, 8, 0, 0),
+                    EndingHours = new DateTime(2020, 1, 25, 16, 0, 0)
                 };
 
 
                 WorkBreak b1 = new WorkBreak
                 {
-                    BreakStart = new DateTime(2019, 12, 16, 11, 30, 0),
-                    BreakEnd = new DateTime(2019, 12, 16, 12, 0, 0)
-                };
-                Workday day = new Workday
-                {
-                    Breaks = new List<WorkBreak> { b1 },
-                    StartingHours = new DateTime(2019, 12, 16, 8, 0, 0),
-                    EndingHours = new DateTime(2019, 12, 16, 16, 0, 0)
-                };
-
-                WorkBreak b2 = new WorkBreak
-                {
-                    BreakStart = new DateTime(2019, 12, 17, 11, 30, 0),
-                    BreakEnd = new DateTime(2019, 12, 17, 12, 0, 0)
-                };
-                WorkBreak b3 = new WorkBreak
-                {
-                    BreakStart = new DateTime(2019, 12, 17, 13, 30, 0),
-                    BreakEnd = new DateTime(2019, 12, 17, 14, 0, 0)
+                    BreakStart = new DateTime(2020, 1, 26, 11, 30, 0),
+                    BreakEnd = new DateTime(2020, 1, 26, 12, 0, 0)
                 };
                 Workday day2 = new Workday
                 {
-                    Breaks = new List<WorkBreak> { b2, b3 },
-                    StartingHours = new DateTime(2019, 12, 17, 8, 0, 0),
-                    EndingHours = new DateTime(2019, 12, 17, 16, 0, 0)
+                    Breaks = new List<WorkBreak> { b1 },
+                    StartingHours = new DateTime(2020, 1, 26, 8, 0, 0),
+                    EndingHours = new DateTime(2020, 1, 26, 16, 0, 0)
                 };
 
-                Workday day3 = new Workday
-                {
-                    StartingHours = new DateTime(2019, 12, 18, 8, 0, 0),
-                    EndingHours = new DateTime(2019, 12, 18, 16, 0, 0)
-                };
-
-                WorkBreak b4 = new WorkBreak
-                {
-                    BreakStart = new DateTime(2019, 12, 19, 8, 30, 0),
-                    BreakEnd = new DateTime(2019, 12, 19, 9, 0, 0)
-                };
-                Workday day4 = new Workday
-                {
-                    Breaks = new List<WorkBreak> { b4 },
-                    StartingHours = new DateTime(2019, 12, 19, 8, 0, 0),
-                    EndingHours = new DateTime(2019, 12, 19, 10, 0, 0)
-                };
-
-                context.Workdays.AddRange(day0, day, day2, day3, day4);
+                context.Workdays.AddRange(day, day2);
                 context.SaveChanges();
             }
         }
