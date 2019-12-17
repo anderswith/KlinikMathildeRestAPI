@@ -204,7 +204,14 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
             // Check if the current time interferes with another booking 
             bool reachedEnd = false;
+
             DateTime tempStart = workingDay.StartingHours;
+            var currentTime = _timeHelper.GetCurrentTimeInDanishTime();
+            if (workingDay.StartingHours.Date == currentTime.Date)
+            {
+                TimeSpan ts = new TimeSpan(currentTime.Hour + 1, 0, 0);
+                tempStart = workingDay.StartingHours.Date + ts;
+            }
             DateTime tempEnd = tempStart.AddMinutes(duration);
             while (!reachedEnd)
             {
