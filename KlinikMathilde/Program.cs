@@ -14,7 +14,7 @@ namespace KlinikMathilde
     public class Program
     {
         /**
-         * Version 1.0
+         * Version 1.1
          */
         public static void Main(string[] args)
         {

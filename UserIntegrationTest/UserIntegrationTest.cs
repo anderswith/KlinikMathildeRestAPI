@@ -142,7 +142,7 @@ namespace KlinikMathilde.IntegrationTest
                     email.Setup(x => x.SendActivationEmail(It.IsAny<User>(), It.IsAny<string>()))
                    .Callback((User user, string token) => activationToken = token);
                     email.Setup(x => x.SendPasswordReset(It.IsAny<string>(), It.IsAny<string>()))
-                   .Callback((string email, string token) => generatedToken = token);
+                   .Callback((string chosenEmail, string token) => generatedToken = token);
                     AuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin);
                     UserHelper userHelper = new UserHelper(secretBytesForConfirmation, secretBytesForReset);
                     UserApplicationService service = new UserApplicationService(userHelper, rep, email.Object);

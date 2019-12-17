@@ -124,6 +124,7 @@ namespace KlinikMathilde.UI.RestAPI
 
             services.AddSingleton<IUserHelper>(
                 new UserHelper(secretBytesForActivation, secretBytesForReset));
+
             services.AddTransient<IDbInitializer, DbInitializer.DbInitializer>();
         }
 
