@@ -187,11 +187,14 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         /**
          * Gets all available booking times with a spacing of 15 minutes
          */
-        public List<DateTime> GetAvailableBookingTimes(int duration, DateTime chosenDate)
+        public List<DateTime> GetAvailableBookingTimes(int duration, DateTime inputDate)
         {
+            var denmarkTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
+            var danishTime = TimeZoneInfo.ConvertTimeFromUtc(inputDate.ToUniversalTime(), denmarkTimeZone);
+
             var availableBookingTimes = new List<DateTime>();
 
-            var workingDay = _rep.GetWorkDays().FirstOrDefault(x => x.StartingHours.Date == chosenDate.Date);
+            var workingDay = _rep.GetWorkDays().FirstOrDefault(x => x.StartingHours.Date == danishTime.Date);
             if (workingDay == null)
             {
                 // Not even a working day
@@ -200,7 +203,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             // Check each 15 minutes of the day if there is space for the booking
 
             // Get all bookings on the same day as the chosen date
-            var allBookings = _rep.GetBookings().Where(x => x.StartTime.Date == chosenDate.Date && x.User != null).ToList();
+            var allBookings = _rep.GetBookings().Where(x => x.StartTime.Date == danishTime.Date && x.User != null).ToList();
 
             // Check if the current time interferes with another booking 
             bool reachedEnd = false;
