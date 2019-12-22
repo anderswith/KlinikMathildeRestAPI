@@ -11,7 +11,7 @@ using Moq;
 using KlinikMathilde.Core.Helpers;
 using System.Linq;
 
-namespace KlinikMathilde.Core.ApplicationServices.Impl.Tests
+namespace KlinikMathilde.CoreTests.ApplicationServices.Impl
 {
     [TestClass()]
     public class BookingApplicationServiceTests
