@@ -9,5 +9,8 @@ namespace KlinikMathilde.Core.DomainServices
     {
         Workday AddWorkday(Workday toAdd);
         IEnumerable<Workday> GetWorkdays();
+
+        Workday GetWorkdayById(int id);
+        Workday DeleteWorkday(int id);
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Net.Mail;
+﻿using System.Collections.Generic;
+using System.Net.Mail;
 using KlinikMathilde.Core.DomainServices;
 using KlinikMathilde.Core.Entities;
 using KlinikMathilde.Core.Helpers;
@@ -44,7 +45,7 @@ namespace KlinikMathilde.Infrastructure.Email
             mail.From = new MailAddress(_email);
             mail.To.Add(chosenUser.Email);
             mail.Subject = "Aktivering af profil";
-            mail.Body = "Tryk på dette link for at aktivere din profil: http://localhost:4200/login/activateuser/" + token;
+            mail.Body = "Tryk på dette link for at aktivere din profil: https://klinikmathilde-1fcc6.firebaseapp.com/login/activateuser/" + token;
             _smtpServer.Send(mail);
         }
 
@@ -55,7 +56,7 @@ namespace KlinikMathilde.Infrastructure.Email
             mail.From = new MailAddress(_email);
             mail.To.Add(email);
             mail.Subject = "Nulstille adgangskode";
-            mail.Body = "Tryk på dette link for at nulstille din adgangskode: http://localhost:4200/login/resetpassword/" + token;
+            mail.Body = "Tryk på dette link for at nulstille din adgangskode: https://klinikmathilde-1fcc6.firebaseapp.com/login/resetpassword/" + token;
             _smtpServer.Send(mail);
         }
 
@@ -75,6 +76,15 @@ namespace KlinikMathilde.Infrastructure.Email
             }
             mail.Body = message.Message;
             _smtpServer.Send(mail);
+        }
+
+        public void SendCancelationEmail(List<Booking> bookings)
+        {
+            SetupMailService();
+            foreach (var booking in bookings)
+            {
+                System.Diagnostics.Debug.WriteLine("deleting");
+            }
         }
     }
 }

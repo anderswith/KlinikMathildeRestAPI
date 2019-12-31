@@ -18,12 +18,16 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         private readonly IUserHelper _userHelper;
         private readonly IUserRepository _rep;
         private readonly IEmailService _emailService;
+        private readonly IBookingRepository _bookingRep;
+        private readonly ITimeHelper _timeHelper;
 
-        public UserApplicationService(IUserHelper userHelper, IUserRepository rep, IEmailService emailService)
+        public UserApplicationService(ITimeHelper timeHelper, IUserHelper userHelper, IUserRepository rep, IEmailService emailService, IBookingRepository bookRep)
         {
             _userHelper = userHelper;
             _rep = rep;
             _emailService = emailService;
+            _bookingRep = bookRep;
+            _timeHelper = timeHelper;
         }
         public void ActivateUser(string token)
         {
@@ -73,6 +77,27 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
 
         public User DeleteUser(int id)
         {
+            var user = _rep.GetUserById(id);
+            if(user == null)
+            {
+                throw new InvalidIdException("Ingen bruger med det pågældende ID");
+            }
+            var toDelete = new List<Booking>();
+            if (user.Bookings != null && user.Bookings.Count > 0)
+            {
+                foreach (var booking in user.Bookings)
+                {
+                    if(booking.StartTime.Date > _timeHelper.GetCurrentTimeInDanishTime().Date)
+                    {
+                        toDelete.Add(booking);
+                    }
+                }
+            }
+            if (toDelete.Count > 0)
+            {
+                _bookingRep.DeleteBookings(toDelete);
+            }
+
             return _rep.DeleteUser(id);
         }
 

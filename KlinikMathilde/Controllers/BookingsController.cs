@@ -33,7 +33,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 }
                 if (type.Equals("AvailableDays"))
                 {
-                    return Ok(_service.GetAvailableDays(date));
+                    return Ok(_service.GetAvailableDays());
                 }
                 else if (type.Equals("AvailableBookingTimes"))
                 {

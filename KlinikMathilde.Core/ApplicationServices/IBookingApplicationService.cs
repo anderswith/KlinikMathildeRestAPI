@@ -12,7 +12,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         Booking DeleteBookingAsAdmin(int bookingId);
         List<Booking> GetBookings();
         List<DateTime> GetAvailableBookingTimes(int duration, DateTime chosenDay);
-        List<Workday> GetAvailableDays(DateTime now);
+        List<Workday> GetAvailableDays();
 
     }
 }

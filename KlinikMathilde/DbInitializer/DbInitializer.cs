@@ -265,7 +265,7 @@ namespace KlinikMathilde.UI.RestAPI.DbInitializer
         };
 
                 context.Users.AddRange(users);
-           
+
                 //Make available work days
                 Workday day = new Workday
                 {
@@ -279,9 +279,16 @@ namespace KlinikMathilde.UI.RestAPI.DbInitializer
                     BreakStart = new DateTime(2020, 1, 26, 11, 30, 0),
                     BreakEnd = new DateTime(2020, 1, 26, 12, 0, 0)
                 };
+
+                WorkBreak b2 = new WorkBreak
+                {
+                    BreakStart = new DateTime(2020, 1, 26, 12, 30, 0),
+                    BreakEnd = new DateTime(2020, 1, 26, 13, 0, 0)
+                };
+
                 Workday day2 = new Workday
                 {
-                    Breaks = new List<WorkBreak> { b1 },
+                    Breaks = new List<WorkBreak> { b1, b2 },
                     StartingHours = new DateTime(2020, 1, 26, 8, 0, 0),
                     EndingHours = new DateTime(2020, 1, 26, 16, 0, 0)
                 };

@@ -6,16 +6,24 @@ using System.Text;
 using KlinikMathilde.Core.ApplicationServices.Exceptions;
 using KlinikMathilde.Core.DomainServices;
 using KlinikMathilde.Core.Entities;
+using KlinikMathilde.Core.Helpers;
 
 namespace KlinikMathilde.Core.ApplicationServices.Impl
 {
     public class WorkdayApplicationService : IWorkdayApplicationService
     {
         private readonly IWorkdayRepository _workRep;
+        private readonly IBookingRepository _bookingRep;
+        private readonly IEmailService _emailService;
+        private readonly ITimeHelper _timeHelper;
 
-        public WorkdayApplicationService(IWorkdayRepository workRep)
+        public WorkdayApplicationService(ITimeHelper timeHelper, IWorkdayRepository workRep, IBookingRepository bookingRep, IEmailService emailService)
         {
             _workRep = workRep;
+            _bookingRep = bookingRep;
+            _emailService = emailService;
+            _timeHelper = timeHelper;
+
         }
         public Workday AddWorkday(Workday toAdd)
         {
@@ -113,6 +121,28 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 AddWorkday(workday);
             }
             return toAdd;
+        }
+
+        public Workday DeleteWorkday(int id)
+        {
+            var workday = _workRep.GetWorkdayById(id);
+            if (workday == null)
+            {
+                throw new InvalidIdException("Ingen arbejdsdag med det givne ID");
+            }
+
+            if(workday.StartingHours.Date < _timeHelper.GetCurrentTimeInDanishTime().Date)
+            {
+                throw new InvalidDateException("Du kan ikke slette en arbejdsdag i fortiden");
+            }
+
+            var bookingList = _bookingRep.GetBookings().Where(x => x.StartTime.Date == workday.StartingHours.Date).ToList();
+            if (bookingList.Count > 0)
+            {
+                _emailService.SendCancelationEmail(bookingList);
+                _bookingRep.DeleteBookings(bookingList);
+            }
+            return _workRep.DeleteWorkday(id);
         }
     }
 }

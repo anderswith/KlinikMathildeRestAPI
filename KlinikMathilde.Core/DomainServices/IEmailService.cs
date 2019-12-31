@@ -12,5 +12,6 @@ namespace KlinikMathilde.Core.DomainServices
         void SendBookingConfirmation(User chosenUser, Booking booking);
         void SendPasswordReset(string email, string token);
         void SendMessageFromVisitor(MessageModel message);
+        void SendCancelationEmail(List<Booking> bookings);
     }
 }

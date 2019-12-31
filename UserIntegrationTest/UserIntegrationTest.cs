@@ -39,11 +39,13 @@ namespace KlinikMathilde.IntegrationTest
 
                 using (var context = new ClinicContext(options))
                 {
+                    var timeHelper = new Mock<ITimeHelper>();
+                    var bookingRepo = new Mock<IBookingRepository>();     
                     context.Database.EnsureCreated();
                     IUserRepository rep = new UserRepository(context);
                     var email = new Mock<IEmailService>();
                     IUserHelper helper = new UserHelper(secretBytesForConfirmation, secretBytesForReset);
-                    IUserApplicationService service = new UserApplicationService(helper, rep, email.Object);
+                    IUserApplicationService service = new UserApplicationService(timeHelper.Object, helper, rep, email.Object, bookingRepo.Object);
                     IAuthenticationHelper authHelper = new AuthenticationHelper(secretBytesForLogin);
                     string password = "chosenPassword32";
                     authHelper.CreatePasswordHash(password, out var hash, out var salt);
@@ -93,7 +95,9 @@ namespace KlinikMathilde.IntegrationTest
                     IAuthenticationHelper helper = new AuthenticationHelper
                         (secretBytesForLogin);
                     IUserHelper userHelper = new UserHelper(secretBytesForConfirmation, secretBytesForReset);
-                    IUserApplicationService service = new UserApplicationService(userHelper, rep, email.Object);
+                    var timeHelper = new Mock<ITimeHelper>();
+                    var bookingRepo = new Mock<IBookingRepository>();
+                    IUserApplicationService service = new UserApplicationService(timeHelper.Object, userHelper, rep, email.Object, bookingRepo.Object);
                     string password = "chosenPassword32";
                     helper.CreatePasswordHash(password, out var hash, out var salt);
                     var createdUser = service.AddUser(new UserCreationModel
@@ -145,7 +149,9 @@ namespace KlinikMathilde.IntegrationTest
                    .Callback((string chosenEmail, string token) => generatedToken = token);
                     AuthenticationHelper helper = new AuthenticationHelper(secretBytesForLogin);
                     UserHelper userHelper = new UserHelper(secretBytesForConfirmation, secretBytesForReset);
-                    UserApplicationService service = new UserApplicationService(userHelper, rep, email.Object);
+                    var timeHelper = new Mock<ITimeHelper>();
+                    var bookingRepo = new Mock<IBookingRepository>();
+                    UserApplicationService service = new UserApplicationService(timeHelper.Object, userHelper, rep, email.Object, bookingRepo.Object);
 
                     string password = "chosenPassword32";
                     helper.CreatePasswordHash(password, out var hash, out var salt);

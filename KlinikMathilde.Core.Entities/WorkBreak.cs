@@ -9,5 +9,6 @@ namespace KlinikMathilde.Core.Entities
         public int Id { get; set; }
         public DateTime BreakStart { get; set; }
         public DateTime BreakEnd { get; set; }
+        public Workday Workday { get; set; }
     }
 }

@@ -14,6 +14,7 @@ namespace KlinikMathilde.Infrastructure.Data
         public DbSet<Booking> Bookings { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Workday> Workdays { get; set; }
+        public DbSet<WorkBreak> WorkBreaks { get; set; }
 
         public ClinicContext(DbContextOptions<ClinicContext> opt) : base(opt)
         {
@@ -21,10 +22,11 @@ namespace KlinikMathilde.Infrastructure.Data
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            // When deleting an user - it's information on the bookings will be set to null
             modelBuilder.Entity<Booking>().HasOne(o => o.User)
              .WithMany(c => c.Bookings)
              .OnDelete(DeleteBehavior.SetNull);
-
+            // When deleting a category - all treatments with the given one will be set to null
             modelBuilder.Entity<Treatment>().HasOne(o => o.Category)
             .WithMany(c => c.Treatments).OnDelete(DeleteBehavior.SetNull);
 

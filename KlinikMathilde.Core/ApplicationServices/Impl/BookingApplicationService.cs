@@ -274,9 +274,9 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
             return availableBookingTimes;
         }
 
-        public List<Workday> GetAvailableDays(DateTime now)
+        public List<Workday> GetAvailableDays()
         {
-            return _rep.GetWorkDays().OrderBy(x => x.StartingHours).Where(x => x.StartingHours.Date >= now.Date).ToList();
+            return _rep.GetWorkDays().OrderBy(x => x.StartingHours).Where(x => x.StartingHours.Date >= _timeHelper.GetCurrentTimeInDanishTime().Date).ToList();
         }
 
         public Booking DeleteBookingAsAdmin(int bookingId)

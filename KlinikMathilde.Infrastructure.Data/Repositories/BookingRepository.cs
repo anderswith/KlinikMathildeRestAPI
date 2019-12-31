@@ -52,5 +52,16 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
         {
             return _context.Bookings.Include(u => u.User).Include(p => p.BookingLines).ThenInclude(t => t.Treatment);
         }
+
+        public List<Booking> DeleteBookings(List<Booking> bookings)
+        {
+            foreach (var booking in bookings)
+            {
+                _context.Bookings.Attach(booking);
+                _context.Entry(booking).State = EntityState.Deleted;
+            }
+            _context.SaveChanges();
+            return bookings;
+        }
     }
 }

@@ -115,6 +115,12 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public User DeleteUser(int id)
         {
+            // Detach tracked entries
+            var entries = _dbContext.ChangeTracker.Entries().ToList();
+            foreach (var entry in entries)
+            {
+                entry.State = EntityState.Detached;
+            }
             var user = _dbContext.Attach(new User { Id = id }).Entity;
             _dbContext.Entry(user).State = EntityState.Deleted;
             _dbContext.SaveChanges();

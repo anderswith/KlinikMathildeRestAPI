@@ -12,5 +12,7 @@ namespace KlinikMathilde.Core.DomainServices
         IEnumerable<Booking> GetBookings();
         Booking GetBookingById(int id);
         IEnumerable<Workday> GetWorkDays();
+
+        List<Booking> DeleteBookings(List<Booking> bookings);
     }
 }
