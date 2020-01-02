@@ -44,7 +44,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
 
         [Authorize(Roles = "Administrator")]
         [HttpDelete("{id}")]
-        public ActionResult<User> Delete(int id)
+        public ActionResult<Workday> Delete(int id)
         {
             try
             {
