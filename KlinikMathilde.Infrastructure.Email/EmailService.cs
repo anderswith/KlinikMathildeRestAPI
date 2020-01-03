@@ -88,7 +88,7 @@ namespace KlinikMathilde.Infrastructure.Email
                 mail.To.Add(booking.User.Email);
                 mail.Subject = "Annullering af booking ";
                 mail.Body = "Din booking d. "  + booking.StartTime.Day + " / " + booking.StartTime.Month 
-                    + " - " + booking.StartTime.Year + " kl. " + booking.StartTime.TimeOfDay + " er desværre blevet aflyst";
+                    + " - " + booking.StartTime.Year + " kl. " + booking.StartTime.TimeOfDay + " er desværre blevet aflyst.";
                 _smtpServer.Send(mail);
             }
         }

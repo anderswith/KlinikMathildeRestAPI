@@ -131,7 +131,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
                 throw new InvalidIdException("Ingen arbejdsdag med det givne ID");
             }
 
-            if(workday.StartingHours.Date < _timeHelper.GetCurrentTimeInDanishTime().Date)
+            if (workday.StartingHours.Date < _timeHelper.GetCurrentTimeInDanishTime().Date)
             {
                 throw new InvalidDateException("Du kan ikke slette en arbejdsdag i fortiden");
             }
