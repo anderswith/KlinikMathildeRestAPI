@@ -27,12 +27,6 @@ namespace KlinikMathilde.Infrastructure.Data.Repositories
 
         public Workday DeleteWorkday(int id)
         {
-            //// Delete all related workbreaks
-            //var breakList = _dbContext.WorkBreaks.Where(x => x.Workday.Id == id);
-            //foreach (var workBreak in breakList)
-            //{
-            //    _dbContext.Entry(workBreak).State = EntityState.Deleted;
-            //}
             // Delete the actual workday
             var workday = _dbContext.Attach(new Workday { Id = id }).Entity;
             _dbContext.Entry(workday).State = EntityState.Deleted;

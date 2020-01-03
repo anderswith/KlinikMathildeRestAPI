@@ -26,9 +26,11 @@ namespace KlinikMathilde.Infrastructure.Data
             modelBuilder.Entity<Booking>().HasOne(o => o.User)
              .WithMany(c => c.Bookings)
              .OnDelete(DeleteBehavior.SetNull);
+
             // When deleting a category - all treatments with the given one will be set to null
             modelBuilder.Entity<Treatment>().HasOne(o => o.Category)
             .WithMany(c => c.Treatments).OnDelete(DeleteBehavior.SetNull);
+
             // When deleting a workday - all related workbreaks will be deleted as well
             modelBuilder.Entity<Workday>().HasMany(o => o.Breaks)
             .WithOne(c => c.Workday).OnDelete(DeleteBehavior.Cascade);
