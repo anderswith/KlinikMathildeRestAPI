@@ -148,9 +148,19 @@ namespace KlinikMathilde.UI.RestAPI
                 }
             }
             // Enable CORS
-            app.UseCors(builder => builder.WithOrigins("https://klinikmathilde-1fcc6.firebaseapp.com", "http://localhost:4200")
-            .AllowAnyHeader()
-            .AllowAnyMethod());
+            if (env.IsDevelopment())
+            {
+                app.UseCors(builder => builder.WithOrigins("http://localhost:4200")
+                .AllowAnyHeader()
+                .AllowAnyMethod());
+            }
+            else if (env.IsProduction())
+            {
+                app.UseCors(builder => builder.WithOrigins("https://klinikmathilde-1fcc6.firebaseapp.com")
+                .AllowAnyHeader()
+                .AllowAnyMethod());
+            }
+
             app.UseHttpsRedirection();
             app.UseAuthentication();
             app.UseMvc();
