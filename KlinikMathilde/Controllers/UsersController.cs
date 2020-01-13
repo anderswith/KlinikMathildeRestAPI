@@ -76,7 +76,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             if (id < 1 || id != updatedUser.Id)
 
             {
-                return BadRequest("Parameter ID must be the same as User ID");
+                return BadRequest("Uoverensstemmelse mellem ID'er");
             }
             try
             {
@@ -86,7 +86,7 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
                 _authenticationHelper.ValidateToken(token, out var result);
                 if (result.Id != updatedUser.Id)
                 {
-                    return BadRequest("The token and user doesn't share the same id");
+                    return BadRequest("Den medsendte token og bruger deler ikke samme ID");
                 }
 
                 var user = _service.UpdateUser(updatedUser);

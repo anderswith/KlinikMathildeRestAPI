@@ -51,8 +51,6 @@ namespace KlinikMathilde.UI.RestAPI.Controllers
             }
             try
             {
-                //var accessToken = Request.Headers["Authorization"];
-                //string token = accessToken[0].Substring(7);
                 var user = _service.UpdateUserAdmin(updatedUser);
 
                 return Ok(new

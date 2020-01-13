@@ -28,7 +28,7 @@ namespace KlinikMathilde.Core.ApplicationServices.Impl
         public Workday AddWorkday(Workday toAdd)
         {
             var denmarkTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time");
-            // Set the booking date to danish time
+            // Set the workdate date to danish time
             var danishTimeStarting = TimeZoneInfo.ConvertTimeFromUtc(toAdd.StartingHours, denmarkTimeZone);
             var danishTimeEnding = TimeZoneInfo.ConvertTimeFromUtc(toAdd.EndingHours, denmarkTimeZone);
             toAdd.StartingHours = danishTimeStarting;
