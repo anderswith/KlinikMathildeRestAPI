@@ -16,6 +16,10 @@ namespace KlinikMathilde.PerformanceTest
         [TestMethod]
         public void GetAvailableBookingTimesPerformanceTest()
         {
+            var emailService = new Mock<IEmailService>();
+            var bookingRep = new Mock<IBookingRepository>();
+            var treatmentRep = new Mock<ITreatmentRepository>();
+            var timeHelper = new Mock<ITimeHelper>();
             // Fetch data from input file
             string[] lines = System.IO.File.ReadAllLines(@"input.csv");
             var bookingList = new List<Booking>();
@@ -33,18 +37,22 @@ namespace KlinikMathilde.PerformanceTest
                 };
                 bookingList.Add(booking);
             }
-
-            var emailService = new Mock<IEmailService>();
-            var bookingRep = new Mock<IBookingRepository>();
-            var treatmentRep = new Mock<ITreatmentRepository>();
-            var timeHelper = new Mock<ITimeHelper>();
+            // Make breaks
+            WorkBreak break1 = new WorkBreak { BreakStart = new DateTime(2055, 10, 2, 7, 15, 0), BreakEnd = new DateTime(2055, 10, 2, 7, 45, 0) };
+            WorkBreak break2 = new WorkBreak { BreakStart = new DateTime(2055, 10, 2, 13, 0, 0), BreakEnd = new DateTime(2055, 10, 2, 13, 30, 0) };
             //Make available work days
-            Workday day = new Workday { StartingHours = new DateTime(2055, 10, 2, 7, 0, 0), EndingHours = new DateTime(2055, 10, 2, 20, 0, 0) };
+            Workday day = new Workday
+            {
+                StartingHours = new DateTime(2055, 10, 2, 7, 0, 0),
+                EndingHours = new DateTime(2055, 10, 2, 20, 0, 0),
+                Breaks = new List<WorkBreak> { break1, break2 }
+            };
+
             bookingRep.Setup(x => x.GetWorkDays()).Returns(new List<Workday> { day });
             bookingRep.Setup(x => x.GetBookings()).Returns(bookingList);
             BookingApplicationService bookService = new BookingApplicationService
                 (bookingRep.Object, treatmentRep.Object, timeHelper.Object, emailService.Object);
-            double seconds = Timer(() => bookService.GetAvailableBookingTimes(30, new DateTime(2055, 10, 2)), 5);
+            double seconds = Timer(() => bookService.GetAvailableBookingTimes(30, new DateTime(2055, 10, 2)), 30);
             Assert.IsTrue(seconds <= 1);
         }
 
